@@ -1,0 +1,36 @@
+{
+  "walk": {
+    "frames": 43,
+    "fps": 30,
+    "seconds": 1.4,
+    "travel_m": [
+      0.0,
+      0.0,
+      1.194784496
+    ],
+    "seam_cm": 2.220446049250313e-14,
+    "peak_limb_step_degrees": 21.525792945564334,
+    "max_floor_error_cm": 4.7616560694407895e-08,
+    "max_planted_step_cm": 1.2478455031230602e-07,
+    "sha256": "b46b93ae8490c9c9c19cc52416cfa8f79165b1f6682d9a83c24b2b64e20522cb",
+    "max_readback_cm": 7.333327786218055e-08,
+    "rms_readback_cm": 5.1238968708516454e-08
+  },
+  "cross": {
+    "frames": 25,
+    "fps": 30,
+    "seconds": 0.8,
+    "travel_m": [
+      0.28,
+      0.0,
+      0.24
+    ],
+    "seam_cm": 1.1102230246251565e-14,
+    "peak_limb_step_degrees": 27.000751884701618,
+    "max_floor_error_cm": 4.863182079262174e-08,
+    "max_planted_step_cm": 9.471732942600843e-08,
+    "sha256": "618a486d7dd5527f698d436258574443f183efcf8ecbf4cfc32efdfba7b2f889",
+    "max_readback_cm": 6.370108121950452e-08,
+    "rms_readback_cm": 4.4875698005039774e-08
+  }
+}

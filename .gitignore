@@ -1,0 +1,8 @@
+__pycache__/
+.DS_Store
+raw/
+# notes for the people and agents building this, not part of the library
+/internal/
+/AGENTS.md
+/CLAUDE.md
+/START.md
