@@ -18,11 +18,13 @@ h1,h2{letter-spacing:-.04em;line-height:1.1}h2,header{color:#ac3914}header{font-
 <li>For two people, load both files at the same place and start frame. A frame in the catalog counts from 0, so frame 180 is Blender frame 181.</li></ol>
 <h2>VRM avatars · tested</h2>
 <p>Drop the VRMA file into a viewer or app that reads VRM Animation 1.0. We tried one in an independent web viewer.</p>
-<h2>Unity, Unreal, Godot · not tested yet</h2>
+<h2>Godot 4.8 · tested</h2>
+<p>We loaded 45 clips from every part of the library, each as GLB and as FBX. Every length matched. Joints typically stayed within a centimeter of the originals. In the fastest kicks one joint could be off by up to 7 cm for an instant, because Godot thins out frames on import.</p>
+<p>Put the GLB in the project. Open it, choose AnimationPlayer and play the clip. Set a bone map before sharing it between rigs. For exact fast moves, select AnimationPlayer in the Advanced Import Settings and turn the Optimizer off. That cut a 6 cm error to under 3 cm in our test.</p>
+<h2>Unity and Unreal · not tested yet</h2>
 <p>These steps come from the engines' usual workflow. Tell us what you had to change.</p>
 <p><b>Unity</b> · Drop the FBX into Assets. In Rig choose Humanoid, create the Avatar and check the bone mapping. Preview the clip and add it to an Animator Controller.</p>
 <p><b>Unreal</b> · Import the FBX with Skeletal Mesh and Import Animations on. Leave Skeleton empty for the first file. Use an IK Retargeter to move it to your character.</p>
-<p><b>Godot 4</b> · Put the GLB in the project. Open it, choose AnimationPlayer and play the clip. Set a bone map before sharing it between rigs.</p>
 <h2>Different body</h2>
 <p>Feet can slide and hands can miss when your character has other proportions. Keep the hips at a height that lets the feet reach the floor, then correct the feet and hands.</p>
 </body></html>
