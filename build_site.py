@@ -102,7 +102,7 @@ def page(key,title,html,schema):
 <noscript><style>.stage,.cards canvas,.search,#copy{{display:none}}</style></noscript><link rel="stylesheet" href="library.css"><script type="application/ld+json">{json.dumps(schema)}</script>
 <script defer src="player.js"></script></head><body>
 <header><a class="logo" href="index.html"><svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true"><path d="M3 26L15 6M14 26L26 6M25 26L37 6" stroke="#da5229" stroke-width="6"/></svg>Project Motion</a>
-<nav><a href="index.html#library">Library</a><a href="#about">About</a><a class="primary" href="packs/all.zip" download>Download all ↓</a></nav></header>
+<nav><a href="index.html#library">Library</a><a href="convert.html">Convert C3D</a><a href="#about">About</a><a class="primary" href="packs/all.zip" download>Download all ↓</a></nav></header>
 <main>{html}</main>
 <footer id="about"><h2>About Project Motion</h2><p>Jake Vallens · motion directed and library built with AI agents. These free BVH files share one skeleton. Keep each clip’s credit and check its license before use.</p>
 <a href="catalog.json">Catalog</a> · <a href="croissant.json">Croissant</a> · <a href="ai.html">Use it from Claude or Codex</a> · <a href="llms.txt">Text index</a></footer></body></html>''')
@@ -111,12 +111,30 @@ def page(key,title,html,schema):
 def player(group,hero=False):
     n=NOTES.get(group,{})
     tools=[('slow','0.5×'),('turn','Orbit'),('grid','Grid'),('trail','Trail')]
-    if len(n.get('files',[]))==2:tools.append(('people','Both'))
+    if len(n.get('files',[]))==2 or group=='result':tools.append(('people','Both'))
     buttons=''.join(f'<button data-tool="{k}" aria-label="{v}" aria-pressed="{str(k in ("turn","grid")).lower()}">{v}</button>' for k,v in tools)
     label='<a class="feature" href="pair-07_a.html"><small>FEATURED PAIR</small>High kick &amp; block ↗</a>' if hero else ''
     return f'''<section class="stage">{label}<canvas data-key="{group}" aria-label="Rotating 3D motion preview. Drag to turn." tabindex="0"></canvas>
 <div class="controls"><button data-tool="play" aria-label="Pause">Ⅱ</button><button data-tool="back" aria-label="Previous frame">‹</button><button data-tool="next" aria-label="Next frame">›</button>
 <input type="range" aria-label="Frame" min="0" max="1" value="0"><output>0.00 s</output>{buttons}</div></section>'''
+
+
+def build_convert():
+    """The C3D page. It runs c3d2bvh.py itself in the visitor's browser."""
+    engine=root/'web/engine'
+    wheel=next(engine.glob('numpy-*.whl'),None)
+    if wheel is None:
+        raise SystemExit('Run python3 -I web/fetch_engine.py first')
+    shutil.copytree(engine,out/'engine',dirs_exist_ok=True)
+    with zipfile.ZipFile(out/'engine/converter.zip','w',zipfile.ZIP_DEFLATED) as z:
+        for f in ['web_convert.py','c3d2bvh.py','c3d.py','pairs.py','trial.py','bvh.py','LICENSE']:
+            z.write(root/f,f)
+    shutil.copyfile(root/'web/convert.js',out/'convert.js')
+    (out/'convert-worker.js').write_text((root/'web/convert-worker.js').read_text().replace('ENGINE_NUMPY',wheel.name))
+    page('convert','Convert C3D to BVH',(root/'web/convert.html').read_text().replace('PLAYER',player('result')),
+         {'@context':'https://schema.org','@type':'WebApplication','name':'C3D to BVH converter','applicationCategory':'MultimediaApplication',
+          'operatingSystem':'Any modern browser','description':'Turns C3D motion capture markers into a BVH skeleton in the browser. Files are not uploaded.',
+          'offers':{'@type':'Offer','price':0,'priceCurrency':'USD'},'creator':{'@type':'Person','name':'Jake Vallens'}})
 
 
 def build_pages():
@@ -167,6 +185,7 @@ codex mcp add motion -- python3 -I "$server"</pre>
 <p>The server reads local files. Your AI client may send tool results to its provider. The local protocol was tested separately from the two apps.</p>
 <a href="catalog.json">Read the JSON catalog ↗</a></article>""",
          {'@context':'https://schema.org','@type':'TechArticle','headline':'Use it from Claude or Codex'})
+    build_convert()
     for k,m in moves.items():
         (out/(k+'.json')).write_text(json.dumps(m,ensure_ascii=False,indent=2))
         g=k.split('_')[0]
@@ -189,9 +208,9 @@ codex mcp add motion -- python3 -I "$server"</pre>
 <p>{esc(m['grade_reason'])}</p>{related}</div><aside><div class="downloads">{opts}</div><h2>Credit · {m['license']}</h2>
 <p id="credit">{esc(m['credit'])} · Project Motion</p><a href="files/{k}.credits.txt">Full credit and source</a> <button id="copy">Copy credit</button><p>{esc(m['changes'])}</p></aside></div></article>''',meta(k))
     (out/'catalog.json').write_text(json.dumps(list(moves.values()),ensure_ascii=False,indent=2))
-    (out/'llms.txt').write_text('# Project Motion\n\n> Use it from Claude or Codex (ai.html). Each clip has a matching .json file. Free BVH clips. Keep individual credits. Start paired clips together.\n\n'+
+    (out/'llms.txt').write_text('# Project Motion\n\n> Use it from Claude or Codex (ai.html). Turn C3D markers into BVH in the browser (convert.html). Each clip has a matching .json file. Free BVH clips. Keep individual credits. Start paired clips together.\n\n'+
         '\n'.join(f'- [{m["name"]}]({base}{k}.html) — {m["license"]}' for k,m in moves.items()))
-    (out/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{esc(base+k)}.html</loc></url>' for k in ['index','guide','ai',*moves])+'</urlset>')
+    (out/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{esc(base+k)}.html</loc></url>' for k in ['index','guide','ai','convert',*moves])+'</urlset>')
     cr=dict(data)
     cr['@context']={'@vocab':'https://schema.org/','cr':'http://mlcommons.org/croissant/','dct':'http://purl.org/dc/terms/'}
     cr['dct:conformsTo']='http://mlcommons.org/croissant/1.0'

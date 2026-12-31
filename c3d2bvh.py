@@ -485,7 +485,11 @@ def convert(data,out,aliases=None,cut=False):
     if len(people)==2 and all(k=='gait' for k,_ in people):
         standard,pair=paired(people,person,hz,hit)
     else:
-        standard=[fit(p,k,hz,True) for k,p in people]
+        # Bone lengths differ from the performer's, so carry the pose and grade the performer's own fit.
+        from pairs import standard_pose,floor_pose
+        standard=[standard_pose(f,p) for f,(_,p) in zip(person,people)]
+        for pose in standard:
+            floor_pose(pose)
     if cut:
         if not hit:
             raise ValueError('No paired strike detected')

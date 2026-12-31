@@ -18,7 +18,7 @@ assert (root/'packs/starter.zip').is_file()
 assert (root/'packs/all.zip').is_file()
 assert (root/'player.js').read_bytes()==(source/'web/player.js').read_bytes()
 pages=list(root.glob('*.html'))
-assert len(pages)==len(catalog)+3
+assert len(pages)==len(catalog)+4
 assert len(ElementTree.parse(root/'sitemap.xml').getroot())==len(pages)
 assert len(json.loads((root/'croissant.json').read_text())['distribution'])==len(catalog)+1
 
@@ -30,7 +30,7 @@ class Check(HTMLParser):
             if link in attr:
                 dest=attr[link].split('#')[0]
                 assert not dest.startswith('/') and (root/dest).exists(),dest
-        if tag=='canvas':
+        if tag=='canvas' and attr['data-key']!='result':
             assert (root/'previews'/(attr['data-key']+'.js')).exists()
 
 
@@ -38,7 +38,7 @@ for path in pages:
     text=path.read_text()
     Check().feed(text)
     if path.stem=='guide':continue
-    assert json.loads(re.search(r'ld\+json">(.*?)</script>',text)[1])['@type']==('TechArticle' if path.stem=='ai' else 'Dataset')
+    assert json.loads(re.search(r'ld\+json">(.*?)</script>',text)[1])['@type']=={'ai':'TechArticle','convert':'WebApplication'}.get(path.stem,'Dataset')
 for path in (root/'previews').glob('*.js'):
     key,data=json.loads('['+path.read_text()[9:-2]+']')
     assert key==path.stem and 0<=data['hit']<data['n']

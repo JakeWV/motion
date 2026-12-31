@@ -1,0 +1,14 @@
+<article class="convert"><h1>Turn motion-capture dots into a moving skeleton</h1>
+<p>Drop in a C3D marker file and get BVH back, ready for Blender. It runs in your browser. <strong>Your file never leaves your computer.</strong></p>
+<label id="drop" for="pick"><input id="pick" type="file" accept=".c3d"><b>Drop a C3D file here</b><span>or click to choose one, up to 256 MB</span></label>
+<div class="downloads"><button id="sample">Try a sample kick</button><p id="status" role="status" aria-live="polite"></p></div>
+<section id="fix" hidden><h2>Marker names</h2><p>The converter knows full-body Plug-in Gait names. If your file has the same markers under other names, write one pair per line, yours first, then try again.</p>
+<label for="names">Your name, then ours</label><textarea id="names" rows="5" spellcheck="false" placeholder="LeftWaistFront LASI&#10;RightWaistFront RASI"></textarea><button id="retry">Try again</button>
+<h3>In your file</h3><p class="mono" id="found"></p><h3>Names it looks for</h3><p class="mono" id="wanted"></p></section>
+<section id="result" hidden>PLAYER<div class="downloads"><button class="primary" id="zip">Download all as ZIP ↓</button></div><ul id="files"></ul></section>
+<h2>What to expect</h2>
+<p>One person gives two files: one with the performer’s own proportions and one on the shared Project Motion skeleton. Two people in one recording stay in step with each other. Each file is graded from how well the skeleton fits the dots. Look over anything marked rough.</p>
+<p>It reads full-body Plug-in Gait markers and the two other marker layouts used in this library. It does not fill long gaps, make up fingers or read other formats.</p>
+<p>Want it on your own machine, or have a whole folder to convert? The same tool is in the source as <code>c3d2bvh.py</code>.</p>
+<p><small>Runs on Pyodide (MPL-2.0) and NumPy (BSD). <a href="engine/LICENSES.txt">Licenses</a></small></p></article>
+<script defer src="convert.js"></script>

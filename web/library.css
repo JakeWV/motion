@@ -95,3 +95,25 @@ aside{margin-top:30px}
 .facts{max-width:none;color:#535550}.facts a,#empty a{color:#ad3b13;text-decoration:underline} @media(max-width:410px){.logo{font-size:17px} nav{font-size:12px}}
 .setup{max-width:760px;margin:2rem auto}.setup a{color:#ad3b13}
 .setup pre{padding:1.2rem;white-space:pre-wrap;overflow-wrap:anywhere;background:#eeeae0;border-radius:12px;font-size:clamp(12px,1.8vw,16px)}
+.convert #drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:230px;border:2px dashed #b9b6ab;border-radius:14px;background:white;cursor:pointer;text-align:center;padding:24px;margin:26px 0 14px}
+.convert #drop b{font-size:24px;letter-spacing:-.025em;font-weight:550}
+.convert #drop span{color:#63645f}
+.convert #drop:hover,.convert #drop[data-over]{border-color:var(--accent);background:#fdf3ec}
+.convert #drop:focus-within{outline:3px solid var(--accent);outline-offset:3px}
+.convert #drop[aria-busy]{opacity:.55;cursor:progress}
+.convert #pick{position:absolute;opacity:0;width:1px;height:1px}
+.convert #status{margin:0;font-weight:500}
+.convert #status[data-kind=bad]{color:#a62c12}
+.convert #status[data-kind=good]{color:#2d6a36}
+.convert #status[data-kind=warn]{color:#8a5a00}
+.convert #files{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.convert #files p{margin:7px 0 0;font-size:14px}
+.convert #files button{max-width:100%;overflow-wrap:anywhere;text-align:left}
+.convert textarea{display:block;width:100%;max-width:520px;font:14px/1.5 ui-monospace,monospace;border:1px solid var(--border);border-radius:8px;padding:10px;margin:6px 0 12px;background:white}
+.convert h2{margin:38px 0 10px}
+.convert #fix h3{margin-top:20px;font-size:16px}
+.convert .mono{font:13px/1.7 ui-monospace,monospace;overflow-wrap:anywhere}
+.convert p a{color:#ad3b13;text-decoration:underline}
+.convert small{text-transform:none;letter-spacing:0}
+.logo,nav a{white-space:nowrap}
+@media(max-width:520px){nav a[href="#about"]{display:none}header{gap:8px}.logo{font-size:17px}.logo svg{width:24px}nav .primary{padding:7px 8px}}
