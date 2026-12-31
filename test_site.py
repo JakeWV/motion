@@ -18,7 +18,7 @@ assert (root/'packs/starter.zip').is_file()
 assert (root/'packs/all.zip').is_file()
 assert (root/'player.js').read_bytes()==(source/'web/player.js').read_bytes()
 pages=list(root.glob('*.html'))
-assert len(pages)==len(catalog)+4
+assert len(pages)==len(catalog)+4+(root/'library.html').exists()
 assert len(ElementTree.parse(root/'sitemap.xml').getroot())==len(pages)
 assert len(json.loads((root/'croissant.json').read_text())['distribution'])==len(catalog)+1
 
@@ -30,7 +30,7 @@ class Check(HTMLParser):
             if link in attr:
                 dest=attr[link].split('#')[0]
                 assert not dest.startswith('/') and (root/dest).exists(),dest
-        if tag=='canvas' and attr['data-key']!='result':
+        if tag=='canvas' and attr['data-key'] not in ('result','big'):
             assert (root/'previews'/(attr['data-key']+'.js')).exists()
 
 

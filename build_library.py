@@ -1,0 +1,50 @@
+"""Build the page for the full library. python3 -I build_library.py full_folder site [base address of the files]"""
+import csv,json,re,shutil,sys
+from pathlib import Path
+from collections import OrderedDict
+root=Path(__file__).resolve().parent
+sys.path.insert(0,str(root))
+from find import ALIASES,IGNORE
+
+def build(full,out,base='full/'):
+    previews=json.loads((full/'previews.json').read_text())
+    with (full/'catalog.csv').open() as f:
+        rows=list(csv.DictReader(f))
+    have={r['id'] for r in rows}
+    credits,groups=[],OrderedDict()
+    for r in rows:
+        if r['id'].endswith('_b') and r['partner']:
+            continue
+        name=re.sub(r' · take \d+$','',r['name'])
+        credit=[r['source'],r['license'],r['credit'],r['method']]
+        if credit not in credits:
+            credits.append(credit)
+        group=groups.setdefault((name,r['kind'],credits.index(credit)),dict(words=set(),takes=[]))
+        group['words'].update(re.findall('[a-z0-9]+',(r['keywords']+' '+r['original_file']).lower()))
+        n,hit,start=previews[r['id']]
+        group['takes'].append([r['path'][:-4],float(r['seconds']),n,hit,start,2 if r['partner'] else 1])
+    data=dict(base=base,credits=credits,aliases=ALIASES,ignore=sorted(IGNORE),
+              groups=[[name,kind,c,' '.join(sorted(g['words']-set(re.findall('[a-z0-9]+',name.lower())))),g['takes']]
+                      for (name,kind,c),g in groups.items()])
+    (out/'library.json').write_text(json.dumps(data,separators=(',',':'),ensure_ascii=False))
+    shutil.copytree(full/'previews',out/'previews-all',dirs_exist_ok=True)
+    for f in ('catalog.csv','catalog.json'):
+        shutil.copyfile(full/f,out/('full-'+f))
+    for f in ('library.js','player.js','library.css'):
+        shutil.copyfile(root/'web'/f,out/f)
+    kinds=OrderedDict()
+    for g in data['groups']:
+        kinds[g[1]]=kinds.get(g[1],0)+len(g[4])
+    moves=sum(kinds.values())
+    seconds=sum(float(r['seconds']) for r in rows)
+    options=''.join(f'<option value="{k}">{k.capitalize()} ({n:,})</option>' for k,n in sorted(kinds.items(),key=lambda x:-x[1]) if k!='other')+f'<option value="other">Other ({kinds.get("other",0):,})</option>'
+    sources=''.join(f'<option value="{i}">{c[0]} · {c[1].split(":")[0]}</option>' for i,c in enumerate(credits))
+    html=(root/'web/library.html').read_text()
+    for k,v in dict(MOVES=f'{moves:,}',FILES=f'{len(rows):,}',HOURS=f'{seconds/3600:.0f}',KINDS=options,SOURCES=sources).items():
+        html=html.replace('{'+k+'}',v)
+    (out/'library-body.html').write_text(html)
+    print(len(data['groups']),'cards,',moves,'moves,',(out/'library.json').stat().st_size//1024,'KB index')
+    return html
+
+if __name__=='__main__':
+    build(Path(sys.argv[1]),Path(sys.argv[2]),*(sys.argv[3:4]))

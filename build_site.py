@@ -111,7 +111,7 @@ def page(key,title,html,schema):
 def player(group,hero=False):
     n=NOTES.get(group,{})
     tools=[('slow','0.5×'),('turn','Orbit'),('grid','Grid'),('trail','Trail')]
-    if len(n.get('files',[]))==2 or group=='result':tools.append(('people','Both'))
+    if len(n.get('files',[]))==2 or group in ('result','big'):tools.append(('people','Both'))
     buttons=''.join(f'<button data-tool="{k}" aria-label="{v}" aria-pressed="{str(k in ("turn","grid")).lower()}">{v}</button>' for k,v in tools)
     label='<a class="feature" href="pair-07_a.html"><small>FEATURED PAIR</small>High kick &amp; block ↗</a>' if hero else ''
     return f'''<section class="stage">{label}<canvas data-key="{group}" aria-label="Rotating 3D motion preview. Drag to turn." tabindex="0"></canvas>
@@ -135,6 +135,20 @@ def build_convert():
          {'@context':'https://schema.org','@type':'WebApplication','name':'C3D to BVH converter','applicationCategory':'MultimediaApplication',
           'operatingSystem':'Any modern browser','description':'Turns C3D motion capture markers into a BVH skeleton in the browser. Files are not uploaded.',
           'offers':{'@type':'Offer','price':0,'priceCurrency':'USD'},'creator':{'@type':'Person','name':'Jake Vallens'}})
+
+
+def build_full():
+    """The page for the full library, when its folder is at hand (MOTION_FULL)."""
+    full=os.environ.get('MOTION_FULL')
+    if not full:
+        return
+    import build_library
+    html=build_library.build(Path(full),out,os.environ.get('MOTION_FILES','full/'))
+    (out/'library-body.html').unlink()
+    stage=player('big').replace('data-key="big"','data-key="big" data-bin="" data-meta="1,0,1"')
+    page('library','Free motion library',html.replace('PLAYER',stage),
+         {'@context':'https://schema.org','@type':'Dataset','name':'Project Motion full library','description':'Motion capture and animation clips on a shared 21-joint skeleton, as BVH, FBX, GLB and VRMA.',
+          'creator':{'@type':'Person','name':'Jake Vallens'},'distribution':{'@type':'DataDownload','contentUrl':base+'full-catalog.csv','encodingFormat':'text/csv'}})
 
 
 def build_pages():
@@ -186,6 +200,7 @@ codex mcp add motion -- python3 -I "$server"</pre>
 <a href="catalog.json">Read the JSON catalog ↗</a></article>""",
          {'@context':'https://schema.org','@type':'TechArticle','headline':'Use it from Claude or Codex'})
     build_convert()
+    build_full()
     for k,m in moves.items():
         (out/(k+'.json')).write_text(json.dumps(m,ensure_ascii=False,indent=2))
         g=k.split('_')[0]
@@ -210,7 +225,7 @@ codex mcp add motion -- python3 -I "$server"</pre>
     (out/'catalog.json').write_text(json.dumps(list(moves.values()),ensure_ascii=False,indent=2))
     (out/'llms.txt').write_text('# Project Motion\n\n> Use it from Claude or Codex (ai.html). Turn C3D markers into BVH in the browser (convert.html). Each clip has a matching .json file. Free BVH clips. Keep individual credits. Start paired clips together.\n\n'+
         '\n'.join(f'- [{m["name"]}]({base}{k}.html) — {m["license"]}' for k,m in moves.items()))
-    (out/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{esc(base+k)}.html</loc></url>' for k in ['index','guide','ai','convert',*moves])+'</urlset>')
+    (out/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{esc(base+k)}.html</loc></url>' for k in ['index','guide','ai','convert',*(['library'] if os.environ.get('MOTION_FULL') else []),*moves])+'</urlset>')
     cr=dict(data)
     cr['@context']={'@vocab':'https://schema.org/','cr':'http://mlcommons.org/croissant/','dct':'http://purl.org/dc/terms/'}
     cr['dct:conformsTo']='http://mlcommons.org/croissant/1.0'

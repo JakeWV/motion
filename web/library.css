@@ -117,3 +117,18 @@ aside{margin-top:30px}
 .convert small{text-transform:none;letter-spacing:0}
 .logo,nav a{white-space:nowrap}
 @media(max-width:520px){nav a[href="#about"]{display:none}header{gap:8px}.logo{font-size:17px}.logo svg{width:24px}nav .primary{padding:7px 8px}}
+.full .search{flex-wrap:wrap}
+.card{align-self:start;display:block;width:100%;border:0;padding:0;border-radius:0;text-align:left;background:none;min-width:0}
+.card h3{overflow-wrap:anywhere}
+.card:hover canvas{outline:1px solid var(--accent)}
+#more{display:block;margin:34px auto}
+#move{width:min(1080px,94vw);max-height:94vh;border:0;border-radius:16px;padding:26px 30px 30px;background:var(--paper);color:var(--ink);overflow:auto}
+#move::backdrop{background:#20211fb0}
+#move form{position:sticky;top:0;z-index:2;height:0;text-align:right}
+#move #close{background:var(--paper);border-radius:50%;width:44px;height:44px;padding:0}
+#move h2{padding-right:60px;font-size:clamp(22px,2.4vw,32px)}
+#move canvas{height:clamp(280px,46vh,480px)}
+#move .downloads{margin:18px 0;gap:10px}
+#move .downloads a{border:1px solid var(--border);border-radius:8px;padding:10px 15px}
+#move .downloads a.primary{border-color:var(--ink)}
+#takes-label{display:inline-block;margin-top:16px}

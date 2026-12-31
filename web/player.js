@@ -77,15 +77,28 @@ function draw(s){
     line(a,b,shade,rad*2);
  }
 }
+// Full library previews: plain signed millimeters, 12 frames a second.
+async function loadBin(s){
+ const d=s.canvas.dataset,[n,hit,people]=d.meta.split(',').map(Number);
+ try{
+   const r=await fetch(d.bin);if(!r.ok)return;
+   const v=new Int16Array(await r.arrayBuffer()),stride=84*people;
+   s.frames=Array.from({length:n},(_,f)=>Array.from({length:stride/3},(_,j)=>[0,1,2].map(i=>v[f*stride+3*j+i]/1000)));
+   s.meta={n,hit,people,rate:12,tip:8,pad:false,real:true};s.t=s.small?hit/Math.max(1,n-1):0;
+   if(s.range)s.range.max=n-1;
+   draw(s);
+ }catch{}
+}
 const observer=new IntersectionObserver(entries=>{
  for(const e of entries){
     const key=e.target.dataset.key,s=all.get(key);s.visible=e.isIntersecting;
+    if(s.visible&&!s.loading&&e.target.dataset.bin){s.loading=true;loadBin(s)}
     if(s.visible&&!s.loading){
       s.loading=true;const script=document.createElement('script');script.src='previews/'+key+'.js';document.head.append(script);
     }
  }
 });
-for(const canvas of document.querySelectorAll('canvas')){
+function mount(canvas){
  const key=canvas.dataset.key,small=key.endsWith('-small'),box=canvas.parentElement;
  const s={canvas,small,visible:false,angle:small?.24:.32,play:!reduced,turn:!small&&!reduced,grid:true,who:0,t:0,last:0};
  all.set(key,s);observer.observe(canvas);
@@ -106,7 +119,7 @@ for(const canvas of document.querySelectorAll('canvas')){
           canvas.onclick=ev=>{ev.preventDefault();canvas.onclick=null;tapped=true;box.focus();preview(true)};
        }
     };
-    continue;
+    return s;
  }
  s.range=box.querySelector('input');s.output=box.querySelector('output');
  const play=box.querySelector('[data-tool=play]');
@@ -136,13 +149,16 @@ for(const canvas of document.querySelectorAll('canvas')){
     else return;
     e.preventDefault();
  };
+ return s;
 }
+for(const canvas of document.querySelectorAll('canvas'))mount(canvas);
+function unmount(canvas){observer.unobserve(canvas);all.delete(canvas.dataset.key)}
 let last=0;
 function tick(now){
  const dt=Math.min(.08,(now-last)/1000);last=now;
  for(const s of all.values()){
     if(!s.visible||!s.meta)continue;
-    if(s.play)s.t=(s.t+dt*(s.slow?.5:1)/(s.small?2.9:(s.meta.n-1)/s.meta.rate))%1;
+    if(s.play)s.t=(s.t+dt*(s.slow?.5:1)/(s.small&&!s.meta.real?2.9:Math.max(1,s.meta.n-1)/s.meta.rate))%1;
     if(s.turn)s.angle+=dt*.15;
     if((s.play||s.turn)&&now-s.last>(s.small?55:12)){draw(s);s.last=now}
  }

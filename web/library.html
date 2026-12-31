@@ -1,0 +1,14 @@
+<section id="library" class="full"><h1>{MOVES} free moves on one skeleton</h1>
+<p class="facts">{HOURS} hours of motion in {FILES} files, as BVH, FBX, GLB and VRMA. Free for commercial use under each move’s license, with credit.</p>
+<div class="search"><input id="find" type="search" placeholder="Search kick, zombie walk, sit down…" aria-label="Search moves" autocomplete="off">
+<select id="kinds" aria-label="Kind"><option value="">All kinds</option>{KINDS}</select>
+<select id="people" aria-label="People"><option value="">Any number</option><option value="1">One person</option><option value="2">Two people</option></select>
+<select id="sources" aria-label="Source and license"><option value="">All sources</option>{SOURCES}</select></div>
+<div class="bar"><h2>Moves</h2><output id="total" aria-live="polite"></output></div>
+<p hidden id="none">Nothing fits those words. Try fewer, or a plainer one like <button data-try="kick">kick</button> <button data-try="dance">dance</button> <button data-try="fall">fall</button></p>
+<div class="cards" id="grid"></div><button id="more" hidden>Show more</button></section>
+<dialog id="move" aria-labelledby="move-name"><form method="dialog"><button aria-label="Close" id="close">✕</button></form>
+<h2 id="move-name"></h2><p id="move-facts"></p>PLAYER
+<label id="takes-label">Take <select id="takes"></select></label>
+<div class="downloads" id="gets"></div><p id="move-credit"></p><button id="copy-credit">Copy credit</button></dialog>
+<script defer src="library.js"></script>
