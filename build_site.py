@@ -96,8 +96,7 @@ def meta(k):
             'creditText':m['credit'],'distribution':{'@type':'DataDownload','contentUrl':base+'files/'+k+'.bvh','encodingFormat':'application/octet-stream'}}
 
 
-# Where the complete packs live. Set MOTION_DOWNLOADS to the public address when there is one.
-DOWNLOADS=os.environ.get('MOTION_DOWNLOADS','packs/all.zip')
+DOWNLOADS='downloads.html' if os.environ.get('MOTION_FULL') else 'packs/all.zip'
 
 
 def page(key,title,html,schema):
@@ -149,11 +148,38 @@ def build_full():
     import build_library
     html=build_library.build(Path(full),out,os.environ.get('MOTION_FILES','full/'))
     (out/'library-body.html').unlink()
+    build_downloads(Path(full))
     stage=player('big').replace('data-key="big"','data-key="big" data-bin="" data-meta="1,0,1"')
     hero='<noscript><img width="100%" alt="Pair 07, from stance through a high kick and recovery" src="karate.png"><p>The library needs scripts. The <a href="full-catalog.csv">catalog</a> lists every move.</p></noscript>'+player('pair-07',True)
     page('index','Free motion library',hero+html.replace('PLAYER',stage),
          {'@context':'https://schema.org','@type':'Dataset','name':'Project Motion full library','description':'Motion capture and animation clips on a shared 21-joint skeleton, as BVH, FBX, GLB and VRMA.',
           'creator':{'@type':'Person','name':'Jake Vallens'},'distribution':{'@type':'DataDownload','contentUrl':base+'full-catalog.csv','encodingFormat':'text/csv'}})
+
+
+def build_downloads(full):
+    """One table of packs. MOTION_PACKS is the public address of the zip files."""
+    address=os.environ.get('MOTION_PACKS','packs-full/')
+    names=[('fighting-pairs','Fighting, two people','Strikes with blocks and answers, in step'),
+           ('fighting-solo','Fighting, one person','Punches, kicks, blocks, dodges, sword, bow, pistol'),
+           ('pushed-and-hurt','Pushed and hurt','Shoves, stumbles, falls, limps'),
+           ('walk-and-run','Walk and run','100 styles, turns, starts and stops'),
+           ('jump-climb-sneak','Jump, climb, sneak','Also crawling, rolling and swimming'),
+           ('dance-and-sport','Dance and sport','Dance, ball games, throws'),
+           ('everyday-and-social','Everyday and social','Idle, sit, carry, gesture, chores, two-person scenes'),
+           ('zombies-and-creatures','Zombies and creatures','Zombies and people acting as animals')]
+    body=''
+    for key,title,text in names:
+        with zipfile.ZipFile(full/f'packs/motion-{key}-bvh.zip') as z:
+            count=sum(n.endswith('.bvh') for n in z.namelist())
+        links=''
+        for f in ('bvh','fbx','glb','vrma'):
+            size=(full/f'packs/motion-{key}-{f}.zip').stat().st_size/1e6
+            links+=f'<a href="{address}motion-{key}-{f}.zip" download>{f.upper()} <small>{size/1000:.1f} GB</small></a>' if size>=1000 else f'<a href="{address}motion-{key}-{f}.zip" download>{f.upper()} <small>{size:.0f} MB</small></a>'
+        body+=f'<li><div><h2>{title}</h2><p>{text}. {count:,} clips.</p></div><div class="downloads">{links}</div></li>'
+    page('downloads','Download packs',f'''<article class="packs"><h1>Download packs</h1>
+<p>Pick what you need, in the format your tool reads: <b>BVH</b> for Blender, <b>FBX</b> for Unity and Unreal, <b>GLB</b> for Godot, Defold and the web, <b>VRMA</b> for VRM avatars. Credits and licenses are inside each ZIP. A clip can be in more than one pack.</p>
+<p><a href="packs/starter.zip" download>Starter pack: 30 BVH clips and the import guide ↓</a> · <a href="full-catalog.csv" download>List of every clip, CSV ↓</a></p><ul>{body}</ul></article>''',
+         {'@context':'https://schema.org','@type':'Dataset','name':'Project Motion packs','description':'Themed ZIP files of motion clips as BVH, FBX, GLB and VRMA.','creator':{'@type':'Person','name':'Jake Vallens'}})
 
 
 def build_pages():
@@ -230,7 +256,7 @@ codex mcp add motion -- python3 -I "$server"</pre>
     (out/'catalog.json').write_text(json.dumps(list(moves.values()),ensure_ascii=False,indent=2))
     (out/'llms.txt').write_text('# Project Motion\n\n> Use it from Claude or Codex (ai.html). Turn C3D markers into BVH in the browser (convert.html). Each clip has a matching .json file. Free motion clips. full-catalog.csv lists the whole library, with licenses. Keep individual credits. Start paired clips together.\n\n'+
         '\n'.join(f'- [{m["name"]}]({base}{k}.html) — {m["license"]}' for k,m in moves.items()))
-    (out/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{esc(base+k)}.html</loc></url>' for k in ['index','guide','ai','convert',*(['studied'] if os.environ.get('MOTION_FULL') else []),*moves])+'</urlset>')
+    (out/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{esc(base+k)}.html</loc></url>' for k in ['index','guide','ai','convert',*(['studied','downloads'] if os.environ.get('MOTION_FULL') else []),*moves])+'</urlset>')
     cr=dict(data)
     cr['@context']={'@vocab':'https://schema.org/','cr':'http://mlcommons.org/croissant/','dct':'http://purl.org/dc/terms/'}
     cr['dct:conformsTo']='http://mlcommons.org/croissant/1.0'

@@ -132,3 +132,11 @@ aside{margin-top:30px}
 #move .downloads a{border:1px solid var(--border);border-radius:8px;padding:10px 15px}
 #move .downloads a.primary{border-color:var(--ink)}
 #takes-label{display:inline-block;margin-top:16px}
+.packs ul{list-style:none;padding:0;margin:30px 0}
+.packs li{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border-top:1px solid var(--border);padding:20px 0}
+.packs h2{font-size:21px}
+.packs li p{margin:5px 0 0}
+.packs .downloads{margin:0;gap:9px}
+.packs .downloads a{border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-weight:500}
+.packs .downloads small{display:inline;text-transform:none;letter-spacing:0;margin-left:4px}
+.packs p a{color:#ad3b13;text-decoration:underline;text-underline-offset:4px}
