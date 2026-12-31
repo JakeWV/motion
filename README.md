@@ -1,10 +1,21 @@
 # Project Motion
 
-A library of BVH moves on one 21-joint skeleton, plus an offline C3D converter. Retargeting and motion direction by Jake Vallens.
+**6,606 free human moves on one skeleton.** 32 hours in 7,311 clips, as BVH, FBX, GLB and VRMA, each with a plain name, search words, license and credit. By Jake Vallens.
+
+Free recordings of human motion are spread over many sites and skeletons, and some exist only as raw marker dots. Project Motion brings seven sources onto one 21-joint skeleton and ships the tools that did it.
+
+| | |
+|---|---|
+| **The library** | [Every clip, with its license](library/catalog.csv) · [Credits](library/CREDITS.md). The files are too large for this repository. |
+| **In this repository** | 144 studied moves in [clips](clips), with timings, descriptions and floor contacts |
+| **Convert your own** | [C3D marker dots to BVH](CONVERSION.md), here or on the converter page in a browser. [BVH to VRMA](vrma.py) |
+| **Search** | `python -I find.py "zombie walk"`, or [connect Claude or Codex](#browse-and-search-offline) |
 
 ![Four frames of pair 07 from the BVHs. The striker in green lifts a foot, kicks toward the raised guard and recovers.](karate.png)
 
-**Try the kick above.** Load [the striker](clips/pair-07_a.bvh) and [the partner](clips/pair-07_b.bvh) at the same origin. Start both at frame zero. Play at 250 frames per second. The marked strike is frame 180, 0.72 seconds in.
+**Try the kick above.** Load [the striker](clips/pair-07_a.bvh) and [the partner](clips/pair-07_b.bvh) at the same origin. Start both at frame zero. The strike is frame 180, 0.72 seconds in.
+
+## The studied moves
 
 | Browse | What you get |
 |---|---|
@@ -26,11 +37,11 @@ python -I c3d2bvh.py input.c3d raw/example
 python -I check.py
 ```
 
-**Licenses** · The [MIT license](LICENSE) covers the tool and its documentation. Each motion keeps its own terms. Kyokushin recordings, pad tracks and Overarm Throwing Practice are CC0. ACCAD is CC BY 3.0. The 100STYLE walks, Jake Vallens cross and DeCIMo pushes are CC BY 4.0. Keep the credit and change details from each clip’s companion text file.
+**Licenses** · The [MIT license](LICENSE) covers the tool and its documentation. Each motion keeps its own terms. Kyokushin recordings, pad tracks and Overarm Throwing Practice are CC0. ACCAD is CC BY 3.0. The 100STYLE walks, Jake Vallens cross and DeCIMo pushes are CC BY 4.0. Keep the credit and change details from each clip’s companion text file. The full library adds CMU recordings, which are free for research and commercial projects with CMU's acknowledgment, and Quaternius animation, which is CC0. The mapping, names and tags are CC BY 4.0, Jake Vallens.
 
 ### Browse and search offline
 
-Run `python -I make.py` with NumPy installed, then open `site/index.html` directly. The build checks all 227 clips and replaces the generated `site/` after validation. Keep local edits outside that folder. The site includes 218 BVH files in 144 moves. It excludes rough studies. Drag the player to turn, or focus it and use the arrow keys. Space pauses playback. The timeline buttons jump to frames. The downloads retain the source frame rate.
+Run `python -I make.py` with NumPy installed, then open `site/index.html` directly. The build checks the 227 studied clips and replaces the generated `site/` after validation. Keep local edits outside that folder. The site includes 218 BVH files in 144 moves. It excludes rough studies. Drag the player to turn, or focus it and use the arrow keys. Space pauses playback. The timeline buttons jump to frames. The downloads retain the source frame rate.
 
 ```sh
 python -I find.py "someone blocks a kick to the head"
@@ -38,6 +49,8 @@ python -I make.py
 ```
 
 The [starter list](starter.txt) makes `site/packs/starter.zip` with 30 clips, their credits and the [import guide](web/guide.html). Each move has matching HTML and JSON pages. See `site/ai.html` for Claude and Codex setup. The full [JSON catalog](catalog.json) includes rough studies. The site catalog contains only downloadable clips.
+
+Set `MOTION_FULL` to the folder of the full library to build its pages too.
 
 The finder uses only the Python standard library. To connect an MCP client, launch `python -I /absolute/path/to/mcp_server.py` over standard input and output. Use `search_motions` with a string `query` and optional integer `limit`, then `get_motion` or `get_credit` with the returned `id`. The server reads local data and opens no network port.
 

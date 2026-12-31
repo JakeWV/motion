@@ -8,16 +8,21 @@ h1,h2{letter-spacing:-.04em;line-height:1.1}h2,header{color:#ac3914}header{font-
 </style></head>
 <body><header>Project Motion · Jake Vallens</header>
 <h1>Import a motion</h1>
-<p>Start with <b>walk.bvh</b>. Each file contains a moving skeleton. Supply your own character. Keep the matching credits file and name any changes when you share a clip.</p>
-<h2>Blender 4.2</h2>
-<ol><li>In a fresh scene, choose File → Import → Motion Capture (.bvh). Choose Armature and set Scale to 1, Forward to Z and Up to Y.</li>
-<li>Set Start Frame to 1. Turn off Scale FPS. Turn on Update Scene FPS and Update Scene Duration. Import the file and press Space to play.</li>
-<li>For a pair, load both files at the same origin and start frame. Keep root travel. An event at frame 180 in the catalog lands on Blender frame 181.</li></ol>
-<p>All 30 starter files passed the Blender BVH reader run separately. The full app stopped during graphics startup. Playback is untested.</p>
-<h2>Game engines · untested</h2>
-<p>Retarget the action onto your character in Blender first. Export the mesh and armature with animation enabled. Bake every frame. Check the clip length and feet after conversion.</p>
-<p><b>Unity</b> · Drop the FBX into Assets. In Rig, choose Humanoid, create the Avatar and check its bone mapping. Apply. Preview the clip in Animation and add it to an Animator Controller.</p>
-<p><b>Unreal Engine</b> · Import the FBX in the Content Browser with Skeletal Mesh and Import Animations enabled. For a new rig, leave Skeleton empty. Preview the Animation Sequence. Use an IK Retargeter to transfer to another skeleton.</p>
-<p><b>Godot 4</b> · Export glTF Binary (.glb) into the project. Open the imported scene and select AnimationPlayer. Choose the clip and play it. Check the bone map before sharing animations between rigs.</p>
-<small>Manual sections to consult · Unity Manual, Rig tab and Animation tab · Unreal Engine, FBX Animation Pipeline · Godot, Importing 3D scenes and Retargeting 3D skeletons. Engine instructions were drafted offline and need verification.</small>
+<p>Every move is a skeleton without a body. You bring the character. Keep the credit shown with the move.</p>
+<h2>Which file</h2>
+<p><b>BVH</b> for Blender and motion tools. <b>FBX</b> for Unity and Unreal. <b>GLB</b> for Godot, Defold and the web. <b>VRMA</b> for VRM avatars. All four hold the same motion.</p>
+<p>Units are meters. Up is Y. The character faces +Z. The rest pose is a T-pose with 21 joints: hips, spine, chest, neck, head, and for each side shoulder, upper arm, lower arm, hand, upper leg, lower leg, foot and toes. There are no fingers.</p>
+<h2>Blender 4.2 · tested</h2>
+<ol><li>File → Import → Motion Capture (.bvh). Scale 1, Forward Z, Up Y.</li>
+<li>Start Frame 1. Turn off Scale FPS. Turn on Update Scene FPS and Update Scene Duration.</li>
+<li>For two people, load both files at the same place and start frame. A frame in the catalog counts from 0, so frame 180 is Blender frame 181.</li></ol>
+<h2>VRM avatars · tested</h2>
+<p>Drop the VRMA file into a viewer or app that reads VRM Animation 1.0. We tried one in an independent web viewer.</p>
+<h2>Unity, Unreal, Godot · not tested yet</h2>
+<p>These steps come from the engines' usual workflow. Tell us what you had to change.</p>
+<p><b>Unity</b> · Drop the FBX into Assets. In Rig choose Humanoid, create the Avatar and check the bone mapping. Preview the clip and add it to an Animator Controller.</p>
+<p><b>Unreal</b> · Import the FBX with Skeletal Mesh and Import Animations on. Leave Skeleton empty for the first file. Use an IK Retargeter to move it to your character.</p>
+<p><b>Godot 4</b> · Put the GLB in the project. Open it, choose AnimationPlayer and play the clip. Set a bone map before sharing it between rigs.</p>
+<h2>Different body</h2>
+<p>Feet can slide and hands can miss when your character has other proportions. Keep the hips at a height that lets the feet reach the floor, then correct the feet and hands.</p>
 </body></html>

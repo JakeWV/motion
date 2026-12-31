@@ -10,6 +10,14 @@ NOTES=json.loads((ROOT/'motion-notes.json').read_text())
 with (ROOT/'catalog.csv').open() as stream:
     MOVES={r['id']:r for r in csv.DictReader(stream)}
 
+# The whole library, one row a clip. The files themselves live outside this repository.
+FULL_FILE=ROOT/'library'/'catalog.csv'
+FULL={}
+if FULL_FILE.exists():
+    with FULL_FILE.open() as stream:
+        FULL={r['id']:r for r in csv.DictReader(stream)}
+FORMATS=('bvh','fbx','glb','vrma')
+
 EXTRA={
     'walk':['A relaxed forward walk that loops with each stride.','Walk straight ahead at a steady pace.','A traveling walk cycle for a game character.'],
     'cross':['Step in and throw a straight right punch.','A boxing cross with the left hand near the guard.','The fighter shifts forward, extends the right arm and recovers.'],
@@ -28,6 +36,9 @@ def words(s):
 
 
 def get_motion(key):
+    if key not in MOVES and key in FULL:
+        r=FULL[key]
+        return dict(**r,files={f:f'{f}/{r["path"][:-4]}.{f}' for f in FORMATS})
     r=MOVES[key]
     note=NOTES.get(key.split('_')[0],{})
     desc=EXTRA[key] if key in EXTRA else note['partner_descriptions' if key.endswith('_b') else 'descriptions']
@@ -36,10 +47,47 @@ def get_motion(key):
 
 
 def get_credit(key):
-    return {k:MOVES[key][k] for k in ['id','source','license','credit','changes']}
+    row=MOVES.get(key) or FULL[key]
+    return {k:row[k] for k in ['id','source','license','credit','changes']}
+
+
+def stems(w):
+    options=[w,re.sub('(ing|ed|es|s)$','',w),re.sub(r'([a-z])\1(ing|ed)$',r'\1',w)]
+    return [x for x in dict.fromkeys(options) if len(x)>2]
+
+
+def search_full(query,limit):
+    """Every word must fit the name or the search words. One result for each kind of move, with its number of takes."""
+    tokens=[w for w in dict.fromkeys(words(query)) if w not in IGNORE]
+    if not tokens:
+        return []
+    groups={}
+    for key,r in FULL.items():
+        name=words(re.sub(r' · take \d+$','',r['name']))
+        tags=words(r['keywords']+' '+r['kind']+' '+r['source']+' '+r['license'])
+        if r['partner']:
+            tags+=['pair','two','person']
+        fit=lambda w,known:w in known or any(t.startswith(x) for x in stems(w) for t in known)
+        score=0
+        for w in tokens:
+            if fit(w,name):score+=4
+            elif fit(w,tags):score+=1
+            else:break
+        else:
+            group=groups.setdefault((r['source'],tuple(name)),[score-.05*len(name),key,0])
+            group[2]+=1
+    return [dict(get_credit(k),name=re.sub(r' · take \d+$','',FULL[k]['name']),takes=n,partner=FULL[k]['partner'],
+                 files=get_motion(k)['files']) for _,k,n in sorted(groups.values(),key=lambda x:(-x[0],x[1]))[:limit]]
 
 
 def search_motions(query,limit=10):
+    limit=max(1,min(50,limit))
+    # The studied clips first: they carry timings and descriptions. Then the rest of the library.
+    first=search_studied(query,limit)
+    return first+search_full(query,limit-len(first)) if len(first)<limit else first
+
+
+def search_studied(query,limit=10):
     tokens=set(words(query))-IGNORE
     result=[]
     for key,r in MOVES.items():

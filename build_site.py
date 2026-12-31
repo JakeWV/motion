@@ -96,16 +96,20 @@ def meta(k):
             'creditText':m['credit'],'distribution':{'@type':'DataDownload','contentUrl':base+'files/'+k+'.bvh','encodingFormat':'application/octet-stream'}}
 
 
+# Where the complete packs live. Set MOTION_DOWNLOADS to the public address when there is one.
+DOWNLOADS=os.environ.get('MOTION_DOWNLOADS','packs/all.zip')
+
+
 def page(key,title,html,schema):
-    (out/(key+'.html')).write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
+    (out/(key+'.html')).write_text((f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(title)} · Project Motion</title>
 <noscript><style>.stage,.cards canvas,.search,#copy{{display:none}}</style></noscript><link rel="stylesheet" href="library.css"><script type="application/ld+json">{json.dumps(schema)}</script>
 <script defer src="player.js"></script></head><body>
 <header><a class="logo" href="index.html"><svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true"><path d="M3 26L15 6M14 26L26 6M25 26L37 6" stroke="#da5229" stroke-width="6"/></svg>Project Motion</a>
-<nav><a href="index.html#library">Library</a><a href="convert.html">Convert C3D</a><a href="#about">About</a><a class="primary" href="packs/all.zip" download>Download all ↓</a></nav></header>
+<nav><a href="index.html#library">Library</a><a href="convert.html">Convert C3D</a><a href="#about">About</a><a class="primary" href="DOWNLOADS">Download ↓</a></nav></header>
 <main>{html}</main>
-<footer id="about"><h2>About Project Motion</h2><p>Jake Vallens · motion directed and library built with AI agents. These free BVH files share one skeleton. Keep each clip’s credit and check its license before use.</p>
-<a href="catalog.json">Catalog</a> · <a href="croissant.json">Croissant</a> · <a href="ai.html">Use it from Claude or Codex</a> · <a href="llms.txt">Text index</a></footer></body></html>''')
+<footer id="about"><h2>About Project Motion</h2><p>Jake Vallens · motion directed and library built with AI agents. These free moves share one skeleton. Keep each clip’s credit and check its license before use.</p>
+<a href="catalog.json">Catalog</a> · <a href="guide.html">Import guide</a> · <a href="croissant.json">Croissant</a> · <a href="ai.html">Use it from Claude or Codex</a> · <a href="llms.txt">Text index</a></footer></body></html>''').replace('DOWNLOADS',DOWNLOADS))
 
 
 def player(group,hero=False):
@@ -146,7 +150,8 @@ def build_full():
     html=build_library.build(Path(full),out,os.environ.get('MOTION_FILES','full/'))
     (out/'library-body.html').unlink()
     stage=player('big').replace('data-key="big"','data-key="big" data-bin="" data-meta="1,0,1"')
-    page('library','Free motion library',html.replace('PLAYER',stage),
+    hero='<noscript><img width="100%" alt="Pair 07, from stance through a high kick and recovery" src="karate.png"><p>The library needs scripts. The <a href="full-catalog.csv">catalog</a> lists every move.</p></noscript>'+player('pair-07',True)
+    page('index','Free motion library',hero+html.replace('PLAYER',stage),
          {'@context':'https://schema.org','@type':'Dataset','name':'Project Motion full library','description':'Motion capture and animation clips on a shared 21-joint skeleton, as BVH, FBX, GLB and VRMA.',
           'creator':{'@type':'Person','name':'Jake Vallens'},'distribution':{'@type':'DataDownload','contentUrl':base+'full-catalog.csv','encodingFormat':'text/csv'}})
 
@@ -176,7 +181,7 @@ def build_pages():
         cards.append(f'''<a href="{k}.html" data-kind="{kind}" data-terms="{esc(terms)}" data-license="{m['license']}">
 <canvas data-key="{g}-small" aria-hidden="true"></canvas><small>{kind} &nbsp; / &nbsp; {float(m['seconds']):.2f} s &nbsp; / &nbsp; {m['license']}</small><h3>{esc(m['name'])}</h3></a>''')
     options=json.dumps([ALIASES,sorted(IGNORE)])
-    page('index','Free BVH library','<noscript><img width="100%" alt="Pair 07, from stance through a high kick and recovery" src="karate.png"></noscript>'+player('pair-07',True)+f'''
+    page('studied' if os.environ.get('MOTION_FULL') else 'index','Studied moves','<noscript><img width="100%" alt="Pair 07, from stance through a high kick and recovery" src="karate.png"></noscript>'+player('pair-07',True)+f'''
 <section id="library"><h1>Free motion capture and animation on one shared skeleton.</h1>
 <p class="facts">{len(groups)} moves · Free for commercial use under each clip’s license. BVH imports into Blender. For Unity, Unreal and Godot, convert first. <a href="guide.html">Import guide ↗</a></p>
 <p class="facts"><a href="packs/starter.zip" download>Starter pack · 30 clips and guide ↓</a> · <a href="ai.html">Use it from Claude or Codex ↗</a></p>
@@ -223,9 +228,9 @@ codex mcp add motion -- python3 -I "$server"</pre>
 <p>{esc(m['grade_reason'])}</p>{related}</div><aside><div class="downloads">{opts}</div><h2>Credit · {m['license']}</h2>
 <p id="credit">{esc(m['credit'])} · Project Motion</p><a href="files/{k}.credits.txt">Full credit and source</a> <button id="copy">Copy credit</button><p>{esc(m['changes'])}</p></aside></div></article>''',meta(k))
     (out/'catalog.json').write_text(json.dumps(list(moves.values()),ensure_ascii=False,indent=2))
-    (out/'llms.txt').write_text('# Project Motion\n\n> Use it from Claude or Codex (ai.html). Turn C3D markers into BVH in the browser (convert.html). Each clip has a matching .json file. Free BVH clips. Keep individual credits. Start paired clips together.\n\n'+
+    (out/'llms.txt').write_text('# Project Motion\n\n> Use it from Claude or Codex (ai.html). Turn C3D markers into BVH in the browser (convert.html). Each clip has a matching .json file. Free motion clips. full-catalog.csv lists the whole library, with licenses. Keep individual credits. Start paired clips together.\n\n'+
         '\n'.join(f'- [{m["name"]}]({base}{k}.html) — {m["license"]}' for k,m in moves.items()))
-    (out/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{esc(base+k)}.html</loc></url>' for k in ['index','guide','ai','convert',*(['library'] if os.environ.get('MOTION_FULL') else []),*moves])+'</urlset>')
+    (out/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{esc(base+k)}.html</loc></url>' for k in ['index','guide','ai','convert',*(['studied'] if os.environ.get('MOTION_FULL') else []),*moves])+'</urlset>')
     cr=dict(data)
     cr['@context']={'@vocab':'https://schema.org/','cr':'http://mlcommons.org/croissant/','dct':'http://purl.org/dc/terms/'}
     cr['dct:conformsTo']='http://mlcommons.org/croissant/1.0'
