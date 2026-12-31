@@ -1,0 +1,994 @@
+trial,family,first,last,hit,side,height,response,quality,reason,clip,group
+0,5,495,1057,745,right,high,arm guard,rough,wide gap,,5-right-high-arm-guard
+0,5,1771,2333,2021,right,high,arm guard,rough,abrupt turn,,5-right-high-arm-guard
+1,3,82,613,394,right,middle,left leg lift,rough,arms extended at boundary,,3-right-middle-left-leg-lift
+1,3,621,1049,832,right,middle,leg lift,rough,abrupt turn,,3-right-middle-leg-lift
+1,3,1080,1445,1266,right,middle,leg lift,rough,abrupt turn,,3-right-middle-leg-lift
+2,3,224,645,440,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+2,3,688,1065,850,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+2,3,1100,1530,1280,right,low,left leg lift,usable,reviewed cut,pair-05,3-right-low-left-leg-lift
+3,4,232,643,427,right,high,arm guard,rough,gap changed,,4-right-high-arm-guard
+3,4,664,1082,860,right,high,arm guard,rough,"abrupt turn, gap changed",,4-right-high-arm-guard
+3,4,1125,1506,1304,right,high,arm guard,rough,"abrupt turn, gap changed",,4-right-high-arm-guard
+4,1,34,541,346,left,middle,step forward,rough,arms extended at boundary,,1-left-middle-step-forward
+4,1,584,956,737,left,middle,left arm guard,usable,within cut limits,pair-74,1-left-middle-left-arm-guard
+4,1,995,1353,1176,right,middle,holds position,usable,alternate take,,1-right-middle-holds-position
+5,4,83,601,351,right,high,right arm guard,rough,arms extended at boundary,,4-right-high-right-arm-guard
+5,4,710,1223,909,right,high,right arm guard,usable,reviewed cut,pair-08,4-right-high-right-arm-guard
+5,4,1246,1643,1454,right,high,right arm guard,usable,alternate take,,4-right-high-right-arm-guard
+6,3,127,596,377,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+6,3,596,1032,816,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+6,3,1032,1498,1248,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+7,3,166,579,346,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+7,3,579,1034,812,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+7,3,1039,1451,1257,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+8,2,0,310,181,left,middle,arm guard,rough,marker fit,,2-left-middle-arm-guard
+8,2,318,576,456,right,middle,arm guard,rough,marker fit,,2-right-middle-arm-guard
+8,2,576,875,697,left,middle,arm guard,rough,marker fit,,2-left-middle-arm-guard
+9,4,269,715,518,right,high,left arm guard,usable,alternate take,,4-right-high-left-arm-guard
+9,4,750,1108,913,right,high,arm guard,rough,gap changed,,4-right-high-arm-guard
+9,4,1124,1554,1304,right,high,left arm guard,usable,reviewed cut,pair-07,4-right-high-left-arm-guard
+10,3,543,1007,793,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+10,3,1031,1438,1221,right,low,leg lift,rough,wide gap,,3-right-low-leg-lift
+10,3,1454,1905,1655,right,low,left leg lift,usable,alternate take,,3-right-low-left-leg-lift
+11,4,39,528,351,left,high,arm guard,rough,gap changed,,4-left-high-arm-guard
+11,4,644,1001,831,left,high,arm guard,rough,gap changed,,4-left-high-arm-guard
+11,4,1102,1522,1283,left,high,arm guard,rough,"abrupt turn, gap changed",,4-left-high-arm-guard
+12,5,1728,2315,2009,right,middle,arm guard,rough,abrupt turn,,5-right-middle-arm-guard
+13,5,257,759,507,right,high,step forward,usable,within cut limits,pair-39,5-right-high-step-forward
+13,5,910,1424,1160,right,high,arm guard,rough,wide gap,,5-right-high-arm-guard
+13,5,1698,2178,1938,right,high,arm guard,rough,"gap changed, wide gap",,5-right-high-arm-guard
+14,4,727,1255,971,right,high,arm guard,rough,gap changed,,4-right-high-arm-guard
+14,4,1706,2251,1956,right,high,left arm guard,usable,alternate take,,4-right-high-left-arm-guard
+14,4,2296,2796,2546,right,high,left arm guard,rough,incomplete stance,,4-right-high-left-arm-guard
+15,2,222,627,434,right,middle,arm guard,rough,abrupt turn,,2-right-middle-arm-guard
+15,2,627,1018,820,right,middle,left arm guard,usable,alternate take,,2-right-middle-left-arm-guard
+15,2,1029,1499,1216,right,middle,arm guard,rough,abrupt turn,,2-right-middle-arm-guard
+16,3,170,674,410,left,middle,right leg lift,usable,alternate take,,3-left-middle-right-leg-lift
+16,3,790,1290,1040,left,middle,right leg lift,usable,within cut limits,pair-60,3-left-middle-right-leg-lift
+16,3,1318,1818,1568,left,middle,right leg lift,usable,alternate take,,3-left-middle-right-leg-lift
+17,4,79,631,381,right,high,arm guard,rough,abrupt turn,,4-right-high-arm-guard
+17,4,690,1159,929,right,high,left arm guard,usable,alternate take,,4-right-high-left-arm-guard
+17,4,1162,1613,1389,right,high,left arm guard,usable,alternate take,,4-right-high-left-arm-guard
+18,4,198,562,391,left,high,arm guard,rough,abrupt turn,,4-left-high-arm-guard
+18,4,562,926,733,left,high,right arm guard,usable,alternate take,,4-left-high-right-arm-guard
+18,4,930,1368,1120,left,high,left arm guard,usable,within cut limits,pair-72,4-left-high-left-arm-guard
+19,3,428,881,663,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+19,3,895,1307,1100,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+19,3,1314,1764,1514,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+20,1,25,401,275,left,high,right arm guard,rough,arms extended at boundary,,1-left-high-right-arm-guard
+20,1,437,718,600,left,high,right arm guard,usable,alternate take,,1-left-high-right-arm-guard
+20,1,785,1133,903,left,high,right arm guard,usable,alternate take,,1-left-high-right-arm-guard
+21,5,497,1058,755,right,high,arm guard,rough,"abrupt turn, wide gap",,5-right-high-arm-guard
+21,5,1108,1649,1362,right,high,arm guard,rough,wide gap,,5-right-high-arm-guard
+21,5,1769,2269,2019,right,high,arm guard,rough,wide gap,,5-right-high-arm-guard
+22,5,496,1024,749,right,high,arm guard,rough,"abrupt turn, gap changed, wide gap",,5-right-high-arm-guard
+22,5,1166,1673,1423,right,high,arm guard,rough,"abrupt turn, wide gap",,5-right-high-arm-guard
+23,1,85,552,335,left,middle,arm guard,rough,marker fit,,1-left-middle-arm-guard
+23,1,580,968,769,left,middle,arm guard,rough,marker fit,,1-left-middle-arm-guard
+23,1,973,1340,1178,right,middle,arm guard,rough,marker fit,,1-right-middle-arm-guard
+23,1,1340,1686,1502,left,middle,holds position,rough,marker fit,,1-left-middle-holds-position
+23,1,1707,2080,1871,left,middle,arm guard,rough,"abrupt turn, marker fit",,1-left-middle-arm-guard
+23,1,2080,2539,2289,left,middle,arm guard,rough,marker fit,,1-left-middle-arm-guard
+24,5,241,698,438,right,high,lean back,rough,wide gap,,5-right-high-lean-back
+24,5,706,1225,973,right,high,arm guard,rough,wide gap,,5-right-high-arm-guard
+24,5,1277,1807,1553,right,high,step back,usable,reviewed cut,pair-10,5-right-high-step-back
+25,1,34,433,286,left,high,right arm guard,rough,arms extended at boundary,,1-left-high-right-arm-guard
+25,1,445,734,580,left,high,step forward,usable,within cut limits,pair-44,1-left-high-step-forward
+25,1,777,1040,927,right,high,arm guard,rough,short recovery,,1-right-high-arm-guard
+25,1,1051,1383,1153,left,middle,arm guard,rough,short recovery,,1-left-middle-arm-guard
+26,3,1,398,213,right,middle,leg lift,rough,"abrupt turn, marker fit",,3-right-middle-leg-lift
+26,3,412,774,583,right,middle,leg lift,rough,marker fit,,3-right-middle-leg-lift
+26,3,774,1244,966,right,middle,leg lift,rough,"abrupt turn, marker fit",,3-right-middle-leg-lift
+27,3,19,387,263,left,middle,leg lift,rough,marker fit,,3-left-middle-leg-lift
+27,3,420,649,532,right,middle,leg lift,rough,"marker fit, short recovery",,3-right-middle-leg-lift
+27,3,651,945,766,left,middle,leg lift,rough,"marker fit, short recovery",,3-left-middle-leg-lift
+28,1,9,456,287,left,middle,right arm guard,rough,arms extended at boundary,,1-left-middle-right-arm-guard
+28,1,495,796,627,left,middle,right arm guard,usable,alternate take,,1-left-middle-right-arm-guard
+28,1,834,1202,966,left,high,right arm guard,usable,alternate take,,1-left-high-right-arm-guard
+29,2,42,599,318,right,middle,step back,rough,arms extended at boundary,,2-right-middle-step-back
+29,2,703,1142,892,right,middle,right arm guard,usable,alternate take,,2-right-middle-right-arm-guard
+29,2,1207,1599,1401,right,middle,step back,usable,reviewed cut,pair-04,2-right-middle-step-back
+30,5,172,690,440,right,middle,arm guard,rough,abrupt turn,,5-right-middle-arm-guard
+30,5,767,1217,1001,right,middle,right arm guard,usable,reviewed cut,pair-09,5-right-middle-right-arm-guard
+30,5,1281,1759,1509,right,high,right arm guard,usable,alternate take,,5-right-high-right-arm-guard
+31,5,257,781,503,right,high,arm guard,rough,wide gap,,5-right-high-arm-guard
+31,5,1032,1594,1282,right,high,arm guard,rough,wide gap,,5-right-high-arm-guard
+32,2,282,743,528,right,middle,right arm guard,usable,alternate take,,2-right-middle-right-arm-guard
+32,2,778,1208,958,right,middle,right arm guard,usable,reviewed cut,pair-03,2-right-middle-right-arm-guard
+32,2,1207,1648,1398,right,middle,left arm guard,usable,alternate take,,2-right-middle-left-arm-guard
+33,4,25,516,328,right,high,arm guard,rough,abrupt turn,,4-right-high-arm-guard
+33,4,557,898,705,right,high,right arm guard,usable,alternate take,,4-right-high-right-arm-guard
+33,4,922,1317,1091,right,high,arm guard,rough,gap changed,,4-right-high-arm-guard
+34,3,83,645,395,right,low,left leg lift,rough,arms extended at boundary,,3-right-low-left-leg-lift
+34,3,810,1251,1060,right,low,left leg lift,usable,alternate take,,3-right-low-left-leg-lift
+34,3,1251,1640,1443,right,low,left leg lift,usable,alternate take,,3-right-low-left-leg-lift
+34,3,1650,2019,1837,right,low,leg lift,rough,wide gap,,3-right-low-leg-lift
+35,1,410,868,656,right,middle,holds position,usable,alternate take,,1-right-middle-holds-position
+35,1,868,1272,1081,right,middle,left arm guard,usable,alternate take,,1-right-middle-left-arm-guard
+35,1,1273,1714,1464,right,middle,left arm guard,usable,alternate take,,1-right-middle-left-arm-guard
+36,2,202,644,452,left,high,right arm guard,usable,within cut limits,pair-49,2-left-high-right-arm-guard
+36,2,668,1042,837,left,high,arm guard,rough,abrupt turn,,2-left-high-arm-guard
+36,2,1042,1498,1248,left,middle,right arm guard,usable,alternate take,,2-left-middle-right-arm-guard
+37,4,70,552,382,right,high,right arm guard,rough,arms extended at boundary,,4-right-high-right-arm-guard
+37,4,580,899,723,right,high,right arm guard,usable,alternate take,,4-right-high-right-arm-guard
+37,4,920,1300,1076,right,high,right arm guard,usable,alternate take,,4-right-high-right-arm-guard
+38,2,285,700,514,right,middle,right arm guard,usable,alternate take,,2-right-middle-right-arm-guard
+38,2,818,1299,1055,right,middle,right arm guard,usable,alternate take,,2-right-middle-right-arm-guard
+38,2,1333,1784,1583,right,middle,right arm guard,usable,alternate take,,2-right-middle-right-arm-guard
+39,2,236,615,413,right,middle,right arm guard,usable,alternate take,,2-right-middle-right-arm-guard
+39,2,766,1167,936,right,middle,right arm guard,usable,alternate take,,2-right-middle-right-arm-guard
+39,2,1290,1685,1493,right,middle,holds position,usable,alternate take,,2-right-middle-holds-position
+40,2,220,720,469,right,middle,left leg lift,rough,arms extended at boundary,,2-right-middle-left-leg-lift
+40,2,987,1497,1207,right,middle,right arm guard,usable,alternate take,,2-right-middle-right-arm-guard
+40,2,1646,2161,1896,right,high,right arm guard,usable,alternate take,,2-right-high-right-arm-guard
+40,2,2177,2597,2427,right,middle,right arm guard,usable,alternate take,,2-right-middle-right-arm-guard
+40,2,2712,3125,2945,right,high,right arm guard,usable,alternate take,,2-right-high-right-arm-guard
+40,2,3193,3647,3352,right,high,arm guard,rough,abrupt turn,,2-right-high-arm-guard
+41,4,360,814,601,left,high,right arm guard,usable,alternate take,,4-left-high-right-arm-guard
+41,4,861,1237,1027,left,high,left arm guard,usable,alternate take,,4-left-high-left-arm-guard
+41,4,1284,1703,1448,left,high,arm guard,rough,wide gap,,4-left-high-arm-guard
+42,1,526,968,757,right,middle,step back,usable,alternate take,,1-right-middle-step-back
+42,1,969,1377,1180,right,middle,step back,usable,alternate take,,1-right-middle-step-back
+42,1,1384,1800,1575,right,middle,step back,usable,alternate take,,1-right-middle-step-back
+43,2,6,532,314,right,high,arm guard,rough,abrupt turn,,2-right-high-arm-guard
+43,2,630,1060,845,right,high,arm guard,rough,abrupt turn,,2-right-high-arm-guard
+43,2,1070,1545,1295,right,high,right arm guard,usable,alternate take,,2-right-high-right-arm-guard
+44,1,218,574,432,right,high,left arm guard,usable,alternate take,,1-right-high-left-arm-guard
+44,1,582,847,716,left,high,right arm guard,usable,alternate take,,1-left-high-right-arm-guard
+44,1,923,1331,1055,left,high,right arm guard,usable,alternate take,,1-left-high-right-arm-guard
+45,3,55,507,311,right,low,left leg lift,rough,arms extended at boundary,,3-right-low-left-leg-lift
+45,3,526,894,704,right,low,left leg lift,usable,within cut limits,pair-65,3-right-low-left-leg-lift
+45,3,910,1309,1084,right,low,left leg lift,usable,alternate take,,3-right-low-left-leg-lift
+46,5,143,758,455,right,high,arm guard,rough,"abrupt turn, gap changed, wide gap",,5-right-high-arm-guard
+46,5,853,1370,1092,right,high,right arm guard,usable,alternate take,,5-right-high-right-arm-guard
+46,5,1688,2174,1908,right,high,right arm guard,usable,alternate take,,5-right-high-right-arm-guard
+47,2,326,844,568,right,high,left leg lift,usable,lower ranked cut,,2-right-high-left-leg-lift
+47,2,1543,2024,1793,right,high,left arm guard,usable,alternate take,,2-right-high-left-arm-guard
+47,2,2202,2574,2404,right,high,left arm guard,usable,alternate take,,2-right-high-left-arm-guard
+47,2,2750,3152,2959,right,high,holds position,usable,within cut limits,pair-31,2-right-high-holds-position
+48,5,456,1018,706,right,high,arm guard,rough,"gap changed, wide gap",,5-right-high-arm-guard
+48,5,1120,1678,1370,right,high,arm guard,rough,"abrupt turn, gap changed",,5-right-high-arm-guard
+48,5,2196,2756,2455,right,high,arm guard,rough,"gap changed, wide gap",,5-right-high-arm-guard
+49,1,311,842,574,right,high,left arm guard,usable,alternate take,,1-right-high-left-arm-guard
+49,1,870,1353,1138,left,high,right arm guard,usable,alternate take,,1-left-high-right-arm-guard
+49,1,1450,1804,1620,left,high,right arm guard,usable,alternate take,,1-left-high-right-arm-guard
+49,1,1903,2346,2124,right,high,left arm guard,usable,alternate take,,1-right-high-left-arm-guard
+49,1,2355,2834,2569,right,high,left arm guard,usable,alternate take,,1-right-high-left-arm-guard
+50,3,507,955,757,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+50,3,973,1362,1153,right,middle,left leg lift,usable,reviewed cut,pair-06,3-right-middle-left-leg-lift
+50,3,1357,1766,1516,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+51,5,292,792,538,right,high,arm guard,rough,"gap changed, wide gap",,5-right-high-arm-guard
+51,5,1101,1647,1351,right,high,arm guard,rough,"foot slide, wide gap",,5-right-high-arm-guard
+51,5,2013,2545,2263,right,high,arm guard,rough,gap changed,,5-right-high-arm-guard
+52,4,175,661,421,right,high,step back,rough,incomplete stance,,4-right-high-step-back
+52,4,756,1280,997,right,high,arm guard,rough,abrupt turn,,4-right-high-arm-guard
+52,4,1373,1855,1590,right,high,left arm guard,usable,alternate take,,4-right-high-left-arm-guard
+53,1,338,745,562,right,middle,left arm guard,usable,alternate take,,1-right-middle-left-arm-guard
+53,1,745,1118,929,right,middle,holds position,usable,alternate take,,1-right-middle-holds-position
+53,1,1118,1558,1306,right,middle,right arm guard,rough,closest approach gap changed,pair-57,1-right-middle-right-arm-guard
+54,4,124,607,374,right,high,arm guard,rough,abrupt turn,,4-right-high-arm-guard
+54,4,649,1059,840,right,high,arm guard,rough,abrupt turn,,4-right-high-arm-guard
+54,4,1130,1519,1305,right,high,arm guard,rough,abrupt turn,,4-right-high-arm-guard
+55,3,67,509,294,right,middle,left leg lift,rough,arms extended at boundary,,3-right-middle-left-leg-lift
+55,3,509,950,724,right,middle,left leg lift,rough,arms extended at boundary,,3-right-middle-left-leg-lift
+55,3,987,1365,1177,right,middle,left leg lift,rough,arms extended at boundary,,3-right-middle-left-leg-lift
+56,1,26,389,140,left,high,arm guard,rough,"abrupt turn, short recovery",,1-left-high-arm-guard
+56,1,428,827,639,right,high,left arm guard,usable,alternate take,,1-right-high-left-arm-guard
+56,1,845,1209,1015,left,high,left arm guard,usable,alternate take,,1-left-high-left-arm-guard
+57,4,148,560,391,right,high,arm guard,rough,gap changed,,4-right-high-arm-guard
+57,4,645,1007,808,right,high,arm guard,rough,gap changed,,4-right-high-arm-guard
+57,4,1042,1493,1243,right,high,arm guard,rough,gap changed,,4-right-high-arm-guard
+58,1,352,842,602,right,middle,step back,usable,alternate take,,1-right-middle-step-back
+58,1,843,1288,1083,right,middle,step back,usable,alternate take,,1-right-middle-step-back
+58,1,1310,1806,1494,right,middle,step back,rough,arms extended at boundary,,1-right-middle-step-back
+59,4,3,462,304,right,high,left arm guard,rough,arms extended at boundary,,4-right-high-left-arm-guard
+59,4,492,824,621,right,high,arm guard,rough,abrupt turn,,4-right-high-arm-guard
+59,4,838,1257,1027,right,high,arm guard,rough,abrupt turn,,4-right-high-arm-guard
+60,5,6,503,269,right,high,arm guard,rough,wide gap,,5-right-high-arm-guard
+60,5,515,996,762,right,high,arm guard,rough,"gap changed, wide gap",,5-right-high-arm-guard
+60,5,996,1514,1231,right,high,arm guard,rough,gap changed,,5-right-high-arm-guard
+61,3,11,491,323,right,low,leg lift,rough,abrupt turn,,3-right-low-leg-lift
+61,3,513,850,660,right,low,leg lift,rough,abrupt turn,,3-right-low-leg-lift
+61,3,869,1243,1040,right,low,left leg lift,usable,alternate take,,3-right-low-left-leg-lift
+62,1,363,851,613,right,middle,left arm guard,usable,within cut limits,pair-50,1-right-middle-left-arm-guard
+62,1,1273,1693,1523,left,middle,right arm guard,usable,alternate take,,1-left-middle-right-arm-guard
+62,1,1982,2544,2232,left,middle,right arm guard,usable,alternate take,,1-left-middle-right-arm-guard
+63,1,261,696,479,right,high,holds position,usable,alternate take,,1-right-high-holds-position
+63,1,715,1138,913,right,middle,holds position,usable,alternate take,,1-right-middle-holds-position
+63,1,1144,1634,1363,right,middle,holds position,usable,within cut limits,pair-14,1-right-middle-holds-position
+64,5,271,808,547,right,high,left arm guard,rough,arms extended at boundary,,5-right-high-left-arm-guard
+64,5,817,1298,1069,right,high,arm guard,rough,"gap changed, wide gap",,5-right-high-arm-guard
+64,5,1298,1705,1527,right,high,left arm guard,usable,alternate take,,5-right-high-left-arm-guard
+65,3,278,661,471,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+65,3,688,1042,852,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+65,3,1048,1478,1233,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+66,2,306,672,502,right,high,left arm guard,usable,alternate take,,2-right-high-left-arm-guard
+66,2,869,1274,1104,right,high,step back,usable,alternate take,,2-right-high-step-back
+66,2,1499,1891,1721,right,high,step back,usable,within cut limits,pair-34,2-right-high-step-back
+67,5,414,984,672,right,high,arm guard,rough,"gap changed, wide gap",,5-right-high-arm-guard
+67,5,1179,1593,1384,right,high,right arm guard,usable,alternate take,,5-right-high-right-arm-guard
+67,5,1792,2291,2036,right,high,right arm guard,usable,alternate take,,5-right-high-right-arm-guard
+68,2,373,820,600,right,middle,step back,usable,alternate take,,2-right-middle-step-back
+68,2,949,1365,1154,right,middle,right arm guard,usable,alternate take,,2-right-middle-right-arm-guard
+68,2,1557,1964,1742,right,middle,step back,usable,alternate take,,2-right-middle-step-back
+69,1,407,894,644,right,high,left arm guard,usable,alternate take,,1-right-high-left-arm-guard
+69,1,985,1467,1259,right,high,left arm guard,usable,within cut limits,pair-11,1-right-high-left-arm-guard
+69,1,1480,1926,1676,right,middle,left arm guard,usable,alternate take,,1-right-middle-left-arm-guard
+70,5,643,1171,893,right,high,arm guard,rough,"gap changed, wide gap",,5-right-high-arm-guard
+70,5,1522,2033,1783,right,high,arm guard,rough,gap changed,,5-right-high-arm-guard
+70,5,3502,4002,3752,right,high,arm guard,rough,"gap changed, wide gap",,5-right-high-arm-guard
+71,5,551,1051,801,right,high,arm guard,rough,wide gap,,5-right-high-arm-guard
+71,5,2062,2575,2332,right,middle,left arm guard,usable,within cut limits,pair-24,5-right-middle-left-arm-guard
+71,5,3120,3660,3410,right,middle,holds position,usable,lower ranked cut,,5-right-middle-holds-position
+72,3,531,1030,780,right,middle,holds position,rough,abrupt turn,,3-right-middle-holds-position
+72,3,1460,1937,1710,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+72,3,1937,2414,2164,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+73,4,150,520,326,right,high,arm guard,rough,gap changed,,4-right-high-arm-guard
+73,4,590,969,759,right,high,arm guard,rough,gap changed,,4-right-high-arm-guard
+73,4,993,1392,1179,right,high,arm guard,rough,gap changed,,4-right-high-arm-guard
+74,4,270,684,466,right,middle,left arm guard,usable,within cut limits,pair-40,4-right-middle-left-arm-guard
+74,4,684,1095,902,right,high,left arm guard,usable,alternate take,,4-right-high-left-arm-guard
+74,4,1095,1528,1288,right,high,left arm guard,usable,alternate take,,4-right-high-left-arm-guard
+75,2,275,657,457,right,middle,right arm guard,usable,alternate take,,2-right-middle-right-arm-guard
+75,2,721,1110,905,right,middle,right arm guard,usable,alternate take,,2-right-middle-right-arm-guard
+75,2,1166,1589,1339,right,middle,arm guard,rough,abrupt turn,,2-right-middle-arm-guard
+76,5,310,818,560,right,high,arm guard,rough,wide gap,,5-right-high-arm-guard
+76,5,1733,2233,1983,right,high,arm guard,rough,wide gap,,5-right-high-arm-guard
+77,2,230,695,470,right,middle,holds position,usable,alternate take,,2-right-middle-holds-position
+77,2,852,1223,1032,right,middle,holds position,usable,alternate take,,2-right-middle-holds-position
+77,2,1415,1889,1639,right,middle,right arm guard,usable,alternate take,,2-right-middle-right-arm-guard
+78,4,21,465,271,right,high,lean back,rough,abrupt turn,,4-right-high-lean-back
+78,4,508,868,660,right,high,left arm guard,usable,alternate take,,4-right-high-left-arm-guard
+78,4,914,1317,1077,right,high,lean back,usable,alternate take,,4-right-high-lean-back
+79,4,352,762,582,left,high,arm guard,rough,gap changed,,4-left-high-arm-guard
+79,4,770,1130,943,left,high,left arm guard,usable,alternate take,,4-left-high-left-arm-guard
+79,4,1139,1551,1317,left,high,arm guard,rough,gap changed,,4-left-high-arm-guard
+80,2,188,676,426,right,middle,holds position,usable,alternate take,,2-right-middle-holds-position
+80,2,692,1177,927,right,middle,holds position,rough,abrupt turn,,2-right-middle-holds-position
+80,2,1239,1740,1428,right,middle,arm guard,rough,abrupt turn,,2-right-middle-arm-guard
+81,3,18,506,308,right,middle,left leg lift,rough,arms extended at boundary,,3-right-middle-left-leg-lift
+81,3,506,910,704,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+81,3,930,1428,1116,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+82,1,233,587,415,left,middle,right arm guard,usable,alternate take,,1-left-middle-right-arm-guard
+82,1,626,932,760,left,middle,right arm guard,usable,alternate take,,1-left-middle-right-arm-guard
+82,1,971,1280,1105,left,middle,right arm guard,usable,alternate take,,1-left-middle-right-arm-guard
+82,1,1283,1701,1456,left,middle,right arm guard,usable,alternate take,,1-left-middle-right-arm-guard
+83,3,9,417,257,right,low,left leg lift,rough,arms extended at boundary,,3-right-low-left-leg-lift
+83,3,417,704,577,right,low,leg lift,rough,wide gap,,3-right-low-leg-lift
+83,3,722,1117,867,right,low,leg lift,rough,wide gap,,3-right-low-leg-lift
+84,3,58,472,324,left,low,leg lift,rough,marker fit,,3-left-low-leg-lift
+84,3,472,747,621,right,low,leg lift,rough,marker fit,,3-right-low-leg-lift
+84,3,761,1044,874,left,low,leg lift,rough,"marker fit, short recovery",,3-left-low-leg-lift
+85,2,34,484,315,right,middle,arm guard,rough,abrupt turn,,2-right-middle-arm-guard
+85,2,486,808,658,right,middle,arm guard,rough,abrupt turn,,2-right-middle-arm-guard
+85,2,808,1209,959,right,middle,right arm guard,usable,alternate take,,2-right-middle-right-arm-guard
+86,2,43,556,355,right,middle,left arm guard,rough,arms extended at boundary,,2-right-middle-left-arm-guard
+86,2,557,961,759,right,middle,left arm guard,usable,alternate take,,2-right-middle-left-arm-guard
+86,2,966,1413,1163,right,middle,left arm guard,usable,alternate take,,2-right-middle-left-arm-guard
+87,1,785,1215,1035,right,middle,right arm guard,usable,alternate take,,1-right-middle-right-arm-guard
+87,1,1233,1609,1395,left,middle,right arm guard,usable,alternate take,,1-left-middle-right-arm-guard
+87,1,1628,2074,1824,right,middle,step back,usable,within cut limits,pair-66,1-right-middle-step-back
+88,3,118,568,370,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+88,3,601,984,782,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+88,3,1004,1380,1186,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+89,1,148,610,360,right,high,right arm guard,usable,within cut limits,pair-13,1-right-high-right-arm-guard
+89,1,952,1366,1202,right,high,right arm guard,usable,alternate take,,1-right-high-right-arm-guard
+89,1,1377,1674,1553,right,high,right arm guard,usable,alternate take,,1-right-high-right-arm-guard
+89,1,1674,1890,1795,right,middle,arm guard,rough,short recovery,,1-right-middle-arm-guard
+89,1,1894,2090,1985,left,middle,arm guard,rough,short recovery,,1-left-middle-arm-guard
+89,1,2102,2381,2196,left,high,arm guard,rough,short recovery,,1-left-high-arm-guard
+89,1,2385,2676,2567,right,high,arm guard,rough,short recovery,,1-right-high-arm-guard
+89,1,2692,2901,2786,left,high,arm guard,rough,short recovery,,1-left-high-arm-guard
+89,1,2954,3298,3060,left,high,arm guard,rough,short recovery,,1-left-high-arm-guard
+90,3,327,672,497,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+90,3,690,1017,847,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+90,3,1026,1438,1188,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+91,1,13,445,273,left,middle,step back,rough,arms extended at boundary,,1-left-middle-step-back
+91,1,475,816,617,left,middle,right arm guard,usable,alternate take,,1-left-middle-right-arm-guard
+91,1,860,1266,1016,left,middle,right arm guard,usable,alternate take,,1-left-middle-right-arm-guard
+92,2,209,563,380,right,middle,step back,usable,alternate take,,2-right-middle-step-back
+92,2,695,1221,909,right,middle,step back,usable,alternate take,,2-right-middle-step-back
+92,2,1398,1901,1648,right,middle,left arm guard,usable,alternate take,,2-right-middle-left-arm-guard
+93,3,53,544,303,right,middle,leg lift,rough,marker fit,,3-right-middle-leg-lift
+93,3,544,1036,786,right,middle,leg lift,rough,marker fit,,3-right-middle-leg-lift
+93,3,1062,1566,1309,right,middle,leg lift,rough,marker fit,,3-right-middle-leg-lift
+94,4,337,809,587,right,high,arm guard,rough,"marker fit, wide gap",,4-right-high-arm-guard
+94,4,929,1452,1169,right,high,arm guard,rough,marker fit,,4-right-high-arm-guard
+94,4,1485,1975,1735,right,high,arm guard,rough,marker fit,,4-right-high-arm-guard
+95,5,127,693,439,right,high,right arm guard,rough,arms extended at boundary,,5-right-high-right-arm-guard
+95,5,715,1218,948,right,high,arm guard,rough,"gap changed, wide gap",,5-right-high-arm-guard
+95,5,1311,1811,1561,right,high,arm guard,rough,"gap changed, wide gap",,5-right-high-arm-guard
+96,2,16,463,266,right,middle,right arm guard,rough,arms extended at boundary,,2-right-middle-right-arm-guard
+96,2,484,858,661,right,high,arm guard,rough,abrupt turn,,2-right-high-arm-guard
+96,2,882,1270,1055,right,high,right arm guard,usable,alternate take,,2-right-high-right-arm-guard
+97,4,61,528,373,left,high,right arm guard,rough,arms extended at boundary,,4-left-high-right-arm-guard
+97,4,578,897,722,left,high,right arm guard,usable,alternate take,,4-left-high-right-arm-guard
+97,4,956,1376,1105,left,high,right arm guard,usable,alternate take,,4-left-high-right-arm-guard
+98,5,90,636,383,right,middle,right arm guard,rough,arms extended at boundary,,5-right-middle-right-arm-guard
+98,5,659,1185,936,right,middle,right arm guard,usable,alternate take,,5-right-middle-right-arm-guard
+98,5,1199,1744,1462,right,low,holds position,rough,arms extended at boundary,,5-right-low-holds-position
+99,2,4,482,271,right,middle,step back,rough,arms extended at boundary,,2-right-middle-step-back
+99,2,502,905,693,right,middle,left arm guard,usable,alternate take,,2-right-middle-left-arm-guard
+99,2,905,1324,1117,right,middle,left arm guard,usable,alternate take,,2-right-middle-left-arm-guard
+100,4,141,628,453,right,high,right arm guard,rough,arms extended at boundary,,4-right-high-right-arm-guard
+100,4,630,979,804,right,high,right arm guard,usable,alternate take,,4-right-high-right-arm-guard
+100,4,979,1344,1154,right,high,arm guard,rough,gap changed,,4-right-high-arm-guard
+101,2,615,1131,865,right,middle,right arm guard,usable,alternate take,,2-right-middle-right-arm-guard
+101,2,1149,1629,1398,right,middle,step back,usable,within cut limits,pair-62,2-right-middle-step-back
+102,4,7,448,254,right,high,left arm guard,rough,arms extended at boundary,,4-right-high-left-arm-guard
+102,4,453,839,642,right,high,left arm guard,usable,alternate take,,4-right-high-left-arm-guard
+102,4,843,1295,1045,right,high,left arm guard,rough,arms extended at boundary,,4-right-high-left-arm-guard
+103,3,233,673,448,right,low,leg lift,rough,gap changed,,3-right-low-leg-lift
+103,3,676,1110,899,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+103,3,1110,1503,1324,right,high,left leg lift,usable,within cut limits,pair-41,3-right-high-left-leg-lift
+104,1,222,710,460,right,high,left arm guard,usable,alternate take,,1-right-high-left-arm-guard
+104,1,739,1242,992,right,high,right arm guard,usable,alternate take,,1-right-high-right-arm-guard
+104,1,1310,1810,1560,right,high,right arm guard,usable,within cut limits,pair-54,1-right-high-right-arm-guard
+105,4,134,587,349,right,high,right arm guard,rough,arms extended at boundary,,4-right-high-right-arm-guard
+105,4,587,1055,826,right,high,arm guard,rough,abrupt turn,,4-right-high-arm-guard
+105,4,1108,1541,1285,right,high,arm guard,rough,"abrupt turn, gap changed",,4-right-high-arm-guard
+106,4,1199,1673,1436,left,high,right arm guard,usable,alternate take,,4-left-high-right-arm-guard
+106,4,1673,2161,1911,left,high,right arm guard,usable,within cut limits,pair-59,4-left-high-right-arm-guard
+106,4,2170,2670,2420,left,high,right arm guard,usable,alternate take,,4-left-high-right-arm-guard
+107,3,331,815,588,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+107,3,815,1275,1042,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+107,3,1275,1820,1508,right,middle,left leg lift,rough,arms extended at boundary,,3-right-middle-left-leg-lift
+108,3,76,546,342,right,middle,left leg lift,rough,arms extended at boundary,,3-right-middle-left-leg-lift
+108,3,562,942,751,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+108,3,942,1400,1133,right,middle,leg lift,rough,abrupt turn,,3-right-middle-leg-lift
+109,5,218,649,468,right,middle,step back,usable,lower ranked cut,,5-right-middle-step-back
+109,5,698,1150,895,right,high,left arm guard,usable,alternate take,,5-right-high-left-arm-guard
+109,5,1183,1686,1434,right,high,left arm guard,usable,alternate take,,5-right-high-left-arm-guard
+110,4,258,643,443,left,high,right arm guard,usable,alternate take,,4-left-high-right-arm-guard
+110,4,659,1038,844,left,high,left arm guard,usable,within cut limits,pair-23,4-left-high-left-arm-guard
+110,4,1038,1439,1232,left,high,right arm guard,usable,alternate take,,4-left-high-right-arm-guard
+111,5,111,704,407,right,middle,holds position,rough,arms extended at boundary,,5-right-middle-holds-position
+111,5,755,1233,1007,right,high,right arm guard,usable,alternate take,,5-right-high-right-arm-guard
+111,5,1315,1824,1572,right,high,left arm guard,usable,within cut limits,pair-71,5-right-high-left-arm-guard
+112,1,238,612,444,right,middle,left arm guard,usable,alternate take,,1-right-middle-left-arm-guard
+112,1,626,959,781,left,middle,right arm guard,usable,alternate take,,1-left-middle-right-arm-guard
+112,1,986,1387,1137,left,middle,right arm guard,usable,alternate take,,1-left-middle-right-arm-guard
+113,4,118,520,380,left,high,arm guard,rough,"marker fit, wide gap",,4-left-high-arm-guard
+113,4,520,787,661,right,high,arm guard,rough,marker fit,,4-right-high-arm-guard
+113,4,787,1200,913,left,high,arm guard,rough,"gap changed, marker fit, wide gap",,4-left-high-arm-guard
+114,4,53,547,365,left,high,arm guard,rough,gap changed,,4-left-high-arm-guard
+114,4,582,903,729,left,high,left arm guard,usable,alternate take,,4-left-high-left-arm-guard
+114,4,931,1280,1078,left,high,arm guard,rough,gap changed,,4-left-high-arm-guard
+115,1,244,576,414,right,middle,holds position,usable,alternate take,,1-right-middle-holds-position
+115,1,576,906,739,right,high,holds position,usable,within cut limits,pair-26,1-right-high-holds-position
+115,1,906,1262,1073,right,middle,holds position,usable,alternate take,,1-right-middle-holds-position
+116,4,327,722,531,right,high,arm guard,rough,abrupt turn,,4-right-high-arm-guard
+116,4,730,1112,914,right,high,arm guard,rough,abrupt turn,,4-right-high-arm-guard
+116,4,1127,1560,1310,right,high,arm guard,rough,abrupt turn,,4-right-high-arm-guard
+117,5,146,646,396,right,high,right arm guard,usable,alternate take,,5-right-high-right-arm-guard
+117,5,710,1214,960,right,high,arm guard,rough,abrupt turn,,5-right-high-arm-guard
+117,5,1220,1719,1470,right,high,right arm guard,usable,within cut limits,pair-58,5-right-high-right-arm-guard
+118,5,40,580,352,right,high,arm guard,rough,gap changed,,5-right-high-arm-guard
+118,5,588,1045,808,right,high,left arm guard,usable,alternate take,,5-right-high-left-arm-guard
+118,5,1107,1595,1351,right,high,left arm guard,usable,alternate take,,5-right-high-left-arm-guard
+119,1,251,603,433,right,high,left arm guard,usable,alternate take,,1-right-high-left-arm-guard
+119,1,611,992,774,left,high,right arm guard,usable,alternate take,,1-left-high-right-arm-guard
+119,1,1039,1430,1217,right,high,step back,rough,closest approach gap changed,pair-77,1-right-high-step-back
+119,1,1430,1883,1650,right,high,right arm guard,usable,alternate take,,1-right-high-right-arm-guard
+120,5,177,735,450,right,high,arm guard,rough,abrupt turn,,5-right-high-arm-guard
+120,5,994,1548,1280,right,high,right arm guard,usable,alternate take,,5-right-high-right-arm-guard
+120,5,1576,2109,1859,right,high,right arm guard,usable,alternate take,,5-right-high-right-arm-guard
+121,1,408,891,658,right,middle,holds position,usable,within cut limits,pair-55,1-right-middle-holds-position
+121,1,891,1345,1124,right,middle,step back,usable,alternate take,,1-right-middle-step-back
+121,1,1345,1817,1567,right,middle,step back,usable,alternate take,,1-right-middle-step-back
+122,3,252,761,502,right,low,leg lift,rough,marker fit,,3-right-low-leg-lift
+122,3,822,1299,1050,right,middle,leg lift,rough,marker fit,,3-right-middle-leg-lift
+122,3,1352,1804,1548,right,middle,leg lift,rough,"marker fit, wide gap",,3-right-middle-leg-lift
+123,2,242,586,413,right,middle,left arm guard,usable,alternate take,,2-right-middle-left-arm-guard
+123,2,609,925,759,right,high,step back,usable,alternate take,,2-right-high-step-back
+123,2,936,1342,1092,right,high,step back,usable,alternate take,,2-right-high-step-back
+124,2,4,543,304,right,middle,right arm guard,rough,arms extended at boundary,,2-right-middle-right-arm-guard
+124,2,598,959,783,right,middle,right arm guard,usable,alternate take,,2-right-middle-right-arm-guard
+124,2,1087,1441,1264,right,middle,right arm guard,usable,alternate take,,2-right-middle-right-arm-guard
+125,3,903,1403,1153,left,middle,right leg lift,usable,within cut limits,pair-18,3-left-middle-right-leg-lift
+125,3,1407,1907,1657,left,middle,right leg lift,usable,alternate take,,3-left-middle-right-leg-lift
+125,3,1927,2448,2198,left,middle,right leg lift,usable,alternate take,,3-left-middle-right-leg-lift
+126,3,1,434,255,right,middle,leg lift,rough,abrupt turn,,3-right-middle-leg-lift
+126,3,443,802,632,right,middle,leg lift,rough,abrupt turn,,3-right-middle-leg-lift
+126,3,829,1223,973,right,middle,leg lift,rough,abrupt turn,,3-right-middle-leg-lift
+127,1,27,447,309,left,high,right arm guard,rough,arms extended at boundary,,1-left-high-right-arm-guard
+127,1,450,721,585,left,middle,step forward,usable,within cut limits,pair-46,1-left-middle-step-forward
+127,1,721,1026,857,left,high,right arm guard,usable,alternate take,,1-left-high-right-arm-guard
+127,1,1077,1529,1217,left,middle,right arm guard,rough,arms extended at boundary,,1-left-middle-right-arm-guard
+128,3,72,553,371,right,middle,left leg lift,rough,arms extended at boundary,,3-right-middle-left-leg-lift
+128,3,586,939,736,right,middle,leg lift,rough,abrupt turn,,3-right-middle-leg-lift
+128,3,941,1369,1142,right,middle,leg lift,rough,abrupt turn,,3-right-middle-leg-lift
+129,2,28,484,333,right,middle,arm guard,rough,abrupt turn,,2-right-middle-arm-guard
+129,2,533,855,681,right,middle,arm guard,rough,abrupt turn,,2-right-middle-arm-guard
+129,2,855,1270,1029,right,middle,arm guard,rough,abrupt turn,,2-right-middle-arm-guard
+130,5,237,716,475,right,high,arm guard,rough,gap changed,,5-right-high-arm-guard
+130,5,722,1215,969,right,high,arm guard,rough,gap changed,,5-right-high-arm-guard
+130,5,1215,1712,1462,right,high,arm guard,rough,gap changed,,5-right-high-arm-guard
+131,1,298,619,486,right,middle,left arm guard,usable,alternate take,,1-right-middle-left-arm-guard
+131,1,621,892,753,left,middle,right arm guard,usable,alternate take,,1-left-middle-right-arm-guard
+131,1,950,1332,1076,left,middle,right arm guard,usable,alternate take,,1-left-middle-right-arm-guard
+132,2,0,451,229,right,high,arm guard,rough,abrupt turn,,2-right-high-arm-guard
+132,2,471,877,674,right,middle,left arm guard,usable,within cut limits,pair-32,2-right-middle-left-arm-guard
+132,2,896,1330,1080,right,high,left arm guard,usable,alternate take,,2-right-high-left-arm-guard
+133,1,159,696,464,left,middle,left arm guard,rough,arms extended at boundary,,1-left-middle-left-arm-guard
+133,1,702,1177,941,left,middle,arm guard,rough,abrupt turn,,1-left-middle-arm-guard
+133,1,1259,1758,1501,right,middle,right arm guard,usable,alternate take,,1-right-middle-right-arm-guard
+134,1,25,525,336,left,high,right arm guard,rough,arms extended at boundary,,1-left-high-right-arm-guard
+134,1,536,883,737,right,middle,right arm guard,usable,alternate take,,1-right-middle-right-arm-guard
+134,1,916,1280,1030,left,middle,holds position,rough,"abrupt turn, short recovery",,1-left-middle-holds-position
+135,1,231,567,401,right,high,step back,usable,alternate take,,1-right-high-step-back
+135,1,604,953,733,left,middle,right arm guard,usable,alternate take,,1-left-middle-right-arm-guard
+135,1,996,1401,1173,right,high,step back,usable,alternate take,,1-right-high-step-back
+136,1,49,573,361,right,high,left arm guard,rough,arms extended at boundary,,1-right-high-left-arm-guard
+136,1,573,964,786,left,high,right arm guard,usable,alternate take,,1-left-high-right-arm-guard
+136,1,964,1393,1143,left,high,right arm guard,usable,within cut limits,pair-52,1-left-high-right-arm-guard
+137,1,27,444,318,right,middle,left arm guard,rough,arms extended at boundary,,1-right-middle-left-arm-guard
+137,1,472,754,571,left,middle,arm guard,rough,short recovery,,1-left-middle-arm-guard
+137,1,786,1188,938,left,middle,right arm guard,usable,alternate take,,1-left-middle-right-arm-guard
+138,2,2,301,109,right,high,arm guard,rough,"abrupt turn, short recovery",,2-right-high-arm-guard
+138,2,307,695,494,right,high,arm guard,rough,abrupt turn,,2-right-high-arm-guard
+138,2,695,1169,896,right,high,arm guard,rough,abrupt turn,,2-right-high-arm-guard
+139,3,510,985,760,right,low,leg lift,rough,wide gap,,3-right-low-leg-lift
+139,3,1019,1447,1223,right,low,leg lift,rough,wide gap,,3-right-low-leg-lift
+139,3,1467,1932,1672,right,low,left leg lift,usable,alternate take,,3-right-low-left-leg-lift
+140,5,165,614,374,right,high,arm guard,rough,wide gap,,5-right-high-arm-guard
+140,5,866,1366,1116,right,high,right arm guard,usable,alternate take,,5-right-high-right-arm-guard
+140,5,1483,1983,1733,right,high,right arm guard,usable,alternate take,,5-right-high-right-arm-guard
+140,5,2570,3017,2844,right,high,right arm guard,usable,alternate take,,5-right-high-right-arm-guard
+141,2,406,855,632,right,middle,step back,usable,alternate take,,2-right-middle-step-back
+141,2,874,1250,1078,right,high,right arm guard,usable,alternate take,,2-right-high-right-arm-guard
+141,2,1284,1634,1423,right,middle,arm guard,rough,abrupt turn,,2-right-middle-arm-guard
+142,1,329,694,532,right,middle,right arm guard,usable,alternate take,,1-right-middle-right-arm-guard
+142,1,695,1012,857,right,middle,left arm guard,usable,alternate take,,1-right-middle-left-arm-guard
+142,1,1022,1364,1168,right,middle,left arm guard,usable,alternate take,,1-right-middle-left-arm-guard
+143,5,215,750,465,right,high,arm guard,rough,"gap changed, wide gap",,5-right-high-arm-guard
+143,5,1071,1580,1321,right,high,arm guard,rough,"gap changed, wide gap",,5-right-high-arm-guard
+143,5,1776,2312,2062,right,high,arm guard,rough,gap changed,,5-right-high-arm-guard
+144,4,756,1258,1006,right,high,arm guard,rough,gap changed,,4-right-high-arm-guard
+144,4,1276,1768,1510,right,high,arm guard,rough,gap changed,,4-right-high-arm-guard
+144,4,1787,2319,2027,right,high,arm guard,rough,gap changed,,4-right-high-arm-guard
+145,2,55,532,305,right,high,left arm guard,rough,arms extended at boundary,,2-right-high-left-arm-guard
+145,2,532,971,759,right,high,left arm guard,usable,within cut limits,pair-75,2-right-high-left-arm-guard
+145,2,971,1392,1184,right,high,left arm guard,usable,alternate take,,2-right-high-left-arm-guard
+146,2,319,796,569,right,middle,holds position,usable,within cut limits,pair-70,2-right-middle-holds-position
+146,2,854,1240,1024,right,middle,right arm guard,usable,alternate take,,2-right-middle-right-arm-guard
+146,2,1280,1706,1456,right,middle,right arm guard,usable,alternate take,,2-right-middle-right-arm-guard
+147,1,209,554,416,right,middle,left arm guard,usable,alternate take,,1-right-middle-left-arm-guard
+147,1,585,879,692,left,high,arm guard,rough,short recovery,,1-left-high-arm-guard
+147,1,921,1332,1067,left,high,left arm guard,usable,alternate take,,1-left-high-left-arm-guard
+148,5,245,720,495,right,high,right arm guard,usable,alternate take,,5-right-high-right-arm-guard
+148,5,803,1251,1054,right,high,right arm guard,usable,alternate take,,5-right-high-right-arm-guard
+148,5,1636,2198,1948,right,high,right arm guard,usable,alternate take,,5-right-high-right-arm-guard
+149,1,303,673,473,right,middle,left arm guard,usable,alternate take,,1-right-middle-left-arm-guard
+149,1,673,1091,874,right,middle,right arm guard,usable,within cut limits,pair-15,1-right-middle-right-arm-guard
+149,1,1091,1500,1309,right,middle,right arm guard,usable,alternate take,,1-right-middle-right-arm-guard
+149,1,1505,1941,1691,right,middle,right arm guard,usable,alternate take,,1-right-middle-right-arm-guard
+150,5,448,935,737,right,middle,right arm guard,usable,alternate take,,5-right-middle-right-arm-guard
+150,5,1725,2222,2003,right,middle,right arm guard,usable,within cut limits,pair-69,5-right-middle-right-arm-guard
+151,1,2,263,43,left,middle,arm guard,rough,short recovery,,1-left-middle-arm-guard
+151,1,409,765,600,right,middle,step back,usable,alternate take,,1-right-middle-step-back
+151,1,770,1190,940,left,middle,right arm guard,usable,within cut limits,pair-61,1-left-middle-right-arm-guard
+152,5,351,846,596,right,high,arm guard,rough,wide gap,,5-right-high-arm-guard
+152,5,1006,1464,1260,right,high,arm guard,rough,wide gap,,5-right-high-arm-guard
+152,5,1789,2313,2063,right,high,arm guard,rough,wide gap,,5-right-high-arm-guard
+153,3,239,637,432,right,low,leg lift,rough,wide gap,,3-right-low-leg-lift
+153,3,637,1032,843,right,low,leg lift,rough,wide gap,,3-right-low-leg-lift
+153,3,1038,1471,1221,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+154,2,202,677,457,right,high,right arm guard,usable,alternate take,,2-right-high-right-arm-guard
+154,2,677,1101,897,right,high,right arm guard,usable,within cut limits,pair-29,2-right-high-right-arm-guard
+154,2,1128,1546,1306,right,middle,arm guard,rough,abrupt turn,,2-right-middle-arm-guard
+155,4,10,518,322,right,high,left arm guard,rough,arms extended at boundary,,4-right-high-left-arm-guard
+155,4,653,1142,885,right,high,left arm guard,usable,alternate take,,4-right-high-left-arm-guard
+155,4,1151,1670,1400,right,high,arm guard,rough,abrupt turn,,4-right-high-arm-guard
+156,4,8,476,258,right,high,arm guard,rough,"abrupt turn, foot slide, marker fit",,4-right-high-arm-guard
+156,4,476,905,695,right,high,arm guard,rough,marker fit,,4-right-high-arm-guard
+156,4,905,1361,1115,right,high,arm guard,rough,"abrupt turn, marker fit",,4-right-high-arm-guard
+157,2,6,523,288,right,middle,step back,rough,arms extended at boundary,,2-right-middle-step-back
+157,2,555,1033,778,right,middle,step back,usable,alternate take,,2-right-middle-step-back
+157,2,1103,1487,1304,right,middle,step back,usable,alternate take,,2-right-middle-step-back
+158,2,156,576,334,right,middle,step back,usable,alternate take,,2-right-middle-step-back
+158,2,737,1077,907,right,middle,right arm guard,usable,alternate take,,2-right-middle-right-arm-guard
+158,2,1269,1752,1461,right,middle,step back,usable,alternate take,,2-right-middle-step-back
+159,3,0,469,284,right,middle,leg lift,rough,abrupt turn,,3-right-middle-leg-lift
+159,3,489,860,655,right,low,left leg lift,usable,alternate take,,3-right-low-left-leg-lift
+159,3,892,1333,1065,right,low,left leg lift,usable,alternate take,,3-right-low-left-leg-lift
+160,4,319,746,538,left,high,arm guard,rough,"abrupt turn, gap changed",,4-left-high-arm-guard
+160,4,778,1165,955,left,high,arm guard,rough,"abrupt turn, gap changed",,4-left-high-arm-guard
+160,4,1173,1625,1375,left,high,arm guard,rough,gap changed,,4-left-high-arm-guard
+161,2,0,490,309,right,middle,left arm guard,rough,arms extended at boundary,,2-right-middle-left-arm-guard
+161,2,510,949,672,right,middle,left arm guard,usable,alternate take,,2-right-middle-left-arm-guard
+161,2,1058,1558,1308,right,high,left arm guard,usable,within cut limits,pair-28,2-right-high-left-arm-guard
+162,3,739,1147,963,right,low,leg lift,rough,abrupt turn,,3-right-low-leg-lift
+162,3,1155,1514,1331,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+162,3,1530,1920,1697,right,low,leg lift,rough,abrupt turn,,3-right-low-leg-lift
+163,3,214,547,393,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+163,3,606,956,759,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+163,3,980,1404,1154,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+164,5,457,967,707,right,high,arm guard,rough,gap changed,,5-right-high-arm-guard
+164,5,1225,1714,1475,right,high,arm guard,rough,gap changed,,5-right-high-arm-guard
+164,5,2210,2716,2460,right,high,arm guard,rough,"gap changed, wide gap",,5-right-high-arm-guard
+165,4,200,617,406,right,high,left arm guard,usable,alternate take,,4-right-high-left-arm-guard
+165,4,629,1044,829,right,high,left arm guard,usable,alternate take,,4-right-high-left-arm-guard
+165,4,1054,1510,1260,right,high,left arm guard,usable,alternate take,,4-right-high-left-arm-guard
+166,1,0,383,228,left,high,right arm guard,rough,arms extended at boundary,,1-left-high-right-arm-guard
+166,1,418,671,538,left,high,right arm guard,usable,alternate take,,1-left-high-right-arm-guard
+166,1,726,1087,846,left,high,right arm guard,usable,alternate take,,1-left-high-right-arm-guard
+167,4,435,892,662,right,high,holds position,rough,wide gap,,4-right-high-holds-position
+167,4,953,1338,1123,right,high,right arm guard,usable,alternate take,,4-right-high-right-arm-guard
+167,4,1365,1807,1553,right,high,arm guard,rough,wide gap,,4-right-high-arm-guard
+168,1,256,568,426,left,middle,right arm guard,usable,alternate take,,1-left-middle-right-arm-guard
+168,1,642,926,780,left,middle,right arm guard,usable,alternate take,,1-left-middle-right-arm-guard
+168,1,1012,1432,1198,right,middle,left arm guard,usable,reviewed cut,pair-01,1-right-middle-left-arm-guard
+169,1,1405,1819,1655,right,middle,right arm guard,usable,alternate take,,1-right-middle-right-arm-guard
+169,1,1854,2191,1983,left,middle,left arm guard,usable,alternate take,,1-left-middle-left-arm-guard
+169,1,2237,2610,2399,left,middle,left arm guard,usable,alternate take,,1-left-middle-left-arm-guard
+169,1,2645,3114,2821,left,high,left arm guard,usable,within cut limits,pair-64,1-left-high-left-arm-guard
+170,2,170,629,416,right,middle,right arm guard,usable,alternate take,,2-right-middle-right-arm-guard
+170,2,801,1203,976,right,middle,right arm guard,usable,alternate take,,2-right-middle-right-arm-guard
+170,2,1427,1828,1602,right,middle,right arm guard,usable,alternate take,,2-right-middle-right-arm-guard
+171,1,399,898,649,right,middle,step back,usable,reviewed cut,pair-02,1-right-middle-step-back
+171,1,752,1161,965,left,middle,step forward,usable,alternate take,,1-left-middle-step-forward
+171,1,1179,1511,1358,left,middle,right arm guard,usable,alternate take,,1-left-middle-right-arm-guard
+171,1,1599,2020,1752,left,middle,right arm guard,usable,alternate take,,1-left-middle-right-arm-guard
+172,5,260,734,507,right,high,arm guard,rough,"marker fit, wide gap",,5-right-high-arm-guard
+172,5,743,1152,961,right,high,arm guard,rough,"marker fit, wide gap",,5-right-high-arm-guard
+172,5,1206,1651,1402,right,high,arm guard,rough,"gap changed, marker fit",,5-right-high-arm-guard
+173,4,42,565,352,left,high,arm guard,rough,gap changed,,4-left-high-arm-guard
+173,4,612,969,778,left,high,arm guard,rough,gap changed,,4-left-high-arm-guard
+173,4,1026,1411,1185,left,high,arm guard,rough,"gap changed, wide gap",,4-left-high-arm-guard
+174,3,319,744,532,right,low,left leg lift,usable,alternate take,,3-right-low-left-leg-lift
+174,3,746,1156,957,right,low,leg lift,rough,wide gap,,3-right-low-leg-lift
+174,3,1170,1606,1356,right,middle,leg lift,rough,wide gap,,3-right-middle-leg-lift
+175,4,0,393,240,right,high,arm guard,rough,gap changed,,4-right-high-arm-guard
+175,4,403,690,546,right,high,arm guard,rough,gap changed,,4-right-high-arm-guard
+175,4,704,1035,834,right,high,arm guard,rough,"abrupt turn, gap changed",,4-right-high-arm-guard
+176,3,333,814,564,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+176,3,826,1315,1065,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+176,3,1341,1826,1576,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+177,1,203,623,401,left,high,step back,usable,within cut limits,pair-42,1-left-high-step-back
+177,1,645,981,845,right,middle,step back,usable,alternate take,,1-right-middle-step-back
+177,1,1036,1434,1162,left,middle,right arm guard,usable,alternate take,,1-left-middle-right-arm-guard
+178,4,98,598,348,left,high,right arm guard,usable,alternate take,,4-left-high-right-arm-guard
+178,4,897,1365,1147,left,high,right arm guard,usable,within cut limits,pair-17,4-left-high-right-arm-guard
+178,4,1365,1798,1584,left,high,right arm guard,usable,alternate take,,4-left-high-right-arm-guard
+178,4,1815,2247,2012,left,high,right arm guard,usable,alternate take,,4-left-high-right-arm-guard
+179,4,254,599,449,right,middle,left arm guard,usable,alternate take,,4-right-middle-left-arm-guard
+179,4,604,905,749,right,high,left arm guard,usable,alternate take,,4-right-high-left-arm-guard
+179,4,909,1288,1061,right,high,left arm guard,usable,alternate take,,4-right-high-left-arm-guard
+180,4,160,595,408,right,middle,right arm guard,rough,arms extended at boundary,,4-right-middle-right-arm-guard
+180,4,595,966,783,right,high,arm guard,rough,abrupt turn,,4-right-high-arm-guard
+180,4,971,1345,1150,right,high,left arm guard,usable,alternate take,,4-right-high-left-arm-guard
+181,1,209,540,405,right,middle,left arm guard,usable,alternate take,,1-right-middle-left-arm-guard
+181,1,549,824,675,right,middle,left arm guard,usable,alternate take,,1-right-middle-left-arm-guard
+181,1,824,1214,973,right,middle,holds position,usable,alternate take,,1-right-middle-holds-position
+182,1,467,896,713,right,high,step back,usable,within cut limits,pair-30,1-right-high-step-back
+182,1,972,1354,1137,left,middle,arm guard,rough,abrupt turn,,1-left-middle-arm-guard
+182,1,1365,1844,1594,left,middle,right arm guard,usable,alternate take,,1-left-middle-right-arm-guard
+183,1,110,538,393,left,middle,right arm guard,rough,arms extended at boundary,,1-left-middle-right-arm-guard
+183,1,546,867,699,left,middle,right arm guard,usable,alternate take,,1-left-middle-right-arm-guard
+183,1,898,1296,1035,left,middle,right arm guard,usable,alternate take,,1-left-middle-right-arm-guard
+184,5,186,684,434,right,high,right arm guard,usable,alternate take,,5-right-high-right-arm-guard
+184,5,835,1401,1089,right,high,right arm guard,usable,alternate take,,5-right-high-right-arm-guard
+184,5,1626,2118,1877,right,high,arm guard,rough,"abrupt turn, gap changed",,5-right-high-arm-guard
+185,4,158,674,447,right,high,left arm guard,rough,arms extended at boundary,,4-right-high-left-arm-guard
+185,4,674,1106,902,right,high,left arm guard,usable,alternate take,,4-right-high-left-arm-guard
+185,4,1111,1576,1311,right,high,left arm guard,rough,arms extended at boundary,,4-right-high-left-arm-guard
+186,2,331,797,565,right,middle,step back,usable,alternate take,,2-right-middle-step-back
+186,2,853,1200,1030,right,middle,right arm guard,usable,alternate take,,2-right-middle-right-arm-guard
+186,2,1306,1740,1476,right,middle,arm guard,rough,gap changed,,2-right-middle-arm-guard
+187,1,313,747,483,left,high,right arm guard,usable,alternate take,,1-left-high-right-arm-guard
+187,1,1056,1486,1304,left,high,right arm guard,usable,within cut limits,pair-12,1-left-high-right-arm-guard
+187,1,1518,1877,1672,right,high,holds position,usable,alternate take,,1-right-high-holds-position
+188,2,192,562,364,right,middle,step back,usable,alternate take,,2-right-middle-step-back
+188,2,666,1036,839,right,middle,step back,usable,alternate take,,2-right-middle-step-back
+188,2,1166,1556,1355,right,high,step back,usable,alternate take,,2-right-high-step-back
+189,3,601,1043,835,left,middle,leg lift,rough,"abrupt turn, wide gap",,3-left-middle-leg-lift
+189,3,1080,1450,1252,left,middle,leg lift,rough,abrupt turn,,3-left-middle-leg-lift
+189,3,1470,1898,1648,left,middle,right leg lift,usable,alternate take,,3-left-middle-right-leg-lift
+190,4,448,892,698,right,middle,arm guard,rough,wide gap,,4-right-middle-arm-guard
+190,4,976,1412,1164,right,high,left arm guard,usable,alternate take,,4-right-high-left-arm-guard
+190,4,1476,1973,1661,right,high,left arm guard,usable,alternate take,,4-right-high-left-arm-guard
+191,1,294,673,504,right,middle,right arm guard,usable,alternate take,,1-right-middle-right-arm-guard
+191,1,681,1009,843,right,middle,left arm guard,usable,alternate take,,1-right-middle-left-arm-guard
+191,1,1017,1426,1176,right,middle,step back,usable,alternate take,,1-right-middle-step-back
+192,4,60,460,274,right,high,arm guard,rough,gap changed,,4-right-high-arm-guard
+192,4,481,902,647,right,high,arm guard,rough,gap changed,,4-right-high-arm-guard
+193,2,21,540,333,right,middle,right arm guard,rough,arms extended at boundary,,2-right-middle-right-arm-guard
+193,2,586,980,748,right,middle,right arm guard,usable,alternate take,,2-right-middle-right-arm-guard
+193,2,1031,1388,1213,right,middle,right arm guard,usable,alternate take,,2-right-middle-right-arm-guard
+194,2,433,759,630,left,middle,arm guard,rough,marker fit,,2-left-middle-arm-guard
+194,2,788,1039,888,right,high,arm guard,rough,"marker fit, short recovery",,2-right-high-arm-guard
+194,2,1039,1360,1190,left,high,arm guard,rough,marker fit,,2-left-high-arm-guard
+195,1,63,554,375,left,high,arm guard,rough,gap changed,,1-left-high-arm-guard
+195,1,554,893,734,left,high,right arm guard,usable,alternate take,,1-left-high-right-arm-guard
+195,1,928,1172,1052,left,high,right arm guard,usable,alternate take,,1-left-high-right-arm-guard
+195,1,1241,1611,1361,left,high,right arm guard,usable,alternate take,,1-left-high-right-arm-guard
+196,5,259,689,457,right,high,arm guard,rough,wide gap,,5-right-high-arm-guard
+196,5,790,1227,1036,right,high,arm guard,rough,wide gap,,5-right-high-arm-guard
+196,5,1538,2046,1796,right,high,arm guard,rough,wide gap,,5-right-high-arm-guard
+197,1,13,452,264,left,high,step back,rough,arms extended at boundary,,1-left-high-step-back
+197,1,510,856,666,left,middle,right arm guard,usable,alternate take,,1-left-middle-right-arm-guard
+197,1,867,1304,1068,left,high,left arm guard,usable,alternate take,,1-left-high-left-arm-guard
+198,4,270,674,440,right,high,arm guard,rough,"abrupt turn, gap changed",,4-right-high-arm-guard
+198,4,739,1137,909,right,high,arm guard,rough,gap changed,,4-right-high-arm-guard
+198,4,1212,1632,1382,right,high,arm guard,rough,gap changed,,4-right-high-arm-guard
+199,3,127,599,439,right,middle,leg lift,rough,marker fit,,3-right-middle-leg-lift
+199,3,647,962,797,right,low,leg lift,rough,marker fit,,3-right-low-leg-lift
+199,3,967,1388,1138,right,middle,leg lift,rough,marker fit,,3-right-middle-leg-lift
+200,1,884,1341,1091,right,high,left arm guard,usable,alternate take,,1-right-high-left-arm-guard
+200,1,1540,1864,1790,right,high,arm guard,rough,short recovery,,1-right-high-arm-guard
+200,1,1886,2181,1982,right,high,arm guard,rough,short recovery,,1-right-high-arm-guard
+200,1,2181,2645,2381,right,high,left arm guard,usable,alternate take,,1-right-high-left-arm-guard
+200,1,2828,3345,3078,left,high,left arm guard,usable,within cut limits,pair-20,1-left-high-left-arm-guard
+201,3,202,532,372,right,low,left leg lift,usable,alternate take,,3-right-low-left-leg-lift
+201,3,532,858,693,right,low,left leg lift,usable,alternate take,,3-right-low-left-leg-lift
+201,3,881,1274,1024,right,low,left leg lift,usable,alternate take,,3-right-low-left-leg-lift
+202,1,0,339,224,left,high,arm guard,rough,short recovery,,1-left-high-arm-guard
+202,1,366,608,499,left,high,arm guard,rough,short recovery,,1-left-high-arm-guard
+202,1,639,1030,780,left,high,right arm guard,usable,alternate take,,1-left-high-right-arm-guard
+203,2,117,618,426,right,high,arm guard,rough,abrupt turn,,2-right-high-arm-guard
+203,2,637,1001,810,right,high,arm guard,rough,abrupt turn,,2-right-high-arm-guard
+203,2,1001,1443,1193,right,high,arm guard,rough,abrupt turn,,2-right-high-arm-guard
+204,1,32,458,292,right,middle,right arm guard,rough,arms extended at boundary,,1-right-middle-right-arm-guard
+204,1,484,820,625,left,middle,right arm guard,usable,alternate take,,1-left-middle-right-arm-guard
+204,1,837,1215,1016,right,middle,left arm guard,usable,alternate take,,1-right-middle-left-arm-guard
+205,1,117,526,367,right,high,left arm guard,rough,arms extended at boundary,,1-right-high-left-arm-guard
+205,1,526,907,686,left,high,right arm guard,usable,alternate take,,1-left-high-right-arm-guard
+205,1,907,1379,1129,right,high,left arm guard,usable,within cut limits,pair-51,1-right-high-left-arm-guard
+206,4,68,605,380,right,high,arm guard,rough,wide gap,,4-right-high-arm-guard
+206,4,708,1167,917,right,high,right arm guard,usable,alternate take,,4-right-high-right-arm-guard
+206,4,1233,1730,1418,right,high,right arm guard,rough,arms extended at boundary,,4-right-high-right-arm-guard
+207,5,321,808,576,right,middle,right arm guard,usable,alternate take,,5-right-middle-right-arm-guard
+207,5,1033,1562,1312,right,high,right arm guard,usable,alternate take,,5-right-high-right-arm-guard
+207,5,1808,2315,2065,right,high,right arm guard,usable,alternate take,,5-right-high-right-arm-guard
+208,2,335,782,559,right,middle,step back,usable,alternate take,,2-right-middle-step-back
+208,2,919,1372,1132,right,middle,right arm guard,usable,alternate take,,2-right-middle-right-arm-guard
+208,2,1496,1973,1722,right,middle,right arm guard,usable,within cut limits,pair-53,2-right-middle-right-arm-guard
+209,5,501,990,740,right,high,right arm guard,usable,alternate take,,5-right-high-right-arm-guard
+209,5,1141,1642,1388,right,high,left arm guard,usable,alternate take,,5-right-high-left-arm-guard
+209,5,1649,2190,1899,right,high,left leg lift,usable,within cut limits,pair-48,5-right-high-left-leg-lift
+210,3,387,887,637,right,low,leg lift,rough,wide gap,,3-right-low-leg-lift
+210,3,892,1375,1142,right,middle,leg lift,rough,wide gap,,3-right-middle-leg-lift
+210,3,1381,1859,1609,right,middle,leg lift,rough,wide gap,,3-right-middle-leg-lift
+211,3,217,558,415,right,low,left leg lift,usable,alternate take,,3-right-low-left-leg-lift
+211,3,558,835,701,right,low,left leg lift,usable,alternate take,,3-right-low-left-leg-lift
+211,3,836,1157,969,right,low,left leg lift,usable,alternate take,,3-right-low-left-leg-lift
+212,3,38,529,288,right,middle,left leg lift,rough,arms extended at boundary,,3-right-middle-left-leg-lift
+212,3,689,1249,966,right,middle,leg lift,rough,abrupt turn,,3-right-middle-leg-lift
+212,3,1282,1782,1532,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+213,4,336,766,562,right,high,right arm guard,usable,alternate take,,4-right-high-right-arm-guard
+213,4,779,1178,971,right,high,right arm guard,usable,alternate take,,4-right-high-right-arm-guard
+213,4,1205,1636,1386,right,high,arm guard,rough,abrupt turn,,4-right-high-arm-guard
+214,3,595,1028,845,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+214,3,1028,1398,1212,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+214,3,1430,1813,1585,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+215,2,254,603,444,right,middle,right arm guard,usable,alternate take,,2-right-middle-right-arm-guard
+215,2,620,932,762,right,high,right arm guard,usable,alternate take,,2-right-high-right-arm-guard
+215,2,945,1306,1103,right,high,lean back,usable,lower ranked cut,,2-right-high-lean-back
+216,3,258,692,466,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+216,3,726,1150,919,right,low,left leg lift,usable,alternate take,,3-right-low-left-leg-lift
+216,3,1192,1632,1382,right,low,left leg lift,usable,alternate take,,3-right-low-left-leg-lift
+217,3,1305,1766,1580,right,low,left leg lift,usable,alternate take,,3-right-low-left-leg-lift
+217,3,1779,2138,1953,right,low,left leg lift,usable,alternate take,,3-right-low-left-leg-lift
+217,3,2138,2526,2323,right,low,left leg lift,usable,alternate take,,3-right-low-left-leg-lift
+218,1,1,446,282,right,high,step back,rough,arms extended at boundary,,1-right-high-step-back
+218,1,507,796,651,left,middle,step back,usable,within cut limits,pair-45,1-left-middle-step-back
+218,1,863,1236,1023,left,middle,right arm guard,usable,alternate take,,1-left-middle-right-arm-guard
+219,1,177,542,371,left,high,right arm guard,usable,alternate take,,1-left-high-right-arm-guard
+219,1,558,855,746,left,high,arm guard,rough,short recovery,,1-left-high-arm-guard
+219,1,880,1207,965,left,high,arm guard,rough,short recovery,,1-left-high-arm-guard
+220,1,32,536,338,right,middle,step back,rough,arms extended at boundary,,1-right-middle-step-back
+220,1,573,942,735,right,middle,step back,usable,alternate take,,1-right-middle-step-back
+220,1,988,1400,1149,right,middle,step back,usable,alternate take,,1-right-middle-step-back
+221,4,6,442,275,right,high,right arm guard,rough,arms extended at boundary,,4-right-high-right-arm-guard
+221,4,453,778,609,right,high,left arm guard,usable,alternate take,,4-right-high-left-arm-guard
+221,4,778,1196,947,right,high,left arm guard,usable,alternate take,,4-right-high-left-arm-guard
+222,4,403,789,607,right,high,right arm guard,usable,alternate take,,4-right-high-right-arm-guard
+222,4,810,1146,971,right,high,arm guard,rough,abrupt turn,,4-right-high-arm-guard
+222,4,1150,1523,1322,right,high,arm guard,rough,abrupt turn,,4-right-high-arm-guard
+223,1,1185,1724,1450,right,middle,left arm guard,usable,alternate take,,1-right-middle-left-arm-guard
+223,1,1749,2249,1999,right,high,left arm guard,usable,alternate take,,1-right-high-left-arm-guard
+223,1,2352,2848,2602,right,high,left arm guard,usable,alternate take,,1-right-high-left-arm-guard
+224,4,278,664,448,right,high,arm guard,rough,"abrupt turn, gap changed",,4-right-high-arm-guard
+224,4,702,1141,881,right,high,arm guard,rough,abrupt turn,,4-right-high-arm-guard
+225,5,260,760,510,right,high,lean back,rough,"gap changed, wide gap",,5-right-high-lean-back
+225,5,946,1446,1195,right,high,right arm guard,usable,within cut limits,pair-16,5-right-high-right-arm-guard
+225,5,1534,2043,1793,right,high,arm guard,rough,"gap changed, wide gap",,5-right-high-arm-guard
+226,3,23,486,296,right,low,left leg lift,rough,arms extended at boundary,,3-right-low-left-leg-lift
+226,3,489,889,677,right,low,leg lift,rough,abrupt turn,,3-right-low-leg-lift
+226,3,903,1316,1102,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+227,4,458,831,677,right,high,right arm guard,usable,alternate take,,4-right-high-right-arm-guard
+227,4,842,1124,985,right,high,lean back,usable,alternate take,,4-right-high-lean-back
+227,4,1128,1583,1272,right,high,left arm guard,rough,arms extended at boundary,,4-right-high-left-arm-guard
+228,3,22,430,295,right,low,leg lift,rough,wide gap,,3-right-low-leg-lift
+228,3,442,714,589,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+228,3,732,1125,875,right,low,leg lift,rough,wide gap,,3-right-low-leg-lift
+229,3,253,636,440,right,low,left leg lift,usable,alternate take,,3-right-low-left-leg-lift
+229,3,652,1026,832,right,low,left leg lift,usable,alternate take,,3-right-low-left-leg-lift
+229,3,1045,1412,1220,right,low,left leg lift,usable,alternate take,,3-right-low-left-leg-lift
+229,3,1426,1855,1605,right,low,left leg lift,usable,alternate take,,3-right-low-left-leg-lift
+230,3,44,556,356,right,middle,left leg lift,rough,arms extended at boundary,,3-right-middle-left-leg-lift
+230,3,569,926,757,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+230,3,927,1408,1096,right,middle,left leg lift,rough,arms extended at boundary,,3-right-middle-left-leg-lift
+231,5,128,685,420,right,low,holds position,rough,closest approach gap changed,pair-36,5-right-low-holds-position
+231,5,736,1308,1028,right,high,left arm guard,usable,alternate take,,5-right-high-left-arm-guard
+231,5,1341,1895,1603,right,high,left arm guard,usable,alternate take,,5-right-high-left-arm-guard
+232,5,109,634,385,right,high,arm guard,rough,"gap changed, wide gap",,5-right-high-arm-guard
+232,5,642,1131,900,right,high,step back,usable,alternate take,,5-right-high-step-back
+232,5,1188,1680,1439,right,high,arm guard,rough,gap changed,,5-right-high-arm-guard
+233,1,194,618,371,right,middle,left arm guard,usable,alternate take,,1-right-middle-left-arm-guard
+233,1,618,991,866,left,middle,right arm guard,usable,alternate take,,1-left-middle-right-arm-guard
+233,1,1060,1442,1189,left,middle,right arm guard,usable,alternate take,,1-left-middle-right-arm-guard
+234,3,352,722,523,right,low,left leg lift,usable,alternate take,,3-right-low-left-leg-lift
+234,3,722,1126,922,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+234,3,1159,1582,1331,right,middle,left leg lift,usable,within cut limits,pair-56,3-right-middle-left-leg-lift
+235,3,262,689,459,right,low,holds position,usable,alternate take,,3-right-low-holds-position
+235,3,689,1169,919,right,low,holds position,usable,within cut limits,pair-33,3-right-low-holds-position
+235,3,1580,2080,1830,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+235,3,2450,2836,2649,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+236,4,0,525,279,right,high,left arm guard,rough,arms extended at boundary,,4-right-high-left-arm-guard
+236,4,530,1032,772,right,high,arm guard,rough,abrupt turn,,4-right-high-arm-guard
+236,4,1051,1549,1293,right,high,arm guard,rough,abrupt turn,,4-right-high-arm-guard
+237,2,217,573,407,right,middle,step back,usable,alternate take,,2-right-middle-step-back
+237,2,589,911,739,right,high,step back,usable,alternate take,,2-right-high-step-back
+237,2,937,1331,1083,right,middle,arm guard,rough,gap changed,,2-right-middle-arm-guard
+238,3,253,619,450,right,low,left leg lift,usable,alternate take,,3-right-low-left-leg-lift
+238,3,634,958,789,right,low,left leg lift,usable,alternate take,,3-right-low-left-leg-lift
+238,3,988,1378,1128,right,low,left leg lift,usable,alternate take,,3-right-low-left-leg-lift
+239,2,65,609,359,right,high,right arm guard,rough,arms extended at boundary,,2-right-high-right-arm-guard
+239,2,661,1137,911,right,high,right arm guard,usable,alternate take,,2-right-high-right-arm-guard
+239,2,1137,1614,1364,right,high,arm guard,rough,abrupt turn,,2-right-high-arm-guard
+240,5,113,690,425,right,high,right arm guard,rough,arms extended at boundary,,5-right-high-right-arm-guard
+240,5,861,1415,1144,right,high,right arm guard,usable,alternate take,,5-right-high-right-arm-guard
+240,5,1599,2155,1861,right,high,right arm guard,rough,arms extended at boundary,,5-right-high-right-arm-guard
+241,5,270,794,544,right,high,step back,usable,alternate take,,5-right-high-step-back
+241,5,818,1318,1068,right,high,right arm guard,usable,alternate take,,5-right-high-right-arm-guard
+241,5,1355,1847,1613,right,high,step back,usable,alternate take,,5-right-high-step-back
+242,5,454,960,704,right,high,arm guard,rough,wide gap,,5-right-high-arm-guard
+242,5,989,1503,1251,right,high,left arm guard,usable,alternate take,,5-right-high-left-arm-guard
+242,5,3133,3638,3383,right,high,left arm guard,usable,alternate take,,5-right-high-left-arm-guard
+242,5,3655,4058,3906,right,high,arm guard,rough,wide gap,,5-right-high-arm-guard
+243,5,254,750,527,right,high,arm guard,rough,"gap changed, marker fit, wide gap",,5-right-high-arm-guard
+243,5,894,1429,1155,right,high,arm guard,rough,"gap changed, marker fit",,5-right-high-arm-guard
+243,5,1480,1976,1725,right,high,arm guard,rough,"gap changed, marker fit, wide gap",,5-right-high-arm-guard
+244,3,226,571,415,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+244,3,580,894,728,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+244,3,894,1275,1061,right,middle,leg lift,rough,abrupt turn,,3-right-middle-leg-lift
+245,3,384,812,616,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+245,3,814,1207,1009,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+245,3,1218,1656,1406,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+246,5,275,774,543,right,high,right arm guard,usable,alternate take,,5-right-high-right-arm-guard
+246,5,957,1436,1168,right,high,lean back,usable,within cut limits,pair-35,5-right-high-lean-back
+246,5,1533,2034,1784,right,low,holds position,usable,alternate take,,5-right-low-holds-position
+247,4,294,721,486,right,high,right arm guard,usable,within cut limits,pair-63,4-right-high-right-arm-guard
+247,4,721,1179,957,right,high,left arm guard,usable,alternate take,,4-right-high-left-arm-guard
+247,4,1179,1651,1401,right,high,left arm guard,usable,alternate take,,4-right-high-left-arm-guard
+248,5,331,892,612,right,middle,left arm guard,rough,closest approach gap changed,pair-73,5-right-middle-left-arm-guard
+248,5,899,1390,1166,right,high,right arm guard,usable,alternate take,,5-right-high-right-arm-guard
+248,5,1480,1954,1695,right,high,arm guard,rough,gap changed,,5-right-high-arm-guard
+249,1,379,746,629,right,high,arm guard,rough,short recovery,,1-right-high-arm-guard
+249,1,746,1113,863,left,high,arm guard,rough,short recovery,,1-left-high-arm-guard
+249,1,1457,1955,1707,left,high,right arm guard,usable,alternate take,,1-left-high-right-arm-guard
+249,1,2131,2656,2381,left,high,right arm guard,usable,alternate take,,1-left-high-right-arm-guard
+250,3,329,701,544,right,middle,leg lift,rough,marker fit,,3-right-middle-leg-lift
+250,3,726,1021,859,right,middle,leg lift,rough,"gap changed, marker fit",,3-right-middle-leg-lift
+250,3,1030,1353,1183,right,middle,leg lift,rough,marker fit,,3-right-middle-leg-lift
+251,2,330,782,536,right,middle,right arm guard,usable,alternate take,,2-right-middle-right-arm-guard
+251,2,811,1265,1028,right,high,left arm guard,usable,alternate take,,2-right-high-left-arm-guard
+251,2,1278,1772,1502,right,high,step back,usable,alternate take,,2-right-high-step-back
+252,3,289,688,501,left,low,right leg lift,usable,within cut limits,pair-27,3-left-low-right-leg-lift
+252,3,726,1054,875,left,middle,right leg lift,usable,alternate take,,3-left-middle-right-leg-lift
+252,3,1079,1484,1234,left,middle,right leg lift,usable,alternate take,,3-left-middle-right-leg-lift
+253,5,317,725,517,right,high,arm guard,rough,wide gap,,5-right-high-arm-guard
+253,5,902,1406,1123,right,high,right arm guard,usable,alternate take,,5-right-high-right-arm-guard
+253,5,1444,1944,1694,right,middle,arm guard,rough,gap changed,,5-right-middle-arm-guard
+254,3,374,778,575,right,low,left leg lift,usable,alternate take,,3-right-low-left-leg-lift
+254,3,816,1185,982,right,low,left leg lift,usable,alternate take,,3-right-low-left-leg-lift
+254,3,1213,1655,1388,right,low,left leg lift,usable,alternate take,,3-right-low-left-leg-lift
+255,1,72,567,322,right,middle,step back,usable,alternate take,,1-right-middle-step-back
+255,1,602,1013,813,right,middle,step back,usable,alternate take,,1-right-middle-step-back
+255,1,1047,1524,1214,left,middle,step back,usable,alternate take,,1-left-middle-step-back
+256,1,0,380,199,right,high,left arm guard,rough,arms extended at boundary,,1-right-high-left-arm-guard
+256,1,387,708,562,left,high,right arm guard,usable,alternate take,,1-left-high-right-arm-guard
+256,1,710,1121,858,left,high,left arm guard,usable,alternate take,,1-left-high-left-arm-guard
+257,5,272,834,522,right,high,arm guard,rough,"gap changed, wide gap",,5-right-high-arm-guard
+257,5,931,1404,1181,right,high,arm guard,rough,"abrupt turn, gap changed, wide gap",,5-right-high-arm-guard
+257,5,1612,2068,1862,right,high,arm guard,rough,"gap changed, wide gap",,5-right-high-arm-guard
+258,5,176,692,426,right,middle,holds position,rough,marker fit,,5-right-middle-holds-position
+258,5,996,1526,1262,right,high,arm guard,rough,marker fit,,5-right-high-arm-guard
+258,5,1920,2393,2170,right,high,arm guard,rough,"abrupt turn, marker fit",,5-right-high-arm-guard
+259,5,247,752,510,right,high,arm guard,rough,"abrupt turn, gap changed",,5-right-high-arm-guard
+259,5,855,1442,1132,right,high,arm guard,rough,"abrupt turn, gap changed",,5-right-high-arm-guard
+259,5,1474,1987,1753,right,high,arm guard,rough,gap changed,,5-right-high-arm-guard
+260,1,49,515,361,right,high,right arm guard,rough,arms extended at boundary,,1-right-high-right-arm-guard
+260,1,515,786,670,right,high,holds position,rough,short recovery,,1-right-high-holds-position
+260,1,802,1016,903,right,high,arm guard,rough,short recovery,,1-right-high-arm-guard
+260,1,1040,1408,1129,left,high,arm guard,rough,short recovery,,1-left-high-arm-guard
+261,3,451,766,621,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+261,3,786,1059,912,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+261,3,1079,1449,1206,right,middle,left leg lift,rough,arms extended at boundary,,3-right-middle-left-leg-lift
+262,5,85,598,335,right,high,left arm guard,rough,arms extended at boundary,,5-right-high-left-arm-guard
+262,5,685,1187,941,right,high,step back,usable,alternate take,,5-right-high-step-back
+262,5,1392,1878,1628,right,high,step back,usable,alternate take,,5-right-high-step-back
+263,5,51,599,349,right,high,step back,rough,arms extended at boundary,,5-right-high-step-back
+263,5,611,1111,861,right,high,left arm guard,usable,within cut limits,pair-22,5-right-high-left-arm-guard
+263,5,1114,1614,1364,right,high,left arm guard,usable,alternate take,,5-right-high-left-arm-guard
+264,2,173,649,423,right,middle,holds position,usable,alternate take,,2-right-middle-holds-position
+264,2,653,1116,876,right,middle,right arm guard,usable,alternate take,,2-right-middle-right-arm-guard
+264,2,1192,1692,1442,right,high,right arm guard,usable,within cut limits,pair-76,2-right-high-right-arm-guard
+265,5,616,1140,890,right,high,right arm guard,usable,alternate take,,5-right-high-right-arm-guard
+265,5,1294,1824,1570,right,high,arm guard,rough,abrupt turn,,5-right-high-arm-guard
+265,5,1905,2359,2153,right,high,arm guard,rough,gap changed,,5-right-high-arm-guard
+266,2,170,600,373,right,middle,holds position,usable,within cut limits,pair-21,2-right-middle-holds-position
+266,2,600,1031,828,right,middle,left arm guard,usable,alternate take,,2-right-middle-left-arm-guard
+266,2,1031,1486,1234,right,middle,left arm guard,usable,alternate take,,2-right-middle-left-arm-guard
+267,2,18,474,330,right,middle,step back,rough,arms extended at boundary,,2-right-middle-step-back
+267,2,485,803,640,right,middle,right arm guard,usable,alternate take,,2-right-middle-right-arm-guard
+267,2,839,1271,966,right,middle,step back,rough,arms extended at boundary,,2-right-middle-step-back
+268,3,365,847,607,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+268,3,861,1311,1088,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+268,3,1311,1784,1534,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+269,3,9,469,312,right,middle,left leg lift,rough,arms extended at boundary,,3-right-middle-left-leg-lift
+269,3,488,775,627,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+269,3,784,1157,923,right,middle,left leg lift,usable,alternate take,,3-right-middle-left-leg-lift
+270,5,337,837,587,right,high,arm guard,rough,wide gap,,5-right-high-arm-guard
+270,5,1025,1520,1275,right,high,step back,usable,alternate take,,5-right-high-step-back
+270,5,1848,2392,2098,right,high,arm guard,rough,abrupt turn,,5-right-high-arm-guard
+271,5,472,954,722,right,high,arm guard,rough,gap changed,,5-right-high-arm-guard
+271,5,1169,1665,1431,right,high,right arm guard,usable,alternate take,,5-right-high-right-arm-guard
+271,5,1847,2357,2102,right,high,arm guard,rough,"abrupt turn, gap changed",,5-right-high-arm-guard
+272,5,267,700,496,right,high,arm guard,rough,"gap changed, wide gap",,5-right-high-arm-guard
+272,5,705,1161,914,right,high,arm guard,rough,wide gap,,5-right-high-arm-guard
+272,5,1161,1672,1408,right,high,arm guard,rough,wide gap,,5-right-high-arm-guard
+273,2,175,664,487,right,middle,step back,rough,arms extended at boundary,,2-right-middle-step-back
+273,2,818,1208,1021,right,middle,step back,usable,alternate take,,2-right-middle-step-back
+273,2,1384,1741,1562,right,middle,step back,usable,alternate take,,2-right-middle-step-back
+274,1,316,731,495,left,middle,left arm guard,usable,within cut limits,pair-25,1-left-middle-left-arm-guard
+274,1,765,1213,967,left,middle,right arm guard,usable,alternate take,,1-left-middle-right-arm-guard
+274,1,1290,1743,1460,left,middle,right arm guard,usable,alternate take,,1-left-middle-right-arm-guard
+275,1,218,637,468,right,middle,step back,usable,alternate take,,1-right-middle-step-back
+275,1,637,969,806,right,middle,holds position,usable,alternate take,,1-right-middle-holds-position
+275,1,969,1383,1133,right,middle,step back,usable,alternate take,,1-right-middle-step-back
+276,1,149,593,356,right,high,left arm guard,usable,alternate take,,1-right-high-left-arm-guard
+276,1,593,969,830,right,high,left arm guard,usable,alternate take,,1-right-high-left-arm-guard
+276,1,1031,1439,1189,right,middle,right arm guard,usable,alternate take,,1-right-middle-right-arm-guard
+277,4,207,581,418,right,high,right arm guard,usable,alternate take,,4-right-high-right-arm-guard
+277,4,609,904,745,right,high,lean back,usable,within cut limits,pair-47,4-right-high-lean-back
+277,4,909,1294,1063,right,high,right arm guard,rough,arms extended at boundary,,4-right-high-right-arm-guard
+278,3,2,395,268,right,low,left leg lift,rough,arms extended at boundary,,3-right-low-left-leg-lift
+278,3,406,638,522,right,low,leg lift,rough,short recovery,,3-right-low-leg-lift
+278,3,639,1005,755,right,middle,leg lift,rough,"abrupt turn, short recovery",,3-right-middle-leg-lift
+279,5,422,922,672,right,high,step back,usable,alternate take,,5-right-high-step-back
+279,5,1212,1712,1462,right,high,step back,usable,alternate take,,5-right-high-step-back
+279,5,1807,2307,2057,right,high,step back,usable,within cut limits,pair-68,5-right-high-step-back
+280,2,10,434,282,right,middle,arm guard,rough,abrupt turn,,2-right-middle-arm-guard
+280,2,449,733,586,right,middle,right arm guard,usable,alternate take,,2-right-middle-right-arm-guard
+280,2,776,1178,928,right,middle,right arm guard,usable,alternate take,,2-right-middle-right-arm-guard
+281,2,36,508,315,right,middle,leg lift,rough,abrupt turn,,2-right-middle-leg-lift
+281,2,544,906,721,right,middle,left arm guard,usable,alternate take,,2-right-middle-left-arm-guard
+281,2,960,1417,1116,right,middle,arm guard,rough,abrupt turn,,2-right-middle-arm-guard
+282,4,207,632,451,right,high,left arm guard,usable,alternate take,,4-right-high-left-arm-guard
+282,4,655,1009,813,right,high,left arm guard,usable,alternate take,,4-right-high-left-arm-guard
+282,4,1021,1455,1205,right,high,step back,usable,within cut limits,pair-37,4-right-high-step-back
+283,2,27,527,277,left,high,right arm guard,rough,arms extended at boundary,,2-left-high-right-arm-guard
+283,2,1140,1640,1390,left,middle,right arm guard,usable,within cut limits,pair-38,2-left-middle-right-arm-guard
+283,2,1665,2137,1915,left,middle,arm guard,rough,abrupt turn,,2-left-middle-arm-guard
+283,2,2137,2579,2360,left,high,arm guard,rough,wide gap,,2-left-high-arm-guard
+284,1,322,646,492,right,high,right arm guard,usable,alternate take,,1-right-high-right-arm-guard
+284,1,646,954,800,right,middle,left arm guard,usable,alternate take,,1-right-middle-left-arm-guard
+284,1,956,1359,1109,right,middle,left arm guard,usable,alternate take,,1-right-middle-left-arm-guard
+285,4,7,470,257,right,high,left arm guard,rough,arms extended at boundary,,4-right-high-left-arm-guard
+285,4,480,879,684,right,high,left arm guard,usable,within cut limits,pair-67,4-right-high-left-arm-guard
+285,4,880,1321,1076,right,high,left arm guard,usable,alternate take,,4-right-high-left-arm-guard
+286,5,241,717,507,right,middle,left arm guard,rough,arms extended at boundary,,5-right-middle-left-arm-guard
+286,5,993,1480,1248,right,high,leg lift,rough,wide gap,,5-right-high-leg-lift
+286,5,1557,2066,1830,right,middle,arm guard,rough,wide gap,,5-right-middle-arm-guard
+287,5,99,621,385,right,high,arm guard,rough,wide gap,,5-right-high-arm-guard
+287,5,621,1067,858,right,high,arm guard,rough,gap changed,,5-right-high-arm-guard
+287,5,1081,1569,1304,right,high,arm guard,rough,"foot slide, gap changed",,5-right-high-arm-guard
+288,5,163,719,428,right,high,left arm guard,usable,alternate take,,5-right-high-left-arm-guard
+288,5,813,1322,1072,right,high,arm guard,rough,wide gap,,5-right-high-arm-guard
+288,5,2157,2668,2418,right,high,arm guard,rough,"foot slide, wide gap",,5-right-high-arm-guard
+289,4,63,432,313,left,high,arm guard,rough,"gap changed, wide gap",,4-left-high-arm-guard
+289,4,462,687,561,right,high,arm guard,rough,"short recovery, wide gap",,4-right-high-arm-guard
+289,4,702,1126,814,left,high,holds position,rough,"short recovery, wide gap",,4-left-high-holds-position
+290,1,338,762,588,right,middle,holds position,usable,alternate take,,1-right-middle-holds-position
+290,1,762,1083,937,right,middle,left arm guard,usable,alternate take,,1-right-middle-left-arm-guard
+290,1,1118,1484,1234,left,middle,holds position,rough,short recovery,,1-left-middle-holds-position
+291,4,247,734,510,right,high,left arm guard,usable,alternate take,,4-right-high-left-arm-guard
+291,4,780,1222,972,right,high,left arm guard,usable,alternate take,,4-right-high-left-arm-guard
+291,4,1277,1775,1475,right,high,right arm guard,usable,alternate take,,4-right-high-right-arm-guard
+292,2,18,528,317,right,middle,step back,rough,arms extended at boundary,,2-right-middle-step-back
+292,2,541,943,739,right,middle,right arm guard,usable,alternate take,,2-right-middle-right-arm-guard
+292,2,957,1414,1148,right,middle,right arm guard,usable,alternate take,,2-right-middle-right-arm-guard
+293,2,210,577,405,right,middle,step back,usable,alternate take,,2-right-middle-step-back
+293,2,670,1095,839,right,middle,right arm guard,usable,alternate take,,2-right-middle-right-arm-guard
+293,2,1181,1552,1352,right,middle,arm guard,rough,abrupt turn,,2-right-middle-arm-guard
+294,5,486,976,736,right,high,right arm guard,usable,alternate take,,5-right-high-right-arm-guard
+294,5,1309,1805,1559,right,high,arm guard,rough,"gap changed, wide gap",,5-right-high-arm-guard
+294,5,2111,2600,2350,right,high,arm guard,rough,"gap changed, wide gap",,5-right-high-arm-guard
+295,2,30,507,342,left,middle,right arm guard,rough,arms extended at boundary,,2-left-middle-right-arm-guard
+295,2,507,828,672,left,middle,left arm guard,usable,lower ranked cut,,2-left-middle-left-arm-guard
+295,2,834,1264,997,left,middle,step forward,usable,within cut limits,pair-43,2-left-middle-step-forward
+296,4,44,437,294,left,high,arm guard,rough,"marker fit, wide gap",,4-left-high-arm-guard
+296,4,459,717,581,right,high,arm guard,rough,marker fit,,4-right-high-arm-guard
+296,4,719,1023,853,left,high,holds position,rough,"marker fit, wide gap",,4-left-high-holds-position
+297,1,466,874,636,left,middle,right arm guard,usable,alternate take,,1-left-middle-right-arm-guard
+297,1,911,1349,1113,left,middle,right arm guard,usable,alternate take,,1-left-middle-right-arm-guard
+297,1,1416,1811,1586,left,middle,right arm guard,usable,within cut limits,pair-19,1-left-middle-right-arm-guard
+297,1,1853,2269,2036,left,high,right arm guard,usable,alternate take,,1-left-high-right-arm-guard
+298,3,1117,1543,1367,right,low,left leg lift,usable,alternate take,,3-right-low-left-leg-lift
+298,3,1569,1883,1719,right,low,left leg lift,usable,alternate take,,3-right-low-left-leg-lift
+298,3,1893,2250,2047,right,low,left leg lift,usable,alternate take,,3-right-low-left-leg-lift
+299,2,1,465,272,right,middle,left arm guard,rough,arms extended at boundary,,2-right-middle-left-arm-guard
+299,2,487,922,659,right,middle,right arm guard,usable,alternate take,,2-right-middle-right-arm-guard
+299,2,939,1439,1189,right,middle,left arm guard,usable,within cut limits,pair-78,2-right-middle-left-arm-guard
+300,4,34,500,346,right,high,left arm guard,rough,arms extended at boundary,,4-right-high-left-arm-guard
+300,4,542,843,699,right,high,left arm guard,usable,alternate take,,4-right-high-left-arm-guard
+300,4,867,1205,1035,right,high,left arm guard,usable,alternate take,,4-right-high-left-arm-guard
+301,5,280,811,563,right,high,arm guard,rough,gap changed,,5-right-high-arm-guard
+301,5,815,1308,1060,right,high,arm guard,rough,"gap changed, wide gap",,5-right-high-arm-guard
+301,5,1308,1751,1556,right,high,arm guard,rough,"gap changed, wide gap",,5-right-high-arm-guard
+302,4,235,613,427,right,high,left arm guard,usable,alternate take,,4-right-high-left-arm-guard
+302,4,634,989,800,right,high,left arm guard,usable,alternate take,,4-right-high-left-arm-guard
+302,4,1002,1428,1178,right,high,left arm guard,usable,alternate take,,4-right-high-left-arm-guard
+303,2,342,755,512,right,middle,holds position,usable,alternate take,,2-right-middle-holds-position
+303,2,755,1246,999,right,middle,holds position,usable,alternate take,,2-right-middle-holds-position
+303,2,1324,1794,1525,right,middle,holds position,usable,alternate take,,2-right-middle-holds-position
+304,4,136,564,351,right,high,arm guard,rough,"abrupt turn, gap changed",,4-right-high-arm-guard
+304,4,606,989,777,right,high,arm guard,rough,gap changed,,4-right-high-arm-guard
+304,4,1001,1451,1201,right,high,arm guard,rough,gap changed,,4-right-high-arm-guard
+305,3,313,745,505,right,low,left leg lift,usable,alternate take,,3-right-low-left-leg-lift
+305,3,807,1232,996,right,low,left leg lift,usable,alternate take,,3-right-low-left-leg-lift
+305,3,1239,1679,1468,right,low,left leg lift,usable,alternate take,,3-right-low-left-leg-lift
+306,2,204,624,374,right,middle,step back,usable,alternate take,,2-right-middle-step-back
+306,2,696,1116,874,right,middle,step back,usable,alternate take,,2-right-middle-step-back
+306,2,1171,1670,1358,right,middle,step back,usable,alternate take,,2-right-middle-step-back
+307,2,55,576,358,right,high,arm guard,rough,abrupt turn,,2-right-high-arm-guard
+307,2,576,992,794,right,middle,arm guard,rough,abrupt turn,,2-right-middle-arm-guard
+307,2,992,1402,1190,right,high,arm guard,rough,abrupt turn,,2-right-high-arm-guard
+308,2,13,476,325,right,high,step back,rough,arms extended at boundary,,2-right-high-step-back
+308,2,483,809,628,right,middle,right arm guard,usable,alternate take,,2-right-middle-right-arm-guard
+308,2,839,1181,991,right,middle,step back,usable,alternate take,,2-right-middle-step-back
+309,2,428,856,658,right,high,right arm guard,usable,alternate take,,2-right-high-right-arm-guard
+309,2,962,1367,1180,right,high,right arm guard,usable,alternate take,,2-right-high-right-arm-guard
+309,2,1491,1896,1673,right,high,right arm guard,usable,alternate take,,2-right-high-right-arm-guard
+310,3,35,554,310,right,low,left leg lift,rough,arms extended at boundary,,3-right-low-left-leg-lift
+310,3,744,1273,994,right,low,leg lift,rough,abrupt turn,,3-right-low-leg-lift
+310,3,1303,1748,1553,right,middle,leg lift,rough,abrupt turn,,3-right-middle-leg-lift
+311,5,167,729,417,right,high,left arm guard,rough,arms extended at boundary,,5-right-high-left-arm-guard
+311,5,820,1358,1108,right,high,left arm guard,rough,arms extended at boundary,,5-right-high-left-arm-guard
+311,5,1453,1907,1681,right,high,arm guard,rough,wide gap,,5-right-high-arm-guard
+312,2,81,547,354,right,middle,arm guard,rough,abrupt turn,,2-right-middle-arm-guard
+312,2,547,926,740,right,middle,arm guard,rough,abrupt turn,,2-right-middle-arm-guard
+312,2,928,1291,1117,right,middle,arm guard,rough,abrupt turn,,2-right-middle-arm-guard
+313,4,240,648,430,right,high,arm guard,rough,gap changed,,4-right-high-arm-guard
+313,4,694,1092,866,right,high,arm guard,rough,gap changed,,4-right-high-arm-guard
+313,4,1149,1581,1319,right,high,arm guard,rough,gap changed,,4-right-high-arm-guard
+314,2,46,425,302,right,middle,right arm guard,rough,arms extended at boundary,,2-right-middle-right-arm-guard
+314,2,486,853,608,right,middle,left arm guard,usable,alternate take,,2-right-middle-left-arm-guard
+315,4,217,717,467,right,high,arm guard,rough,abrupt turn,,4-right-high-arm-guard
+315,4,807,1228,998,right,high,step back,usable,alternate take,,4-right-high-step-back
+315,4,1228,1709,1459,right,high,right arm guard,usable,alternate take,,4-right-high-right-arm-guard
+316,4,264,615,434,right,high,arm guard,rough,gap changed,,4-right-high-arm-guard
+316,4,615,1010,797,right,high,arm guard,rough,"gap changed, wide gap",,4-right-high-arm-guard
+316,4,1049,1472,1224,right,high,arm guard,rough,gap changed,,4-right-high-arm-guard
+317,4,79,574,325,right,high,step back,usable,alternate take,,4-right-high-step-back
+317,4,653,1041,824,right,high,right arm guard,usable,alternate take,,4-right-high-right-arm-guard
+317,4,1084,1509,1259,right,high,step back,usable,alternate take,,4-right-high-step-back
+318,2,0,363,234,left,middle,arm guard,rough,marker fit,,2-left-middle-arm-guard
+318,2,363,625,493,left,middle,lean back,rough,marker fit,,2-left-middle-lean-back
+318,2,633,1000,758,left,middle,arm guard,rough,marker fit,,2-left-middle-arm-guard
+319,2,224,615,481,right,middle,arm guard,rough,abrupt turn,,2-right-middle-arm-guard
+319,2,645,862,750,right,high,arm guard,rough,short recovery,,2-right-high-arm-guard
+319,2,913,1304,1016,right,middle,arm guard,rough,short recovery,,2-right-middle-arm-guard
+320,5,318,880,568,right,high,arm guard,rough,"gap changed, wide gap",,5-right-high-arm-guard
+320,5,978,1518,1235,right,high,arm guard,rough,gap changed,,5-right-high-arm-guard
+320,5,1628,2190,1878,right,high,arm guard,rough,"abrupt turn, gap changed",,5-right-high-arm-guard
+321,4,73,546,374,right,high,arm guard,rough,abrupt turn,,4-right-high-arm-guard
+321,4,669,1044,846,right,high,arm guard,rough,abrupt turn,,4-right-high-arm-guard
+321,4,1048,1493,1243,right,high,left arm guard,usable,alternate take,,4-right-high-left-arm-guard
+322,4,66,518,378,left,high,arm guard,rough,"marker fit, wide gap",,4-left-high-arm-guard
+322,4,565,855,692,left,high,arm guard,rough,marker fit,,4-left-high-arm-guard
+322,4,892,1273,1019,left,high,arm guard,rough,marker fit,,4-left-high-arm-guard

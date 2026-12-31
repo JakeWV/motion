@@ -27,8 +27,8 @@ def prepare(path):
     p = {k: smooth(v) for k, v in source.items()}
     mid = lambda a, b: (p[a]+p[b])*.5
     q = {'Head': (mid('LFHD','LBHD')+mid('RFHD','RBHD'))/2}
-    # The waist belt gives orientation. Hip centres are estimated below
-    # the belt, not treated as measured articular centres.
+    # The waist belt gives orientation. Hip centers are estimated below
+    # the belt, not treated as measured articular centers.
     for side, k in (('Left','L'), ('Right','R')):
         q[side+'Hip'] = mid(k+'FWT', k+'BWT') - .085*Y
         q[side+'Shoulder'] = p[k+'SHO'] - .035*Y
@@ -57,8 +57,8 @@ def sole(q, side, fps):
     pitch = np.sign(pitch)*np.maximum(0, np.abs(pitch)-.022)
     height = np.maximum(0, np.minimum(toe[:, 1], heel[:, 1])-.008)
     rot = turn('Y', np.degrees(yaw)) @ turn('X', -np.degrees(pitch))
-    centre = (heel+toe)*.5
-    pos = centre - rot @ ((TOE+HEEL)/2)
+    center = (heel+toe)*.5
+    pos = center - rot @ ((TOE+HEEL)/2)
     pos[:, 1] = height - np.minimum((rot @ TOE)[:, 1], (rot @ HEEL)[:, 1])
     return pos, rot
 
@@ -69,7 +69,7 @@ def errors(delta):
             'max_cm': float(v.max())}
 
 
-def assess(path, markers, q, hz, file):
+def assess(markers, q, hz, file):
     # Estimate rigid marker offsets on an initial standing window only.
     # Evaluate them on the rest of the sequence, including the push.
     with file.open() as f:
@@ -112,7 +112,7 @@ def solve(path):
     q0 = {k:v.copy() for k,v in q.items()}
     height = np.median(q['Hips'][:int(.4*fps), 1])
     for v in q.values():
-        v[:,1] += .953-height
+        v[:,1] += .969-height
     pos, rot = fit(q, True, fitted)
     return pos, rot, markers, q0, fps
 
@@ -126,6 +126,6 @@ if __name__ == '__main__':
     pos, rot, markers, q, fps = solve(path)
     file = HERE/'clips'/'push.bvh'
     write(file, PARENT, OFFSET, END, pos['Hips'], rot, fps=fps)
-    report = assess(path, markers, q, fps, file)
+    report = assess(markers, q, fps, file)
     (HERE/'marker-errors.json').write_text(json.dumps(report, indent=2)+'\n')
     print(report['rigid_markers_after_calibration'], report['joint_proxy_all_frames'])

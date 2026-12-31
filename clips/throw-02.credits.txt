@@ -1,0 +1,9 @@
+Left overarm throw
+Overarm Throwing Practice, CC0. Mapped and tagged by Jake Vallens.
+
+Overarm Throwing Practice · Figshare
+https://creativecommons.org/publicdomain/zero/1.0/
+
+S5_NDP_10_O.c3d. Inferred joints and aligned peak hand travel to +Z. Mapped to the shared skeleton and adjusted foot contacts.
+
+Project Motion · Jake Vallens

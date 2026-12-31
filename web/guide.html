@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Import a motion · Project Motion</title>
+<style>
+body{max-width:72ch;margin:4vh auto;padding:0 5vw;background:#faf9f5;color:#20211f;font:17px/1.5 system-ui}
+h1,h2{letter-spacing:-.04em;line-height:1.1}h2,header{color:#ac3914}header{font-weight:bold}
+@media print{body{font-size:11pt;padding:0;margin:auto;background:white}h2{margin-bottom:0}}
+</style></head>
+<body><header>Project Motion · Jake Vallens</header>
+<h1>Import a motion</h1>
+<p>Start with <b>walk.bvh</b>. Each file contains a moving skeleton. Supply your own character. Keep the matching credits file and name any changes when you share a clip.</p>
+<h2>Blender 4.2</h2>
+<ol><li>In a fresh scene, choose File → Import → Motion Capture (.bvh). Choose Armature and set Scale to 1, Forward to Z and Up to Y.</li>
+<li>Set Start Frame to 1. Turn off Scale FPS. Turn on Update Scene FPS and Update Scene Duration. Import the file and press Space to play.</li>
+<li>For a pair, load both files at the same origin and start frame. Keep root travel. An event at frame 180 in the catalog lands on Blender frame 181.</li></ol>
+<p>All 30 starter files passed the Blender BVH reader run separately. The full app stopped during graphics startup. Playback is untested.</p>
+<h2>Game engines · untested</h2>
+<p>Retarget the action onto your character in Blender first. Export the mesh and armature with animation enabled. Bake every frame. Check the clip length and feet after conversion.</p>
+<p><b>Unity</b> · Drop the FBX into Assets. In Rig, choose Humanoid, create the Avatar and check its bone mapping. Apply. Preview the clip in Animation and add it to an Animator Controller.</p>
+<p><b>Unreal Engine</b> · Import the FBX in the Content Browser with Skeletal Mesh and Import Animations enabled. For a new rig, leave Skeleton empty. Preview the Animation Sequence. Use an IK Retargeter to transfer to another skeleton.</p>
+<p><b>Godot 4</b> · Export glTF Binary (.glb) into the project. Open the imported scene and select AnimationPlayer. Choose the clip and play it. Check the bone map before sharing animations between rigs.</p>
+<small>Manual sections to consult · Unity Manual, Rig tab and Animation tab · Unreal Engine, FBX Animation Pipeline · Godot, Importing 3D scenes and Retargeting 3D skeletons. Engine instructions were drafted offline and need verification.</small>
+</body></html>

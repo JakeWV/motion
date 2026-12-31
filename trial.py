@@ -139,8 +139,8 @@ def plant(points, first, last, margin):
     """Equalize horizontal plant positions and taper the shift into swing."""
     t = np.arange(len(points))
     w = np.clip(1 - np.maximum(first-t, t-last)/margin, 0, 1)
-    centre = points[first:last+1].mean(0)
-    points += (w*w*(3 - 2*w))[:, None] * (centre - points) * [1, 0, 1]
+    center = points[first:last+1].mean(0)
+    points += (w*w*(3 - 2*w))[:, None] * (center - points) * [1, 0, 1]
 
 
 def foot(p, side, walking):
@@ -193,24 +193,24 @@ def fit(p, walking, measured=None):
     hips = p['Hips'].copy()
     across = p['LeftHip']-p['RightHip']
     pelvis = frame(across, Y)
-    centre = (p['LeftShoulder']+p['RightShoulder'])/2
-    spine = frame(across, centre-hips, lead_y=True)
-    chest = frame(p['LeftShoulder']-p['RightShoulder'], centre-hips)
+    center = (p['LeftShoulder']+p['RightShoulder'])/2
+    spine = frame(across, center-hips, lead_y=True)
+    chest = frame(p['LeftShoulder']-p['RightShoulder'], center-hips)
     if not walking:
         # Fit the exaggerated shoulder turn to the neutral range of motion.
         def temper(direction, scale):
             heading = np.arctan2(-direction[:, 2], direction[:, 0])*scale
             return bvh.turn('Y', np.degrees(heading))[:, :, 0]
         pelvis = frame(temper(across, .65), Y)
-        spine = frame(temper(across, .75), centre-hips, lead_y=True)
-        chest = frame(temper(p['LeftShoulder']-p['RightShoulder'], .55), centre-hips)
+        spine = frame(temper(across, .75), center-hips, lead_y=True)
+        chest = frame(temper(p['LeftShoulder']-p['RightShoulder'], .55), center-hips)
     head = frame(across if walking else np.broadcast_to([1, 0, 0], hips.shape),
-                 p['Head']-centre, lead_y=True)
+                 p['Head']-center, lead_y=True)
     r = dict(Hips=pelvis, Spine=spine, Chest=chest, Neck=head, Head=head)
     feet = {}
     if not walking:
         hips[:, 1] = .87 + hips[:, 1] - hips[0, 1]
-    else:
+    elif not measured:
         hips[:, 1] -= .022
     for side, sign in SIDES:
         a, f = measured[side] if measured else foot(p, side, walking)
@@ -224,6 +224,19 @@ def fit(p, walking, measured=None):
         if np.any(limit < 0):
             raise ValueError('Foot outside the reachable stance')
         hips[:, 1] = np.minimum(hips[:, 1], a[:, 1] + np.sqrt(limit) - (root[:, 1]-hips[:, 1]))
+    if measured:
+        # Preserve the amount of flexion despite different segment lengths.
+        # The more extended leg limits pelvis height during double support.
+        heights = []
+        for side in feet:
+            thigh = unit(p[side+'Knee']-p[side+'Hip'])
+            calf = unit(p[side+'Ankle']-p[side+'Knee'])
+            target_length = length(.44*thigh+.435*calf)
+            root = hips + pelvis @ OFFSET[side+'UpperLeg']
+            dist = length((feet[side]-root)[:, [0, 2]])
+            height = np.sqrt(np.maximum(0, target_length**2-dist**2))
+            heights.append(feet[side][:, 1]+height-(root-hips)[:, 1])
+        hips[:, 1] = np.minimum(hips[:, 1], np.mean(heights, axis=0))
     for side, sign in SIDES:
         collar = side+'Shoulder'
         r[collar] = chest
@@ -244,6 +257,14 @@ def fit(p, walking, measured=None):
             fold = unit(pole-axis*np.sum(axis*pole, axis=1, keepdims=True))
             upper = sign*(along*axis + np.sqrt(.31**2-along**2)*fold)
             lower = sign*half*axis-upper
+            if side == 'Left':
+                # Tuck the lead elbow below the shoulder during the windup.
+                # As the right arm extends, turn the left guard with the chest.
+                face = (pelvis @ OFFSET['Spine'] + spine @ OFFSET['Chest'] +
+                        chest @ OFFSET['Neck'] + head @ OFFSET['Head'])
+                aim = face + [.145, -.065, .23]-start
+                upper = .31*unit(aim + [.04, -.44, .045])
+                lower = .26*unit(aim-upper)
         # Transport the arm plane along each segment, without stretching it.
         normal = np.cross(upper, lower)*sign
         r[side+'UpperArm'] = frame(upper, np.cross(normal, upper))
@@ -255,6 +276,10 @@ def fit(p, walking, measured=None):
         axis = unit(to_foot)
         along = (.44**2-.435**2+d*d)/(2*d)
         forward = unit(pelvis[:, :, 2]+r[side+'Foot'][:, :, 2])
+        if measured:
+            original = p[side+'Knee']-p[side+'Hip']
+            pole = original-axis*np.sum(original*axis, axis=1, keepdims=True)
+            forward = .030*forward + pole
         bend = unit(forward-axis*np.sum(forward*axis, axis=1, keepdims=True))
         knee = root+along*axis+np.sqrt(np.maximum(0, .44**2-along**2))*bend
         x = np.cross(bend, axis)

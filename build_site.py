@@ -1,0 +1,214 @@
+"""Build a portable folder. Pass an approved public base URL only at deployment."""
+import csv,sys,json,base64,shutil,zipfile,hashlib
+from pathlib import Path
+from html import escape as esc
+import numpy as np
+root=Path(__file__).resolve().parent
+sys.path.insert(0,str(root))
+import bvh
+from trial import PARENT,END,HEEL
+from find import MOVES,NOTES,get_motion,ALIASES,IGNORE
+
+import os
+out=Path(os.environ.get('MOTION_OUTPUT',root/'site'))
+clips=root/'clips'
+for part in ['files','previews','packs']:
+    (out/part).mkdir(exist_ok=True,parents=True)
+base=sys.argv[1].rstrip('/')+'/' if len(sys.argv)>1 else ''
+moves={}
+for key,row in MOVES.items():
+    if row['quality']=='rough':
+        continue
+    move=get_motion(key)
+    move.update(path=f'files/{key}.bvh',credit_path=f'files/{key}.credits.txt',
+                page=key+'.html',metadata=key+'.json')
+    move['similar']=['files/'+Path(f).name for f in move['similar']]
+    move.pop('notes')
+    note=NOTES.get(key.split('_')[0],{})
+    if 'pad' in note:
+        move['pad']=dict(note['pad'],file='files/'+Path(note['pad']['file']).name)
+    moves[key]=move
+groups=list(dict.fromkeys(k.split('_')[0] for k in moves))
+names=list(PARENT)+list(END)+['LeftHeel','RightHeel']
+def packed(group):
+    note=NOTES.get(group,{})
+    ids=note.get('files',[group])
+    tracks=[]
+    for key in ids:
+        m=bvh.read((clips/(key+'.bvh')).open())
+        a,r=m.position,m.rotation
+        pts=[a[k] for k in PARENT]+[a[k]+r[k]@v for k,v in END.items()]
+        pts.extend(a[s+'Foot']+r[s+'Foot']@HEEL for s in ('Left','Right'))
+        tracks.append(np.stack(pts,axis=1))
+    data=np.stack(tracks,axis=1)
+    if 'pad' in note:
+        pad=np.loadtxt(root/note['pad']['file'],delimiter=',',skiprows=1)[:,1:]
+        data=np.concatenate([data,np.repeat(pad[:,None,None,:],len(names),2)],axis=1)
+    if group=='cross':
+        note={'poster':int(a['RightHand'][:,2].argmax())}
+    # Signed millimeters, little endian, no runtime BVH parser.
+    for small in [True,False]:
+        ix=np.rint(np.linspace(0,len(data)-1,min(len(data),36))).astype(int) if small else slice(None)
+        hit=note.get('timeline',{}).get('hit',note.get('poster',int(len(data)*.45)))
+        if small:
+            index=int(np.argmin(abs(ix-hit)))
+            ix[index]=hit
+            hit=index
+        values=np.rint(data[ix]*1000)
+        assert abs(values).max()<32767
+        obj=dict(n=len(values),people=len(ids),rate=1/m.dt,tip=list(PARENT).index(note.get('tip','RightHand')),
+                 hit=hit,pad='pad' in note,
+                 data=base64.b64encode(values.astype('<i2').tobytes()).decode())
+        key=group+('-small' if small else '')
+        (out/'previews'/(key+'.js')).write_text('loadPose('+json.dumps(key)+','+json.dumps(obj,separators=(',',':'))+');')
+    files=[k+s for k in ids for s in ('.bvh','.credits.txt')]
+    if 'pad' in note:files.append(Path(note['pad']['file']).name)
+    for f in files:shutil.copyfile(clips/f,out/'files'/f)
+    if len(ids)==2 or 'pad' in note:
+        with zipfile.ZipFile(out/'packs'/(group+'.zip'),'w',zipfile.ZIP_DEFLATED) as z:
+            for f in files:z.write(clips/f,f)
+    return files
+
+if __name__=='__main__':
+    files=[]
+    for g in groups:files.extend(packed(g))
+    with zipfile.ZipFile(out/'packs/all.zip','w',zipfile.ZIP_DEFLATED) as z:
+        for f in files:z.write(clips/f,f)
+    starter=(root/'starter.txt').read_text().split()
+    if len(set(starter))!=30 or len(starter)!=30:
+        raise ValueError('Choose exactly 30 different starter clips')
+    shutil.copyfile(root/'web/guide.html',out/'guide.html')
+    with zipfile.ZipFile(out/'packs/starter.zip','w',zipfile.ZIP_DEFLATED) as z:
+        z.write(out/'guide.html','guide.html')
+        for key in starter:
+            if moves[key]['partner'] and moves[key]['partner'] not in starter:
+                raise ValueError('Missing starter partner for '+key)
+            for ext in ('.bvh','.credits.txt'):
+                z.write(clips/(key+ext),key+ext)
+    print(len(groups),'moves,',len(moves),'clips')
+
+
+def meta(k):
+    m=moves[k]
+    return {'@context':'https://schema.org','@type':'Dataset','@id':base+k+'.html#clip',
+            'name':m['name'],'description':m['descriptions'][0],'keywords':m['keywords'],
+            'license':'https://creativecommons.org/'+('publicdomain/zero/1.0/' if m['license']=='CC0' else 'licenses/by/'+m['license'][-3:]+'/'),
+            'creditText':m['credit'],'distribution':{'@type':'DataDownload','contentUrl':base+'files/'+k+'.bvh','encodingFormat':'application/octet-stream'}}
+
+
+def page(key,title,html,schema):
+    (out/(key+'.html')).write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(title)} · Project Motion</title>
+<noscript><style>.stage,.cards canvas,.search,#copy{{display:none}}</style></noscript><link rel="stylesheet" href="library.css"><script type="application/ld+json">{json.dumps(schema)}</script>
+<script defer src="player.js"></script></head><body>
+<header><a class="logo" href="index.html"><svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true"><path d="M3 26L15 6M14 26L26 6M25 26L37 6" stroke="#da5229" stroke-width="6"/></svg>Project Motion</a>
+<nav><a href="index.html#library">Library</a><a href="#about">About</a><a class="primary" href="packs/all.zip" download>Download all ↓</a></nav></header>
+<main>{html}</main>
+<footer id="about"><h2>About Project Motion</h2><p>Jake Vallens · motion directed and library built with AI agents. These free BVH files share one skeleton. Keep each clip’s credit and check its license before use.</p>
+<a href="catalog.json">Catalog</a> · <a href="croissant.json">Croissant</a> · <a href="ai.html">Use it from Claude or Codex</a> · <a href="llms.txt">Text index</a></footer></body></html>''')
+
+
+def player(group,hero=False):
+    n=NOTES.get(group,{})
+    tools=[('slow','0.5×'),('turn','Orbit'),('grid','Grid'),('trail','Trail')]
+    if len(n.get('files',[]))==2:tools.append(('people','Both'))
+    buttons=''.join(f'<button data-tool="{k}" aria-label="{v}" aria-pressed="{str(k in ("turn","grid")).lower()}">{v}</button>' for k,v in tools)
+    label='<a class="feature" href="pair-07_a.html"><small>FEATURED PAIR</small>High kick &amp; block ↗</a>' if hero else ''
+    return f'''<section class="stage">{label}<canvas data-key="{group}" aria-label="Rotating 3D motion preview. Drag to turn." tabindex="0"></canvas>
+<div class="controls"><button data-tool="play" aria-label="Pause">Ⅱ</button><button data-tool="back" aria-label="Previous frame">‹</button><button data-tool="next" aria-label="Next frame">›</button>
+<input type="range" aria-label="Frame" min="0" max="1" value="0"><output>0.00 s</output>{buttons}</div></section>'''
+
+
+def build_pages():
+    shutil.copyfile(root/'karate.png',out/'karate.png')
+    for f in ['player.js','library.css']:shutil.copyfile(root/'web'/f,out/f)
+    data={'@context':'https://schema.org','@type':'Dataset','name':'Project Motion','description':'BVH motion clips on a shared 21-joint skeleton. Meters, Y up, +Z forward.',
+          'creator':{'@type':'Person','name':'Jake Vallens'},'hasPart':[{'@id':base+k+'.html#clip'} for k in moves]}
+    cards=[]
+    first=['pair-07','pair-05','pair-01']
+    buckets={}
+    for g in groups:
+        if g not in first:
+            kind=g.split('-')[0]
+            if kind=='fight':
+                kind=moves[g]['kind']
+            buckets.setdefault(kind,[]).append(g)
+    while any(buckets.values()):
+        for bucket in buckets.values():
+            if bucket:first.append(bucket.pop(0))
+    for g in first:
+        k=NOTES[g]['files'][0] if g in NOTES else g
+        m=moves[k]
+        kind='Paired' if m['partner'] else 'Pad' if g.startswith('pad') else 'Solo'
+        terms=' '.join([g,kind,m['keywords'],m['name'],m['kind'],m['source'],m['license'],m['playback'],*m['descriptions']])
+        cards.append(f'''<a href="{k}.html" data-kind="{kind}" data-terms="{esc(terms)}" data-license="{m['license']}">
+<canvas data-key="{g}-small" aria-hidden="true"></canvas><small>{kind} &nbsp; / &nbsp; {float(m['seconds']):.2f} s &nbsp; / &nbsp; {m['license']}</small><h3>{esc(m['name'])}</h3></a>''')
+    options=json.dumps([ALIASES,sorted(IGNORE)])
+    page('index','Free BVH library','<noscript><img width="100%" alt="Pair 07, from stance through a high kick and recovery" src="karate.png"></noscript>'+player('pair-07',True)+f'''
+<section id="library"><h1>Free motion capture and animation on one shared skeleton.</h1>
+<p class="facts">{len(groups)} moves · Free for commercial use under each clip’s license. BVH imports into Blender. For Unity, Unreal and Godot, convert first. <a href="guide.html">Import guide ↗</a></p>
+<p class="facts"><a href="packs/starter.zip" download>Starter pack · 30 clips and guide ↓</a> · <a href="ai.html">Use it from Claude or Codex ↗</a></p>
+<div class="search"><input id="query" type="search" placeholder="Search kicks, blocks, walks…" aria-label="Search moves">
+<select id="kind" aria-label="Performers"><option value="">All moves</option><option>Paired</option><option>Solo</option><option>Pad</option></select>
+<select id="license" aria-label="License"><option value="">All licenses</option><option>CC0</option><option>CC BY 3.0</option><option>CC BY 4.0</option></select></div>
+<div class="bar"><h2>Motion library</h2><output id="count" aria-live="polite">{len(groups)} moves</output></div>
+<p hidden id="empty">We couldn't find a move matching those words and filters. Try <a href="pair-07_a.html">a kick and block</a>, <a href="walk.html">a walk</a> or <a href="cross.html">a punch</a>.</p>
+<noscript>Use your browser’s Find command to search these titles. Enable scripts for playback.</noscript>
+<div class="cards">{''.join(cards)}</div></section><script type="application/json" id="terms">{options}</script>''',data)
+    page('ai','Use it from Claude or Codex',"""<article class="setup">
+<h1>Use it from Claude or Codex</h1>
+<p>Open the Project Motion source folder in a terminal. You need Python 3.10 or later. Choose one of the last two lines for your client.</p>
+<pre>server="$PWD/mcp_server.py"
+claude mcp add --transport stdio motion -- python3 -I "$server"
+codex mcp add motion -- python3 -I "$server"</pre>
+<h2>Try a search</h2>
+<p>Restart the client. Ask it to find a light two-step push recovery, read the timing and give you the file path and credit.</p>
+<p>Use <code>search_motions</code> with a query. Pass a result ID to <code>get_motion</code> and <code>get_credit</code>. Paths start in the source folder. Load both partners together.</p>
+<p>The server reads local files. Your AI client may send tool results to its provider. The local protocol was tested separately from the two apps.</p>
+<a href="catalog.json">Read the JSON catalog ↗</a></article>""",
+         {'@context':'https://schema.org','@type':'TechArticle','headline':'Use it from Claude or Codex'})
+    for k,m in moves.items():
+        (out/(k+'.json')).write_text(json.dumps(m,ensure_ascii=False,indent=2))
+        g=k.split('_')[0]
+        n=NOTES.get(g,{})
+        opts=f'<a class="primary" download href="files/{k}.bvh">Download BVH ↓</a>'
+        opts+=f'<a href="{k}.json">JSON ↗</a>'
+        if m['partner']:
+            opts+=f'<a download href="packs/{g}.zip">Pair ZIP ↓</a><a href="{m["partner"]}.html">Partner ↗</a>'
+        if 'pad' in n:opts+=f'<a href="packs/{g}.zip" download>With pad track ↓</a>'
+        marks=''
+        for label,v in sorted(m['timeline'].items(),key=lambda x:x[1] if x[1]!=None else -1):
+            if v is None:continue
+            label={'hit':'Closest approach' if g.startswith('pair') else 'Extension' if not g.startswith('pad') else 'Pad approach',
+                   'guard_return':'Recovery'}.get(label,label.replace('_',' ').capitalize())
+            marks+=f'<button data-frame="{v}">{label} <b>{v/n["fps"]:.3f} s</b></button>'
+        desc=''.join('<p>'+esc(s)+'</p>' for s in m['descriptions'])
+        related=''.join(f'<a href="{Path(s).stem}.html">{moves[Path(s).stem]["name"]} ↗</a><br>' for s in m['similar'] if Path(s).stem in moves)
+        page(k,m['name'],f'''<article><a href="index.html#library">← Library</a><h1>{esc(m['name'])}</h1>
+{player(g)}<div class="marks">{marks}</div><div class="info"><div><h2>Movement</h2>{desc}<p>{m['method']} · {m['frames']} frames · {float(m['fps']):g} fps</p>
+<p>{esc(m['grade_reason'])}</p>{related}</div><aside><div class="downloads">{opts}</div><h2>Credit · {m['license']}</h2>
+<p id="credit">{esc(m['credit'])} · Project Motion</p><a href="files/{k}.credits.txt">Full credit and source</a> <button id="copy">Copy credit</button><p>{esc(m['changes'])}</p></aside></div></article>''',meta(k))
+    (out/'catalog.json').write_text(json.dumps(list(moves.values()),ensure_ascii=False,indent=2))
+    (out/'llms.txt').write_text('# Project Motion\n\n> Use it from Claude or Codex (ai.html). Each clip has a matching .json file. Free BVH clips. Keep individual credits. Start paired clips together.\n\n'+
+        '\n'.join(f'- [{m["name"]}]({base}{k}.html) — {m["license"]}' for k,m in moves.items()))
+    (out/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{esc(base+k)}.html</loc></url>' for k in ['index','guide','ai',*moves])+'</urlset>')
+    cr=dict(data)
+    cr['@context']={'@vocab':'https://schema.org/','cr':'http://mlcommons.org/croissant/','dct':'http://purl.org/dc/terms/'}
+    cr['dct:conformsTo']='http://mlcommons.org/croissant/1.0'
+    cr['distribution']=[{'@id':k,'@type':'cr:FileObject','name':k+'.bvh','contentUrl':base+'files/'+k+'.bvh','encodingFormat':'application/octet-stream','license':meta(k)['license'],'sha256':hashlib.sha256((clips/(k+'.bvh')).read_bytes()).hexdigest()} for k in moves]
+    fields=list(next(iter(moves.values())))
+    fields=[k for k in fields if k not in ('timeline','descriptions','contacts','similar','pad')]
+    with (out/'catalog.csv').open('w') as stream:
+        table=csv.DictWriter(stream,fieldnames=fields,extrasaction='ignore',lineterminator='\n')
+        table.writeheader()
+        table.writerows(moves.values())
+    cr['distribution'].append({'@id':'catalog','@type':'cr:FileObject','name':'catalog.csv',
+        'encodingFormat':'text/csv','contentUrl':base+'catalog.csv',
+        'sha256':hashlib.sha256((out/'catalog.csv').read_bytes()).hexdigest()})
+    cr['cr:recordSet']=[{'@id':'motions','@type':'cr:RecordSet','name':'motions',
+        'cr:field':[{'@id':'motions/'+key,'@type':'cr:Field','name':key,'cr:dataType':{'@id':'https://schema.org/Text'},
+        'cr:source':{'cr:fileObject':{'@id':'catalog'},'cr:extract':{'cr:column':key}}} for key in fields]}]
+    (out/'croissant.json').write_text(json.dumps(cr,indent=2))
+
+
+if __name__=='__main__':build_pages()

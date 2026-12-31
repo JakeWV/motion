@@ -1,0 +1,10 @@
+Step after a push
+Recorded by DeCIMo (Thomas Chatagnon), CC BY 4.0. Mapped, cleaned and tagged by Jake Vallens.
+
+Full Body Motion Capture of Single Individuals Following External Perturbations from Different Directions
+https://doi.org/10.5281/zenodo.10512652
+https://creativecommons.org/licenses/by/4.0/
+
+PH180_2.c3d, 1441 samples at 200 Hz. The fit uses body markers with the three pole markers excluded. Joint centers are estimates. Review the knees and supporting foot before reuse.
+
+Project Motion · Jake Vallens

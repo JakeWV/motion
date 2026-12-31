@@ -1,0 +1,9 @@
+Bent-knee walk
+Recorded by Ian Mason, Sebastian Starke and Taku Komura (100STYLE), CC BY 4.0. Mapped, cleaned and tagged by Jake Vallens.
+
+https://doi.org/10.5281/zenodo.8127870
+https://creativecommons.org/licenses/by/4.0/
+
+100STYLE/BentKnees/BentKnees_FW.bvh. Frames 677–887 from zero. Aligned toward +Z. Mapped to the shared skeleton and adjusted foot contacts.
+
+Project Motion · Jake Vallens

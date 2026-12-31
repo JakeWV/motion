@@ -1,36 +1,1396 @@
 {
   "walk": {
-    "frames": 43,
-    "fps": 30,
-    "seconds": 1.4,
+    "max_second_difference_cm": 2.2138,
+    "frames": 84,
+    "fps": 59.99880002,
+    "seconds": 1.383361,
     "travel_m": [
       0.0,
       0.0,
       1.194784496
     ],
     "seam_cm": 2.220446049250313e-14,
-    "peak_limb_step_degrees": 21.525792945564334,
-    "max_floor_error_cm": 4.7616560694407895e-08,
-    "max_planted_step_cm": 1.2478455031230602e-07,
-    "sha256": "b46b93ae8490c9c9c19cc52416cfa8f79165b1f6682d9a83c24b2b64e20522cb",
-    "max_readback_cm": 7.333327786218055e-08,
-    "rms_readback_cm": 5.1238968708516454e-08
+    "peak_limb_step_degrees": 11.456752045261434,
+    "max_floor_error_cm": 3.3138991550885066e-08,
+    "max_planted_step_cm": 1.171675111089913e-07,
+    "sha256": "bd41fea43ee677878ca7bf768b2a2cf856214426c8254866685bfce8daef3632"
   },
   "cross": {
-    "frames": 25,
-    "fps": 30,
-    "seconds": 0.8,
+    "max_second_difference_cm": 10.0793,
+    "frames": 49,
+    "fps": 60.0,
+    "seconds": 0.800000000016,
     "travel_m": [
       0.28,
       0.0,
       0.24
     ],
     "seam_cm": 1.1102230246251565e-14,
-    "peak_limb_step_degrees": 27.000751884701618,
-    "max_floor_error_cm": 4.863182079262174e-08,
-    "max_planted_step_cm": 9.471732942600843e-08,
-    "sha256": "618a486d7dd5527f698d436258574443f183efcf8ecbf4cfc32efdfba7b2f889",
-    "max_readback_cm": 6.370108121950452e-08,
-    "rms_readback_cm": 4.4875698005039774e-08
+    "peak_limb_step_degrees": 19.29190251122024,
+    "max_floor_error_cm": 4.966650146709384e-08,
+    "max_planted_step_cm": 1.1079396478465305e-07,
+    "sha256": "208cc4a621b84b715305a8d46029f5003744054a1b1ab44ed0a33682e7dd4ea5",
+    "max_readback_cm": 7.486598691279024e-08,
+    "rms_readback_cm": 4.985844825443242e-08
+  },
+  "push": {
+    "max_second_difference_cm": 0.1839,
+    "frames": 1441,
+    "fps": 200.0,
+    "seconds": 7.2,
+    "travel_m": [
+      -0.414032848,
+      -0.007348915000000011,
+      0.047858043
+    ],
+    "seam_cm": null,
+    "peak_limb_step_degrees": 1.6813766711822211,
+    "max_floor_error_cm": 5.015855508716527e-08,
+    "max_planted_step_cm": 1.2986290861713383,
+    "sha256": "be3946932f63abd43346872f795804dd64f9338f23541f93ec6de34b11cb8dcd"
+  },
+  "pair-01_a": {
+    "max_second_difference_cm": 0.7091,
+    "frames": 421,
+    "fps": 250.0,
+    "minimum_y": -7.471612948844698e-12
+  },
+  "pair-01_b": {
+    "max_second_difference_cm": 0.9641,
+    "frames": 421,
+    "fps": 250.0,
+    "minimum_y": -7.366070402085808e-12
+  },
+  "pair-02_a": {
+    "max_second_difference_cm": 0.5656,
+    "frames": 500,
+    "fps": 250.0,
+    "minimum_y": -6.585530723052974e-12
+  },
+  "pair-02_b": {
+    "max_second_difference_cm": 0.5564,
+    "frames": 500,
+    "fps": 250.0,
+    "minimum_y": -6.1205468077401475e-12
+  },
+  "pair-03_a": {
+    "max_second_difference_cm": 1.9396,
+    "frames": 431,
+    "fps": 250.0,
+    "minimum_y": -6.047676594254813e-12
+  },
+  "pair-03_b": {
+    "max_second_difference_cm": 0.1281,
+    "frames": 431,
+    "fps": 250.0,
+    "minimum_y": -5.724035233525664e-12
+  },
+  "pair-04_a": {
+    "max_second_difference_cm": 2.0938,
+    "frames": 393,
+    "fps": 250.0,
+    "minimum_y": -5.8949251961518894e-12
+  },
+  "pair-04_b": {
+    "max_second_difference_cm": 0.7134,
+    "frames": 393,
+    "fps": 250.0,
+    "minimum_y": -6.094821709821178e-12
+  },
+  "pair-05_a": {
+    "max_second_difference_cm": 2.2291,
+    "frames": 431,
+    "fps": 250.0,
+    "minimum_y": -6.125788727140268e-12
+  },
+  "pair-05_b": {
+    "max_second_difference_cm": 2.103,
+    "frames": 431,
+    "fps": 250.0,
+    "minimum_y": -6.8712605116721584e-12
+  },
+  "pair-06_a": {
+    "max_second_difference_cm": 1.5467,
+    "frames": 390,
+    "fps": 250.0,
+    "minimum_y": -5.478345454144318e-12
+  },
+  "pair-06_b": {
+    "max_second_difference_cm": 2.0227,
+    "frames": 390,
+    "fps": 250.0,
+    "minimum_y": -5.156744287679638e-12
+  },
+  "pair-07_a": {
+    "max_second_difference_cm": 1.2594,
+    "frames": 431,
+    "fps": 250.0,
+    "minimum_y": -6.492079942091039e-12
+  },
+  "pair-07_b": {
+    "max_second_difference_cm": 0.378,
+    "frames": 431,
+    "fps": 250.0,
+    "minimum_y": -6.318930825870818e-12
+  },
+  "pair-08_a": {
+    "max_second_difference_cm": 1.5651,
+    "frames": 514,
+    "fps": 250.0,
+    "minimum_y": -9.306834247799828e-12
+  },
+  "pair-08_b": {
+    "max_second_difference_cm": 0.4895,
+    "frames": 514,
+    "fps": 250.0,
+    "minimum_y": -5.465847799328808e-12
+  },
+  "pair-09_a": {
+    "max_second_difference_cm": 1.15,
+    "frames": 451,
+    "fps": 250.0,
+    "minimum_y": -4.945136852267304e-12
+  },
+  "pair-09_b": {
+    "max_second_difference_cm": 0.4643,
+    "frames": 451,
+    "fps": 250.0,
+    "minimum_y": -5.027334502429927e-12
+  },
+  "pair-10_a": {
+    "max_second_difference_cm": 1.7455,
+    "frames": 531,
+    "fps": 250.0,
+    "minimum_y": -5.523893244100998e-12
+  },
+  "pair-10_b": {
+    "max_second_difference_cm": 0.9269,
+    "frames": 531,
+    "fps": 250.0,
+    "minimum_y": -6.375411415398032e-12
+  },
+  "pair-11_a": {
+    "max_second_difference_cm": 0.1249,
+    "frames": 483,
+    "fps": 250.0,
+    "minimum_y": -5.034924583331301e-10
+  },
+  "pair-11_b": {
+    "max_second_difference_cm": 0.2322,
+    "frames": 483,
+    "fps": 250.0,
+    "minimum_y": -4.952683599424447e-10
+  },
+  "pair-12_a": {
+    "max_second_difference_cm": 0.2706,
+    "frames": 431,
+    "fps": 250.0,
+    "minimum_y": -5.042414397728531e-10
+  },
+  "pair-12_b": {
+    "max_second_difference_cm": 0.0471,
+    "frames": 431,
+    "fps": 250.0,
+    "minimum_y": -4.923636914844209e-10
+  },
+  "pair-13_a": {
+    "max_second_difference_cm": 0.628,
+    "frames": 463,
+    "fps": 250.0,
+    "minimum_y": -4.96203699383061e-10
+  },
+  "pair-13_b": {
+    "max_second_difference_cm": 0.4257,
+    "frames": 463,
+    "fps": 250.0,
+    "minimum_y": -5.011749121188495e-10
+  },
+  "pair-14_a": {
+    "max_second_difference_cm": 1.0923,
+    "frames": 491,
+    "fps": 250.0,
+    "minimum_y": -5.039268541200235e-10
+  },
+  "pair-14_b": {
+    "max_second_difference_cm": 0.2025,
+    "frames": 491,
+    "fps": 250.0,
+    "minimum_y": -5.007607523088708e-10
+  },
+  "pair-15_a": {
+    "max_second_difference_cm": 0.7688,
+    "frames": 419,
+    "fps": 250.0,
+    "minimum_y": -4.997723464250808e-10
+  },
+  "pair-15_b": {
+    "max_second_difference_cm": 0.3937,
+    "frames": 419,
+    "fps": 250.0,
+    "minimum_y": -5.02041172523171e-10
+  },
+  "pair-16_a": {
+    "max_second_difference_cm": 1.2468,
+    "frames": 501,
+    "fps": 250.0,
+    "minimum_y": -0.0005327315789970243
+  },
+  "pair-16_b": {
+    "max_second_difference_cm": 0.2021,
+    "frames": 501,
+    "fps": 250.0,
+    "minimum_y": -4.988062879407451e-10
+  },
+  "pair-17_a": {
+    "max_second_difference_cm": 1.6089,
+    "frames": 469,
+    "fps": 250.0,
+    "minimum_y": -5.023654297670119e-10
+  },
+  "pair-17_b": {
+    "max_second_difference_cm": 0.1579,
+    "frames": 469,
+    "fps": 250.0,
+    "minimum_y": -5.004595904356535e-10
+  },
+  "pair-18_a": {
+    "max_second_difference_cm": 1.6619,
+    "frames": 501,
+    "fps": 250.0,
+    "minimum_y": -5.011550992632678e-10
+  },
+  "pair-18_b": {
+    "max_second_difference_cm": 1.4483,
+    "frames": 501,
+    "fps": 250.0,
+    "minimum_y": -5.015776703423514e-10
+  },
+  "pair-19_a": {
+    "max_second_difference_cm": 0.5219,
+    "frames": 396,
+    "fps": 250.0,
+    "minimum_y": -4.947392315637599e-10
+  },
+  "pair-19_b": {
+    "max_second_difference_cm": 0.0665,
+    "frames": 396,
+    "fps": 250.0,
+    "minimum_y": -4.99216229240883e-10
+  },
+  "pair-20_a": {
+    "max_second_difference_cm": 0.6552,
+    "frames": 518,
+    "fps": 250.0,
+    "minimum_y": -5.027158543210526e-10
+  },
+  "pair-20_b": {
+    "max_second_difference_cm": 0.1493,
+    "frames": 518,
+    "fps": 250.0,
+    "minimum_y": -5.053923317933306e-10
+  },
+  "pair-21_a": {
+    "max_second_difference_cm": 2.4915,
+    "frames": 431,
+    "fps": 250.0,
+    "minimum_y": -5.051040169300756e-10
+  },
+  "pair-21_b": {
+    "max_second_difference_cm": 0.8866,
+    "frames": 431,
+    "fps": 250.0,
+    "minimum_y": -4.919850453682234e-10
+  },
+  "pair-22_a": {
+    "max_second_difference_cm": 2.1011,
+    "frames": 501,
+    "fps": 250.0,
+    "minimum_y": -5.005634101662437e-10
+  },
+  "pair-22_b": {
+    "max_second_difference_cm": 0.4816,
+    "frames": 501,
+    "fps": 250.0,
+    "minimum_y": -4.958526219690989e-10
+  },
+  "pair-23_a": {
+    "max_second_difference_cm": 2.0623,
+    "frames": 380,
+    "fps": 250.0,
+    "minimum_y": -4.940845955373303e-10
+  },
+  "pair-23_b": {
+    "max_second_difference_cm": 0.3713,
+    "frames": 380,
+    "fps": 250.0,
+    "minimum_y": -4.989051116677246e-10
+  },
+  "pair-24_a": {
+    "max_second_difference_cm": 1.288,
+    "frames": 514,
+    "fps": 250.0,
+    "minimum_y": -0.00016233073179997004
+  },
+  "pair-24_b": {
+    "max_second_difference_cm": 0.4265,
+    "frames": 514,
+    "fps": 250.0,
+    "minimum_y": -4.923841558752786e-10
+  },
+  "pair-25_a": {
+    "max_second_difference_cm": 0.55,
+    "frames": 416,
+    "fps": 250.0,
+    "minimum_y": -4.985423879277917e-10
+  },
+  "pair-25_b": {
+    "max_second_difference_cm": 0.1287,
+    "frames": 416,
+    "fps": 250.0,
+    "minimum_y": -5.028280708474497e-10
+  },
+  "pair-26_a": {
+    "max_second_difference_cm": 0.207,
+    "frames": 331,
+    "fps": 250.0,
+    "minimum_y": -5.004215439641493e-10
+  },
+  "pair-26_b": {
+    "max_second_difference_cm": 0.0783,
+    "frames": 331,
+    "fps": 250.0,
+    "minimum_y": -4.951193110170554e-10
+  },
+  "pair-27_a": {
+    "max_second_difference_cm": 1.5975,
+    "frames": 400,
+    "fps": 250.0,
+    "minimum_y": -4.998934118807969e-10
+  },
+  "pair-27_b": {
+    "max_second_difference_cm": 1.7511,
+    "frames": 400,
+    "fps": 250.0,
+    "minimum_y": -4.99662021804325e-10
+  },
+  "pair-28_a": {
+    "max_second_difference_cm": 1.3858,
+    "frames": 501,
+    "fps": 250.0,
+    "minimum_y": -4.99199568636684e-10
+  },
+  "pair-28_b": {
+    "max_second_difference_cm": 0.5406,
+    "frames": 501,
+    "fps": 250.0,
+    "minimum_y": -5.04145532642843e-10
+  },
+  "pair-29_a": {
+    "max_second_difference_cm": 0.6885,
+    "frames": 425,
+    "fps": 250.0,
+    "minimum_y": -4.995976968611837e-10
+  },
+  "pair-29_b": {
+    "max_second_difference_cm": 0.4511,
+    "frames": 425,
+    "fps": 250.0,
+    "minimum_y": -5.039270049887111e-10
+  },
+  "pair-30_a": {
+    "max_second_difference_cm": 0.3834,
+    "frames": 430,
+    "fps": 250.0,
+    "minimum_y": -5.001437700164674e-10
+  },
+  "pair-30_b": {
+    "max_second_difference_cm": 0.5852,
+    "frames": 430,
+    "fps": 250.0,
+    "minimum_y": -5.020893311370311e-10
+  },
+  "pair-31_a": {
+    "max_second_difference_cm": 1.958,
+    "frames": 403,
+    "fps": 250.0,
+    "minimum_y": -4.957771651469717e-10
+  },
+  "pair-31_b": {
+    "max_second_difference_cm": 1.208,
+    "frames": 403,
+    "fps": 250.0,
+    "minimum_y": -4.987822947994122e-10
+  },
+  "pair-32_a": {
+    "max_second_difference_cm": 1.3472,
+    "frames": 407,
+    "fps": 250.0,
+    "minimum_y": -5.021233899142627e-10
+  },
+  "pair-32_b": {
+    "max_second_difference_cm": 0.2237,
+    "frames": 407,
+    "fps": 250.0,
+    "minimum_y": -5.023081559584386e-10
+  },
+  "pair-33_a": {
+    "max_second_difference_cm": 1.0623,
+    "frames": 481,
+    "fps": 250.0,
+    "minimum_y": -4.981125981109686e-10
+  },
+  "pair-33_b": {
+    "max_second_difference_cm": 0.9323,
+    "frames": 481,
+    "fps": 250.0,
+    "minimum_y": -5.001381285286435e-10
+  },
+  "pair-34_a": {
+    "max_second_difference_cm": 1.3917,
+    "frames": 393,
+    "fps": 250.0,
+    "minimum_y": -0.0024066181455896785
+  },
+  "pair-34_b": {
+    "max_second_difference_cm": 1.4958,
+    "frames": 393,
+    "fps": 250.0,
+    "minimum_y": -5.012924482940897e-10
+  },
+  "pair-35_a": {
+    "max_second_difference_cm": 1.1873,
+    "frames": 480,
+    "fps": 250.0,
+    "minimum_y": -4.977944349145096e-10
+  },
+  "pair-35_b": {
+    "max_second_difference_cm": 0.3273,
+    "frames": 480,
+    "fps": 250.0,
+    "minimum_y": -5.010237159312644e-10
+  },
+  "pair-36_a": {
+    "max_second_difference_cm": 1.6223,
+    "frames": 558,
+    "fps": 250.0,
+    "minimum_y": -5.039165837660911e-10
+  },
+  "pair-36_b": {
+    "max_second_difference_cm": 0.615,
+    "frames": 558,
+    "fps": 250.0,
+    "minimum_y": -5.031713718100894e-10
+  },
+  "pair-37_a": {
+    "max_second_difference_cm": 2.2211,
+    "frames": 435,
+    "fps": 250.0,
+    "minimum_y": -4.991408095984735e-10
+  },
+  "pair-37_b": {
+    "max_second_difference_cm": 0.4338,
+    "frames": 435,
+    "fps": 250.0,
+    "minimum_y": -5.021715820952011e-10
+  },
+  "pair-38_a": {
+    "max_second_difference_cm": 1.6012,
+    "frames": 501,
+    "fps": 250.0,
+    "minimum_y": -4.97933486109936e-10
+  },
+  "pair-38_b": {
+    "max_second_difference_cm": 0.1319,
+    "frames": 501,
+    "fps": 250.0,
+    "minimum_y": -5.026127986029749e-10
+  },
+  "pair-39_a": {
+    "max_second_difference_cm": 2.3072,
+    "frames": 503,
+    "fps": 250.0,
+    "minimum_y": -4.99922424106863e-10
+  },
+  "pair-39_b": {
+    "max_second_difference_cm": 0.7898,
+    "frames": 503,
+    "fps": 250.0,
+    "minimum_y": -5.032210693948374e-10
+  },
+  "pair-40_a": {
+    "max_second_difference_cm": 1.226,
+    "frames": 415,
+    "fps": 250.0,
+    "minimum_y": -5.002249415483403e-10
+  },
+  "pair-40_b": {
+    "max_second_difference_cm": 0.2652,
+    "frames": 415,
+    "fps": 250.0,
+    "minimum_y": -4.993392085550543e-10
+  },
+  "pair-41_a": {
+    "max_second_difference_cm": 1.7899,
+    "frames": 394,
+    "fps": 250.0,
+    "minimum_y": -5.010888258147328e-10
+  },
+  "pair-41_b": {
+    "max_second_difference_cm": 0.7553,
+    "frames": 394,
+    "fps": 250.0,
+    "minimum_y": -4.923676448416653e-10
+  },
+  "pair-42_a": {
+    "max_second_difference_cm": 0.9104,
+    "frames": 421,
+    "fps": 250.0,
+    "minimum_y": -5.020203789089271e-10
+  },
+  "pair-42_b": {
+    "max_second_difference_cm": 0.3467,
+    "frames": 421,
+    "fps": 250.0,
+    "minimum_y": -5.025515281698034e-10
+  },
+  "pair-43_a": {
+    "max_second_difference_cm": 1.2595,
+    "frames": 431,
+    "fps": 250.0,
+    "minimum_y": -0.0010280302351884235
+  },
+  "pair-43_b": {
+    "max_second_difference_cm": 0.6744,
+    "frames": 431,
+    "fps": 250.0,
+    "minimum_y": -4.999289235528375e-10
+  },
+  "pair-44_a": {
+    "max_second_difference_cm": 0.8274,
+    "frames": 290,
+    "fps": 250.0,
+    "minimum_y": -4.998792137389396e-10
+  },
+  "pair-44_b": {
+    "max_second_difference_cm": 0.7388,
+    "frames": 290,
+    "fps": 250.0,
+    "minimum_y": -4.974897854781446e-10
+  },
+  "pair-45_a": {
+    "max_second_difference_cm": 1.0966,
+    "frames": 290,
+    "fps": 250.0,
+    "minimum_y": -4.994389926166459e-10
+  },
+  "pair-45_b": {
+    "max_second_difference_cm": 0.3921,
+    "frames": 290,
+    "fps": 250.0,
+    "minimum_y": -4.94560460326829e-10
+  },
+  "pair-46_a": {
+    "max_second_difference_cm": 0.6731,
+    "frames": 272,
+    "fps": 250.0,
+    "minimum_y": -5.016209767745426e-10
+  },
+  "pair-46_b": {
+    "max_second_difference_cm": 0.6877,
+    "frames": 272,
+    "fps": 250.0,
+    "minimum_y": -4.87309625311636e-10
+  },
+  "pair-47_a": {
+    "max_second_difference_cm": 1.7283,
+    "frames": 296,
+    "fps": 250.0,
+    "minimum_y": -5.010178869299656e-10
+  },
+  "pair-47_b": {
+    "max_second_difference_cm": 0.2841,
+    "frames": 296,
+    "fps": 250.0,
+    "minimum_y": -5.033442819193548e-10
+  },
+  "pair-48_a": {
+    "max_second_difference_cm": 1.3019,
+    "frames": 542,
+    "fps": 250.0,
+    "minimum_y": -5.053617442053737e-10
+  },
+  "pair-48_b": {
+    "max_second_difference_cm": 0.7567,
+    "frames": 542,
+    "fps": 250.0,
+    "minimum_y": -5.026722370326305e-10
+  },
+  "pair-49_a": {
+    "max_second_difference_cm": 2.4296,
+    "frames": 443,
+    "fps": 250.0,
+    "minimum_y": -5.036955991188918e-10
+  },
+  "pair-49_b": {
+    "max_second_difference_cm": 0.1219,
+    "frames": 443,
+    "fps": 250.0,
+    "minimum_y": -5.029147889778073e-10
+  },
+  "pair-50_a": {
+    "max_second_difference_cm": 0.3746,
+    "frames": 489,
+    "fps": 250.0,
+    "minimum_y": -5.038333972373772e-10
+  },
+  "pair-50_b": {
+    "max_second_difference_cm": 0.8015,
+    "frames": 489,
+    "fps": 250.0,
+    "minimum_y": -5.021747045974578e-10
+  },
+  "pair-51_a": {
+    "max_second_difference_cm": 0.1722,
+    "frames": 473,
+    "fps": 250.0,
+    "minimum_y": -5.00220754861416e-10
+  },
+  "pair-51_b": {
+    "max_second_difference_cm": 0.9365,
+    "frames": 473,
+    "fps": 250.0,
+    "minimum_y": -4.976799528044751e-10
+  },
+  "pair-52_a": {
+    "max_second_difference_cm": 0.379,
+    "frames": 430,
+    "fps": 250.0,
+    "minimum_y": -5.015706761187525e-10
+  },
+  "pair-52_b": {
+    "max_second_difference_cm": 0.0704,
+    "frames": 430,
+    "fps": 250.0,
+    "minimum_y": -5.018707671666789e-10
+  },
+  "pair-53_a": {
+    "max_second_difference_cm": 1.2875,
+    "frames": 478,
+    "fps": 250.0,
+    "minimum_y": -5.019799697937677e-10
+  },
+  "pair-53_b": {
+    "max_second_difference_cm": 1.1857,
+    "frames": 478,
+    "fps": 250.0,
+    "minimum_y": -4.975548604635194e-10
+  },
+  "pair-54_a": {
+    "max_second_difference_cm": 0.7348,
+    "frames": 501,
+    "fps": 250.0,
+    "minimum_y": -5.027293442649849e-10
+  },
+  "pair-54_b": {
+    "max_second_difference_cm": 0.5777,
+    "frames": 501,
+    "fps": 250.0,
+    "minimum_y": -5.013345016902093e-10
+  },
+  "pair-55_a": {
+    "max_second_difference_cm": 1.0052,
+    "frames": 484,
+    "fps": 250.0,
+    "minimum_y": -5.036247607506259e-10
+  },
+  "pair-55_b": {
+    "max_second_difference_cm": 0.1279,
+    "frames": 484,
+    "fps": 250.0,
+    "minimum_y": -5.008665474193971e-10
+  },
+  "pair-56_a": {
+    "max_second_difference_cm": 1.2615,
+    "frames": 424,
+    "fps": 250.0,
+    "minimum_y": -5.003212090288174e-10
+  },
+  "pair-56_b": {
+    "max_second_difference_cm": 1.682,
+    "frames": 424,
+    "fps": 250.0,
+    "minimum_y": -4.983862445098931e-10
+  },
+  "pair-57_a": {
+    "max_second_difference_cm": 1.2009,
+    "frames": 441,
+    "fps": 250.0,
+    "minimum_y": -5.083611401822384e-10
+  },
+  "pair-57_b": {
+    "max_second_difference_cm": 0.1787,
+    "frames": 441,
+    "fps": 250.0,
+    "minimum_y": -4.994613056474861e-10
+  },
+  "pair-58_a": {
+    "max_second_difference_cm": 1.7862,
+    "frames": 500,
+    "fps": 250.0,
+    "minimum_y": -5.022754617118431e-10
+  },
+  "pair-58_b": {
+    "max_second_difference_cm": 0.0956,
+    "frames": 500,
+    "fps": 250.0,
+    "minimum_y": -4.989338803218502e-10
+  },
+  "pair-59_a": {
+    "max_second_difference_cm": 2.1829,
+    "frames": 489,
+    "fps": 250.0,
+    "minimum_y": -5.024917049313085e-10
+  },
+  "pair-59_b": {
+    "max_second_difference_cm": 0.1122,
+    "frames": 489,
+    "fps": 250.0,
+    "minimum_y": -5.016373929961153e-10
+  },
+  "pair-60_a": {
+    "max_second_difference_cm": 1.4486,
+    "frames": 501,
+    "fps": 250.0,
+    "minimum_y": -5.031873608724616e-10
+  },
+  "pair-60_b": {
+    "max_second_difference_cm": 1.2996,
+    "frames": 501,
+    "fps": 250.0,
+    "minimum_y": -0.0006038903821031089
+  },
+  "pair-61_a": {
+    "max_second_difference_cm": 1.847,
+    "frames": 421,
+    "fps": 250.0,
+    "minimum_y": -5.014273451508476e-10
+  },
+  "pair-61_b": {
+    "max_second_difference_cm": 0.5224,
+    "frames": 421,
+    "fps": 250.0,
+    "minimum_y": -5.005017279338093e-10
+  },
+  "pair-62_a": {
+    "max_second_difference_cm": 1.7118,
+    "frames": 481,
+    "fps": 250.0,
+    "minimum_y": -4.961215188670209e-10
+  },
+  "pair-62_b": {
+    "max_second_difference_cm": 0.6451,
+    "frames": 481,
+    "fps": 250.0,
+    "minimum_y": -5.02195951817281e-10
+  },
+  "pair-63_a": {
+    "max_second_difference_cm": 2.0411,
+    "frames": 428,
+    "fps": 250.0,
+    "minimum_y": -4.977923927485312e-10
+  },
+  "pair-63_b": {
+    "max_second_difference_cm": 0.1502,
+    "frames": 428,
+    "fps": 250.0,
+    "minimum_y": -4.92726659665493e-10
+  },
+  "pair-64_a": {
+    "max_second_difference_cm": 1.4466,
+    "frames": 470,
+    "fps": 250.0,
+    "minimum_y": -5.016603818762394e-10
+  },
+  "pair-64_b": {
+    "max_second_difference_cm": 0.1341,
+    "frames": 470,
+    "fps": 250.0,
+    "minimum_y": -5.024848592771747e-10
+  },
+  "pair-65_a": {
+    "max_second_difference_cm": 2.2643,
+    "frames": 369,
+    "fps": 250.0,
+    "minimum_y": -4.956477990978648e-10
+  },
+  "pair-65_b": {
+    "max_second_difference_cm": 1.5007,
+    "frames": 369,
+    "fps": 250.0,
+    "minimum_y": -4.979154588635737e-10
+  },
+  "pair-66_a": {
+    "max_second_difference_cm": 0.8847,
+    "frames": 447,
+    "fps": 250.0,
+    "minimum_y": -5.022354476746926e-10
+  },
+  "pair-66_b": {
+    "max_second_difference_cm": 0.618,
+    "frames": 447,
+    "fps": 250.0,
+    "minimum_y": -4.998582898805305e-10
+  },
+  "pair-67_a": {
+    "max_second_difference_cm": 2.0678,
+    "frames": 400,
+    "fps": 250.0,
+    "minimum_y": -5.000924535591977e-10
+  },
+  "pair-67_b": {
+    "max_second_difference_cm": 0.4989,
+    "frames": 400,
+    "fps": 250.0,
+    "minimum_y": -4.995147767639097e-10
+  },
+  "pair-68_a": {
+    "max_second_difference_cm": 1.9544,
+    "frames": 501,
+    "fps": 250.0,
+    "minimum_y": -4.971123412774684e-10
+  },
+  "pair-68_b": {
+    "max_second_difference_cm": 1.4369,
+    "frames": 501,
+    "fps": 250.0,
+    "minimum_y": -5.025283728684859e-10
+  },
+  "pair-69_a": {
+    "max_second_difference_cm": 1.2301,
+    "frames": 498,
+    "fps": 250.0,
+    "minimum_y": -5.028236456684885e-10
+  },
+  "pair-69_b": {
+    "max_second_difference_cm": 0.1618,
+    "frames": 498,
+    "fps": 250.0,
+    "minimum_y": -4.997492949222346e-10
+  },
+  "pair-70_a": {
+    "max_second_difference_cm": 1.7323,
+    "frames": 478,
+    "fps": 250.0,
+    "minimum_y": -5.02317306661329e-10
+  },
+  "pair-70_b": {
+    "max_second_difference_cm": 0.1468,
+    "frames": 478,
+    "fps": 250.0,
+    "minimum_y": -4.990883262223633e-10
+  },
+  "pair-71_a": {
+    "max_second_difference_cm": 1.7129,
+    "frames": 510,
+    "fps": 250.0,
+    "minimum_y": -5.024202266261995e-10
+  },
+  "pair-71_b": {
+    "max_second_difference_cm": 0.1641,
+    "frames": 510,
+    "fps": 250.0,
+    "minimum_y": -5.008288021872825e-10
+  },
+  "pair-72_a": {
+    "max_second_difference_cm": 2.1955,
+    "frames": 439,
+    "fps": 250.0,
+    "minimum_y": -5.040129380322762e-10
+  },
+  "pair-72_b": {
+    "max_second_difference_cm": 0.4694,
+    "frames": 439,
+    "fps": 250.0,
+    "minimum_y": -5.033299559477023e-10
+  },
+  "pair-73_a": {
+    "max_second_difference_cm": 2.2116,
+    "frames": 562,
+    "fps": 250.0,
+    "minimum_y": -5.03345913322553e-10
+  },
+  "pair-73_b": {
+    "max_second_difference_cm": 0.2754,
+    "frames": 562,
+    "fps": 250.0,
+    "minimum_y": -5.025533425877515e-10
+  },
+  "pair-74_a": {
+    "max_second_difference_cm": 0.2469,
+    "frames": 373,
+    "fps": 250.0,
+    "minimum_y": -5.037164851817303e-10
+  },
+  "pair-74_b": {
+    "max_second_difference_cm": 0.4402,
+    "frames": 373,
+    "fps": 250.0,
+    "minimum_y": -4.988444102238532e-10
+  },
+  "pair-75_a": {
+    "max_second_difference_cm": 1.2697,
+    "frames": 440,
+    "fps": 250.0,
+    "minimum_y": -4.980420258776227e-10
+  },
+  "pair-75_b": {
+    "max_second_difference_cm": 0.5092,
+    "frames": 440,
+    "fps": 250.0,
+    "minimum_y": -5.038145243429221e-10
+  },
+  "pair-76_a": {
+    "max_second_difference_cm": 1.7896,
+    "frames": 501,
+    "fps": 250.0,
+    "minimum_y": -5.017116726811242e-10
+  },
+  "pair-76_b": {
+    "max_second_difference_cm": 0.5764,
+    "frames": 501,
+    "fps": 250.0,
+    "minimum_y": -5.04540934334293e-10
+  },
+  "pair-77_a": {
+    "max_second_difference_cm": 1.4161,
+    "frames": 392,
+    "fps": 250.0,
+    "minimum_y": -5.026555590958704e-10
+  },
+  "pair-77_b": {
+    "max_second_difference_cm": 0.3754,
+    "frames": 392,
+    "fps": 250.0,
+    "minimum_y": -5.006590836353908e-10
+  },
+  "pair-78_a": {
+    "max_second_difference_cm": 1.4608,
+    "frames": 501,
+    "fps": 250.0,
+    "minimum_y": -4.965188954431099e-10
+  },
+  "pair-78_b": {
+    "max_second_difference_cm": 0.4365,
+    "frames": 501,
+    "fps": 250.0,
+    "minimum_y": -5.015831202616037e-10
+  },
+  "pad-01": {
+    "max_second_difference_cm": 1.1936,
+    "frames": 501,
+    "fps": 250.0,
+    "minimum_y": -4.977378509352093e-10
+  },
+  "pad-02": {
+    "max_second_difference_cm": 1.0936,
+    "frames": 501,
+    "fps": 250.0,
+    "minimum_y": -4.99441890622343e-10
+  },
+  "pad-03": {
+    "max_second_difference_cm": 1.8962,
+    "frames": 501,
+    "fps": 250.0,
+    "minimum_y": -5.009350018125858e-10
+  },
+  "pad-04": {
+    "max_second_difference_cm": 1.2789,
+    "frames": 462,
+    "fps": 250.0,
+    "minimum_y": -0.000545026450809602
+  },
+  "pad-05": {
+    "max_second_difference_cm": 1.1693,
+    "frames": 325,
+    "fps": 200.0,
+    "minimum_y": -2.1917183801544204e-07
+  },
+  "pad-06": {
+    "max_second_difference_cm": 1.9581,
+    "frames": 476,
+    "fps": 250.0,
+    "minimum_y": -5.051858441550466e-10
+  },
+  "pad-07": {
+    "max_second_difference_cm": 1.3743,
+    "frames": 371,
+    "fps": 200.0,
+    "minimum_y": -5.039512557258874e-10
+  },
+  "pad-08": {
+    "max_second_difference_cm": 2.0182,
+    "frames": 477,
+    "fps": 250.0,
+    "minimum_y": -5.010968233292931e-10
+  },
+  "pad-09": {
+    "max_second_difference_cm": 1.4889,
+    "frames": 348,
+    "fps": 200.0,
+    "minimum_y": -5.000733294814793e-10
+  },
+  "pad-10": {
+    "max_second_difference_cm": 1.4028,
+    "frames": 456,
+    "fps": 250.0,
+    "minimum_y": -9.09271975294973e-05
+  },
+  "pad-11": {
+    "max_second_difference_cm": 1.0976,
+    "frames": 501,
+    "fps": 250.0,
+    "minimum_y": -5.016762130840907e-10
+  },
+  "pad-12": {
+    "max_second_difference_cm": 1.2688,
+    "frames": 485,
+    "fps": 250.0,
+    "minimum_y": -4.938553871403073e-10
+  },
+  "pad-13": {
+    "max_second_difference_cm": 2.0562,
+    "frames": 516,
+    "fps": 250.0,
+    "minimum_y": -4.980182109333004e-10
+  },
+  "pad-14": {
+    "max_second_difference_cm": 1.2335,
+    "frames": 480,
+    "fps": 250.0,
+    "minimum_y": -4.993652574780683e-10
+  },
+  "pad-15": {
+    "max_second_difference_cm": 1.9314,
+    "frames": 482,
+    "fps": 250.0,
+    "minimum_y": -4.977854314498637e-10
+  },
+  "pad-16": {
+    "max_second_difference_cm": 1.3429,
+    "frames": 501,
+    "fps": 250.0,
+    "minimum_y": -0.0027110580703522402
+  },
+  "pad-17": {
+    "max_second_difference_cm": 1.2184,
+    "frames": 501,
+    "fps": 250.0,
+    "minimum_y": -0.002186212753747932
+  },
+  "pad-18": {
+    "max_second_difference_cm": 1.1422,
+    "frames": 491,
+    "fps": 250.0,
+    "minimum_y": -4.980288681455391e-10
+  },
+  "pad-19": {
+    "max_second_difference_cm": 2.3607,
+    "frames": 478,
+    "fps": 250.0,
+    "minimum_y": -4.961397542802004e-10
+  },
+  "pad-20": {
+    "max_second_difference_cm": 1.1018,
+    "frames": 456,
+    "fps": 250.0,
+    "minimum_y": -5.028392013520583e-10
+  },
+  "solo-01": {
+    "max_second_difference_cm": 1.7122,
+    "frames": 465,
+    "fps": 250.0,
+    "minimum_y": -4.982017298704733e-10
+  },
+  "solo-02": {
+    "max_second_difference_cm": 0.9535,
+    "frames": 483,
+    "fps": 250.0,
+    "minimum_y": -5.000882313027e-10
+  },
+  "solo-03": {
+    "max_second_difference_cm": 1.6233,
+    "frames": 495,
+    "fps": 250.0,
+    "minimum_y": -5.001077191257863e-10
+  },
+  "solo-04": {
+    "max_second_difference_cm": 1.2225,
+    "frames": 401,
+    "fps": 200.0,
+    "minimum_y": -5.02327346385556e-10
+  },
+  "solo-05": {
+    "max_second_difference_cm": 1.2886,
+    "frames": 487,
+    "fps": 250.0,
+    "minimum_y": -4.968003646690097e-10
+  },
+  "solo-06": {
+    "max_second_difference_cm": 1.2913,
+    "frames": 471,
+    "fps": 250.0,
+    "minimum_y": -4.983677624461726e-10
+  },
+  "solo-07": {
+    "max_second_difference_cm": 2.0166,
+    "frames": 501,
+    "fps": 250.0,
+    "minimum_y": -5.028078729540307e-10
+  },
+  "solo-08": {
+    "max_second_difference_cm": 1.2234,
+    "frames": 501,
+    "fps": 250.0,
+    "minimum_y": -0.0005845074387264004
+  },
+  "walk-big-steps": {
+    "max_second_difference_cm": 5.3657,
+    "frames": 211,
+    "fps": 59.998800023999515,
+    "minimum_y": -4.982251833318685e-10
+  },
+  "walk-tiptoe": {
+    "max_second_difference_cm": 4.0112,
+    "frames": 211,
+    "fps": 59.998800023999515,
+    "minimum_y": -4.96321247989151e-10
+  },
+  "walk-zombie": {
+    "max_second_difference_cm": 3.9943,
+    "frames": 211,
+    "fps": 59.998800023999515,
+    "minimum_y": -4.977301903963394e-10
+  },
+  "walk-arms-behind-back": {
+    "max_second_difference_cm": 4.7231,
+    "frames": 211,
+    "fps": 59.998800023999515,
+    "minimum_y": -4.967987410342545e-10
+  },
+  "walk-limp-left": {
+    "max_second_difference_cm": 2.5021,
+    "frames": 211,
+    "fps": 59.998800023999515,
+    "minimum_y": -4.827192673362291e-10
+  },
+  "walk-waving": {
+    "max_second_difference_cm": 4.8816,
+    "frames": 211,
+    "fps": 59.998800023999515,
+    "minimum_y": -4.992225244304649e-10
+  },
+  "walk-strutting": {
+    "max_second_difference_cm": 4.6087,
+    "frames": 211,
+    "fps": 59.998800023999515,
+    "minimum_y": -5.01016436671442e-10
+  },
+  "walk-bent-knees": {
+    "max_second_difference_cm": 1.2262,
+    "frames": 211,
+    "fps": 59.998800023999515,
+    "minimum_y": -4.880792614952897e-10
+  },
+  "walk-flapping": {
+    "max_second_difference_cm": 5.6237,
+    "frames": 211,
+    "fps": 59.998800023999515,
+    "minimum_y": -4.987438934067612e-10
+  },
+  "walk-high-knees": {
+    "max_second_difference_cm": 5.1045,
+    "frames": 211,
+    "fps": 59.998800023999515,
+    "minimum_y": -4.904057993027067e-10
+  },
+  "fight-jab-left": {
+    "max_second_difference_cm": 13.4453,
+    "frames": 101,
+    "fps": 30.000030000029998,
+    "minimum_y": -4.497543448778174e-10
+  },
+  "fight-jab-right": {
+    "max_second_difference_cm": 10.953,
+    "frames": 86,
+    "fps": 30.000030000029998,
+    "minimum_y": -4.89511854551475e-10
+  },
+  "fight-cross-right": {
+    "max_second_difference_cm": 14.6924,
+    "frames": 74,
+    "fps": 30.000030000029998,
+    "minimum_y": -4.878557002818695e-10
+  },
+  "fight-hook-left": {
+    "max_second_difference_cm": 26.0897,
+    "frames": 83,
+    "fps": 30.000030000029998,
+    "minimum_y": -4.990151208916771e-10
+  },
+  "fight-uppercut-right": {
+    "max_second_difference_cm": 23.6891,
+    "frames": 75,
+    "fps": 30.000030000029998,
+    "minimum_y": -4.956512977827288e-10
+  },
+  "fight-backfist-left": {
+    "max_second_difference_cm": 22.8118,
+    "frames": 71,
+    "fps": 30.000030000029998,
+    "minimum_y": -4.967330435867723e-10
+  },
+  "fight-sidekick-leading-left": {
+    "max_second_difference_cm": 16.537,
+    "frames": 85,
+    "fps": 30.000030000029998,
+    "minimum_y": -4.980765244688712e-10
+  },
+  "fight-push-kick-right": {
+    "max_second_difference_cm": 14.8493,
+    "frames": 88,
+    "fps": 30.000030000029998,
+    "minimum_y": -4.809881937184457e-10
+  },
+  "fight-crescent-left": {
+    "max_second_difference_cm": 23.2334,
+    "frames": 84,
+    "fps": 30.000030000029998,
+    "minimum_y": -5.035751027027779e-10
+  },
+  "fight-roundhouse-left": {
+    "max_second_difference_cm": 22.9541,
+    "frames": 78,
+    "fps": 30.000030000029998,
+    "minimum_y": -4.562708405542182e-10
+  },
+  "fight-block-left-high": {
+    "max_second_difference_cm": 10.188,
+    "frames": 82,
+    "fps": 30.000030000029998,
+    "minimum_y": -4.906654388348031e-10
+  },
+  "fight-block-right-low": {
+    "max_second_difference_cm": 15.2642,
+    "frames": 89,
+    "fps": 30.000030000029998,
+    "minimum_y": -4.885902099571737e-10
+  },
+  "fight-block-middle-high": {
+    "max_second_difference_cm": 5.2013,
+    "frames": 77,
+    "fps": 30.000030000029998,
+    "minimum_y": -4.970659439607061e-10
+  },
+  "fight-dodge-left": {
+    "max_second_difference_cm": 2.7578,
+    "frames": 78,
+    "fps": 30.000030000029998,
+    "minimum_y": -4.924642360570886e-10
+  },
+  "fight-dodge-right": {
+    "max_second_difference_cm": 2.4688,
+    "frames": 85,
+    "fps": 30.000030000029998,
+    "minimum_y": -4.977271101535776e-10
+  },
+  "recover-l-0-2": {
+    "max_second_difference_cm": 1.1011,
+    "frames": 681,
+    "fps": 200.0,
+    "minimum_y": -4.971713589784673e-10
+  },
+  "recover-h-0-2": {
+    "max_second_difference_cm": 0.7598,
+    "frames": 617,
+    "fps": 200.0,
+    "minimum_y": -5.014071796649588e-10
+  },
+  "recover-l-45-1": {
+    "max_second_difference_cm": 0.9905,
+    "frames": 433,
+    "fps": 200.0,
+    "minimum_y": -4.994259591969536e-10
+  },
+  "recover-h-45-2": {
+    "max_second_difference_cm": 1.3475,
+    "frames": 574,
+    "fps": 200.0,
+    "minimum_y": -5.0306115999716e-10
+  },
+  "recover-l-90-1": {
+    "max_second_difference_cm": 0.6217,
+    "frames": 456,
+    "fps": 200.0,
+    "minimum_y": -5.013366522966749e-10
+  },
+  "recover-h-90-1": {
+    "max_second_difference_cm": 1.767,
+    "frames": 493,
+    "fps": 200.0,
+    "minimum_y": -5.010265813343295e-10
+  },
+  "recover-l-135-1": {
+    "max_second_difference_cm": 0.4759,
+    "frames": 469,
+    "fps": 200.0,
+    "minimum_y": -5.007991081763706e-10
+  },
+  "recover-h-135-2": {
+    "max_second_difference_cm": 1.7515,
+    "frames": 544,
+    "fps": 200.0,
+    "minimum_y": -5.024464957416531e-10
+  },
+  "recover-l-180-1": {
+    "max_second_difference_cm": 0.6177,
+    "frames": 467,
+    "fps": 200.0,
+    "minimum_y": -5.005375687602833e-10
+  },
+  "recover-h-180-2": {
+    "max_second_difference_cm": 0.9317,
+    "frames": 612,
+    "fps": 200.0,
+    "minimum_y": -5.014063970278645e-10
+  },
+  "recover-h-0-1": {
+    "max_second_difference_cm": 0.8413,
+    "frames": 536,
+    "fps": 200.0,
+    "minimum_y": -5.012438614608071e-10
+  },
+  "recover-h-90-2": {
+    "max_second_difference_cm": 1.3413,
+    "frames": 602,
+    "fps": 200.0,
+    "minimum_y": -5.016347829927754e-10
+  },
+  "throw-01": {
+    "max_second_difference_cm": 1.4869,
+    "frames": 824,
+    "fps": 200.0,
+    "minimum_y": -5.057100476960522e-10
+  },
+  "throw-02": {
+    "max_second_difference_cm": 0.7533,
+    "frames": 737,
+    "fps": 200.0,
+    "minimum_y": -5.054482526967163e-10
+  },
+  "throw-03": {
+    "max_second_difference_cm": 1.1222,
+    "frames": 821,
+    "fps": 200.0,
+    "minimum_y": -5.019279276636366e-10
   }
 }

@@ -1,45 +1,44 @@
-# Open motion · two-clip trial
+# Project Motion
 
-Try the files in `clips/`. Each one has a matching credit file. The two motions share 21 joints, one neutral adult body, metres, Y up, +Z forward and the performer’s left along +X. All coordinates use the same scale. Frame zero is the starting pose. Duration counts intervals between samples.
+A library of BVH moves on one 21-joint skeleton, plus an offline C3D converter. Retargeting and motion direction by Jake Vallens.
 
-| Clip | Samples at 30 fps | Time | Horizontal travel | Use |
-|---|---:|---:|---|---|
-| [Forward walk](clips/walk.bvh) | 43 | 1.40 s | 1.195 m forward | Repeat frames 0–41, accumulating the displacement through frame 42 each cycle. |
-| [Right cross](clips/cross.bvh) | 25 | 0.80 s | 0.28 m left and 0.24 m forward | Play once. The rear hand extends around frames 12–13. |
+![Four frames of pair 07 from the BVHs. The striker in green lifts a foot, kicks toward the raised guard and recovers.](karate.png)
 
-## Skeleton
+**Try the kick above.** Load [the striker](clips/pair-07_a.bvh) and [the partner](clips/pair-07_b.bvh) at the same origin. Start both at frame zero. Play at 250 frames per second. The marked strike is frame 180, 0.72 seconds in.
 
-The rest pose stands about 1.75 m tall. The only translation channels are XYZ on Hips. Every joint has local Z, Y and X rotations in degrees. Use the same hierarchy for locomotion, actions and background performers.
+| Browse | What you get |
+|---|---|
+| [78 pairs](PAIRS.md) | Two synchronized files per exchange. A strikes, B responds. |
+| [20 pad kicks](PAIRS.md#pad-kicks) | A kick and a CSV tracking the pad center. Only the kicker wore body markers in these files. |
+| [8 solo kicks](PAIRS.md#solo-kicks) | Two examples from each kick family. |
+| [10 more walks](clips/walk-zombie.bvh) | Long strides, tiptoe, a limp, waving and six more styles. These travel once. |
+| [15 ACCAD moves](clips/fight-jab-left.bvh) | Six punches, four kicks, three blocks and two dodges. |
+| [12 push recoveries](clips/recover-h-90-2.bvh) | Five push angles, light and strong. One or two steps estimated from ankle motion. |
+| [3 overarm throws](clips/throw-02.bvh) | The event marks peak hand speed. Ball release is unknown. |
+| [Walk](clips/walk.bvh) · [Cross](clips/cross.bvh) · [Push](clips/push.bvh) | A traveling loop, a punch and a rough recovery study. |
 
-- Hips → Spine → Chest → Neck → Head
-- Chest → LeftShoulder → LeftUpperArm → LeftLowerArm → LeftHand, mirrored on the right
-- Hips → LeftUpperLeg → LeftLowerLeg → LeftFoot → LeftToes, mirrored on the right
+**Import** in meters with Y up and +Z forward. Preserve the frame rate and root travel. The [catalog](catalog.csv) gives timing, grades and credits. [Motion notes](motion-notes.json) include descriptions, estimated events, floor contacts and similar clips. Review the hands and feet before using a hit. The [exam](EXAM.md) explains what the checks can establish.
 
-The shoulder joint anchors the collar, the upper arm starts at the shoulder, and the hand starts at the wrist. Foot is the ankle. Toes is the ball of the foot. A virtual heel sits 10 cm below and 4.5 cm behind the ankle in foot coordinates. End sites extend the head, hands and toes.
-
-A simplified town rig lacks independent toes, heels, collar and neck channels. Infer the sole from foot orientation and the floor, combine the collar and neck turns with the chest and head, and keep any existing hand anchors. A walking track with only hips, torso and ankle targets also needs solved knees and authored arms. The two trial files demonstrate the common skeleton. They do not include a town clip.
-
-## How the examples were made
-
-The walk uses frames 1168–1251 inclusive of 100STYLE Neutral_FW, counted from zero. The source thigh and shin span about 87 units, treated as centimetres. Its 83 original intervals are resampled to 42 intervals. The motion is aligned to +Z. The last few poses blend back into the starting pose at the end of the stride. Foot heading is interpolated through the steep part of swing, where the two markers nearly line up vertically. Contact and heel roll are inferred.
-
-The cross uses the original hand animation. Its source has exaggerated proportions and a fast windup. Retiming from 0.50 to 0.80 seconds gives the neutral arm time to extend. The shoulders turn through a smaller angle. The rear heel rises around a planted toe as the lead foot steps. Fixed-length limbs preserve the overall action and final displacement. The timing and exact hand path differ from the source.
-
-`source/cross.npz` holds 16 source samples at 30 Hz. The positions array lists the pelvis, chest and head, followed by the left and then right shoulder, elbow, wrist, hip, knee, ankle, ball and heel. Positions already contain root movement. The archive also contains time, root and fps arrays.
-
-## Reproduce and check
-
-Use Python 3.10 or later with NumPy. Run from this directory. The two output files already exist. Regenerating them requires a local copy of the [100STYLE archive](https://doi.org/10.5281/zenodo.8127870).
+**Convert** with Python 3.10+ and NumPy. Use a fresh output folder. [Converter guide](CONVERSION.md)
 
 ```sh
-python3 check.py
-python3 trial.py /path/to/100STYLE.zip
-python3 check.py /path/to/100STYLE.zip
-blender --factory-startup --offline-mode --background -t 2 --python-exit-code 1 --python check_blender.py
+python -I c3d2bvh.py input.c3d raw/example
+python -I check.py
 ```
 
-The reader reconstructs all world-space joint positions. The checks cover catalogue timing, common offsets, travel, floor contact, stationary planted markers, pose continuity at the seam and abrupt limb turns. With the original archive, they also compare both BVHs against the fitted positions before writing. [Numerical results](checks.json) measure interchange precision. They do not measure anatomical accuracy against the source performances.
+**Licenses** · The [MIT license](LICENSE) covers the tool and its documentation. Each motion keeps its own terms. Kyokushin recordings, pad tracks and Overarm Throwing Practice are CC0. ACCAD is CC BY 3.0. The 100STYLE walks, Jake Vallens cross and DeCIMo pushes are CC BY 4.0. Keep the credit and change details from each clip’s companion text file.
 
-Blender 4.2.14 imported both files directly at scale 1 with +Z forward and Y up. Maximum error against the reader was 0.000040 cm over 903 walk positions and 0.000023 cm over 525 cross positions. The hierarchy uses common humanoid names. Unity and Unreal import and automatic mapping remain unverified.
+### Browse and search offline
 
-See [the catalogue](catalogue.csv), [walk credit](clips/walk.credits.txt) and [cross credit](clips/cross.credits.txt). This trial is for local review.
+Run `python -I make.py` with NumPy installed, then open `site/index.html` directly. The build checks all 227 clips and replaces the generated `site/` after validation. Keep local edits outside that folder. The site includes 218 BVH files in 144 moves. It excludes rough studies. Drag the player to turn, or focus it and use the arrow keys. Space pauses playback. The timeline buttons jump to frames. The downloads retain the source frame rate.
+
+```sh
+python -I find.py "someone blocks a kick to the head"
+python -I make.py
+```
+
+The [starter list](starter.txt) makes `site/packs/starter.zip` with 30 clips, their credits and the [import guide](web/guide.html). Each move has matching HTML and JSON pages. See `site/ai.html` for Claude and Codex setup. The full [JSON catalog](catalog.json) includes rough studies. The site catalog contains only downloadable clips.
+
+The finder uses only the Python standard library. To connect an MCP client, launch `python -I /absolute/path/to/mcp_server.py` over standard input and output. Use `search_motions` with a string `query` and optional integer `limit`, then `get_motion` or `get_credit` with the returned `id`. The server reads local data and opens no network port.
+
+The site builder needs NumPy. Build in a clean output folder when removing clips. The default sitemap uses relative locations for local review. A public sitemap needs absolute locations. The builder accepts a base URL as its first argument for that purpose and never uploads anything.

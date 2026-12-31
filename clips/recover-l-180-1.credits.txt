@@ -1,0 +1,9 @@
+Light push right · one step
+Recorded by DeCIMo (Thomas Chatagnon), CC BY 4.0. Mapped, cleaned and tagged by Jake Vallens.
+
+https://doi.org/10.5281/zenodo.10512652
+https://creativecommons.org/licenses/by/4.0/
+
+PL180_1.c3d. Frames 468–934 from zero. Inferred joints and excluded the pole. Mapped to the shared skeleton and adjusted foot contacts.
+
+Project Motion · Jake Vallens

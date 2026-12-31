@@ -1,0 +1,73 @@
+"""Check the portable build without a network connection."""
+import base64
+import csv
+import os
+import json
+import re
+import zipfile
+from pathlib import Path
+from html.parser import HTMLParser
+from xml.etree import ElementTree
+
+source=Path(__file__).resolve().parent
+root=Path(os.environ.get('MOTION_OUTPUT',source/'site'))
+catalog=json.loads((root/'catalog.json').read_text())
+with (root/'catalog.csv').open() as f:
+    assert [row['id'] for row in csv.DictReader(f)]==[row['id'] for row in catalog]
+assert (root/'packs/starter.zip').is_file()
+assert (root/'packs/all.zip').is_file()
+assert (root/'player.js').read_bytes()==(source/'web/player.js').read_bytes()
+pages=list(root.glob('*.html'))
+assert len(pages)==len(catalog)+3
+assert len(ElementTree.parse(root/'sitemap.xml').getroot())==len(pages)
+assert len(json.loads((root/'croissant.json').read_text())['distribution'])==len(catalog)+1
+
+
+class Check(HTMLParser):
+    def handle_starttag(self,tag,attrs):
+        attr=dict(attrs)
+        for link in ('href','src'):
+            if link in attr:
+                dest=attr[link].split('#')[0]
+                assert not dest.startswith('/') and (root/dest).exists(),dest
+        if tag=='canvas':
+            assert (root/'previews'/(attr['data-key']+'.js')).exists()
+
+
+for path in pages:
+    text=path.read_text()
+    Check().feed(text)
+    if path.stem=='guide':continue
+    assert json.loads(re.search(r'ld\+json">(.*?)</script>',text)[1])['@type']==('TechArticle' if path.stem=='ai' else 'Dataset')
+for path in (root/'previews').glob('*.js'):
+    key,data=json.loads('['+path.read_text()[9:-2]+']')
+    assert key==path.stem and 0<=data['hit']<data['n']
+    if key.endswith('-small'):
+        full=json.loads('['+(root/'previews'/(key[:-6]+'.js')).read_text()[9:-2]+']')[1]
+        def poster(obj):
+            stride=168*(obj['people']+obj['pad'])
+            start=obj['hit']*stride
+            return base64.b64decode(obj['data'])[start:start+stride]
+        assert poster(full)==poster(data),key
+    assert len(base64.b64decode(data['data']))==168*data['n']*(data['people']+data['pad'])
+for path in (root/'packs').glob('*.zip'):
+    with zipfile.ZipFile(path) as z:
+        for name in z.namelist():
+            folder=root if name=='guide.html' else root/'files'
+            assert (folder/name).read_bytes()==z.read(name)
+        if path.stem=='starter':
+            starter=(source/'starter.txt').read_text().split()
+            assert len(set(starter))==30
+            assert set(z.namelist())=={'guide.html'}|{k+ext for k in starter for ext in ('.credits.txt','.bvh')}
+        if path.stem=='all':
+            assert {r['id']+'.bvh' for r in catalog}=={n for n in z.namelist() if n.endswith('.bvh')}
+assert len({r['name'] for r in catalog})==len(catalog)
+for row in catalog:
+    assert json.loads((root/(row['id']+'.json')).read_text())==row
+    assert row['quality']!='rough'
+    for name in [row['path'],row['credit_path'],row['page'],row['metadata'],*row['similar']]:
+        assert (root/name).is_file(),name
+    if 'pad' in row:
+        assert (root/row['pad']['file']).is_file()
+    assert row['credit'] in (root/row['credit_path']).read_text()
+print(len(pages),'pages validated')

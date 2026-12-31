@@ -6,3 +6,5 @@ raw/
 /AGENTS.md
 /CLAUDE.md
 /START.md
+# built by build_site.py
+/site/

@@ -6,4 +6,6 @@ https://doi.org/10.5281/zenodo.8127870
 https://creativecommons.org/licenses/by/4.0/
 
 Neutral_FW.bvh, frames 1168–1251 inclusive, counted from zero.
-The cycle was turned toward +Z, retimed to 30 fps and fitted to a neutral adult skeleton. The loop seam was blended and the foot plants were stabilized.
+The cycle was turned toward +Z and fitted to a neutral adult skeleton. The loop seam was blended and the foot plants were stabilized.
+
+Project Motion · Jake Vallens

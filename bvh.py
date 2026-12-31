@@ -1,4 +1,4 @@
-"""Local BVH interchange. Column vectors, degrees on disk, metres in the trial."""
+"""Local BVH interchange. Column vectors, degrees on disk, meters in the trial."""
 from dataclasses import dataclass
 from pathlib import Path
 import numpy as np

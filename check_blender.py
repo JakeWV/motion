@@ -11,14 +11,16 @@ sys.path.insert(0, str(HERE))
 import bvh
 
 scene = bpy.context.scene
-scene.render.fps = 30
+scene.render.fps = 60
 scene.render.fps_base = 1
 to_source = axis_conversion(from_forward='Z', from_up='Y').to_4x4().inverted()
 
-for name in ['walk', 'cross']:
+for name in (HERE/'starter.txt').read_text().split()+['push']:
     path = HERE/'clips'/f'{name}.bvh'
     with path.open() as stream:
         data = bvh.read(stream)
+    scene.render.fps = round(1/data.dt)
+    scene.render.fps_base = scene.render.fps*data.dt
     result = bpy.ops.import_anim.bvh(filepath=str(path), axis_forward='Z', axis_up='Y',
                                      frame_start=1, global_scale=1., use_fps_scale=False)
     if 'FINISHED' not in result:
@@ -39,3 +41,4 @@ for name in ['walk', 'cross']:
           f'RMS {np.sqrt(np.mean(np.square(errors))):.8f} cm')
     if max(errors) > .01:
         raise ValueError('Blender positions diverged')
+    bpy.data.objects.remove(rig, do_unlink=True)
