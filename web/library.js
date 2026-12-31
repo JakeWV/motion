@@ -4,7 +4,7 @@
  let data;
  try{const r=await fetch('library.json');if(!r.ok)throw 0;data=await r.json()}
  catch{el('total').value='The list could not load. Reload the page.';return}
- const words=v=>(v.toLowerCase().match(/[a-z0-9]+/g)||[]).map(w=>data.aliases[w]||w),skip=new Set([...data.ignore,'gets','getting','guy','man','woman','very','then','while','into','onto','up','down','out','off'].filter(w=>!['up','down'].includes(w)));
+ const words=v=>(v.toLowerCase().match(/[a-z0-9]+/g)||[]).map(w=>data.aliases[w]||w),skip=new Set([...data.ignore,'gets','getting','playing','guy','man','woman','very','then','while','into','onto','up','down','out','off'].filter(w=>!['up','down'].includes(w)));
  const stems=w=>[w,w.replace(/(ing|ed|es|s)$/,''),w.replace(/([a-z])\1(ing|ed)$/,'$1')].filter((x,i,a)=>x.length>2&&a.indexOf(x)===i);
  const moves=data.groups.map(([name,kind,credit,tags,takes],i)=>({i,name,kind,credit,takes,title:words(name),tags:[...words(tags),kind,...words(data.credits[credit][0]+' '+data.credits[credit][1])]}));
  // Mix the sources so that the first screen shows the range.
