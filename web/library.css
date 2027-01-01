@@ -140,3 +140,17 @@ aside{margin-top:30px}
 .packs .downloads a{border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-weight:500}
 .packs .downloads small{display:inline;text-transform:none;letter-spacing:0;margin-left:4px}
 .packs p a{color:#ad3b13;text-decoration:underline;text-underline-offset:4px}
+.names{columns:3 240px;font-size:15px;margin:18px 0!important}
+.names li{display:list-item!important;border:0!important;padding:3px 0!important;break-inside:avoid;color:#686863}
+.names a{color:var(--ink)}
+.packs h2{margin-top:44px}
+.packs li h2{margin-top:0}
+.packs .cards{margin-top:34px}
+.topics{border-top:1px solid var(--border);margin-top:60px;padding-top:26px}
+.topics p{display:flex;flex-wrap:wrap;gap:8px;max-width:none}
+.topics a{border:1px solid var(--border);border-radius:99px;padding:6px 14px;font-size:15px}
+.topics small{display:inline;letter-spacing:0;margin-left:3px}
+#library .topics{border:0;margin:0 0 30px;padding:0}
+#library .topics h2{font-size:17px;margin-bottom:10px}
+#library .topics p{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px}
+#library .topics a{flex:none;text-decoration:none;color:var(--ink)}

@@ -10,6 +10,7 @@ from html.parser import HTMLParser
 from xml.etree import ElementTree
 
 source=Path(__file__).resolve().parent
+__import__('sys').path.insert(0,str(source))
 root=Path(os.environ.get('MOTION_OUTPUT',source/'site'))
 catalog=json.loads((root/'catalog.json').read_text())
 with (root/'catalog.csv').open() as f:
@@ -18,7 +19,7 @@ assert (root/'packs/starter.zip').is_file()
 assert (root/'packs/all.zip').is_file()
 assert (root/'player.js').read_bytes()==(source/'web/player.js').read_bytes()
 pages=list(root.glob('*.html'))
-assert len(pages)==len(catalog)+4+2*(root/'studied.html').exists()
+assert len(pages)==len(catalog)+4+(2+len(__import__('topics').PAGES))*(root/'studied.html').exists()
 assert len(ElementTree.parse(root/'sitemap.xml').getroot())==len(pages)
 assert len(json.loads((root/'croissant.json').read_text())['distribution'])==len(catalog)+1
 
@@ -31,7 +32,9 @@ class Check(HTMLParser):
                 dest=attr[link].split('#')[0]
                 if dest.startswith(('packs-full/','https://huggingface.co/')):continue
                 assert not dest.startswith('/') and (root/dest).exists(),dest
-        if tag=='canvas' and attr['data-key'] not in ('result','big'):
+        if tag=='canvas' and attr.get('data-bin'):
+            assert (root/attr['data-bin']).exists(),attr['data-bin']
+        elif tag=='canvas' and attr['data-key'] not in ('result','big'):
             assert (root/'previews'/(attr['data-key']+'.js')).exists()
 
 
@@ -39,7 +42,7 @@ for path in pages:
     text=path.read_text()
     Check().feed(text)
     if path.stem=='guide':continue
-    assert json.loads(re.search(r'ld\+json">(.*?)</script>',text)[1])['@type']=={'ai':'TechArticle','convert':'WebApplication'}.get(path.stem,'Dataset')
+    assert json.loads(re.search(r'ld\+json">(.*?)</script>',text)[1])['@type']==({'ai':'TechArticle','convert':'WebApplication'}|{t[0]:'CollectionPage' for t in __import__('topics').PAGES}).get(path.stem,'Dataset')
 for path in (root/'previews').glob('*.js'):
     key,data=json.loads('['+path.read_text()[9:-2]+']')
     assert key==path.stem and 0<=data['hit']<data['n']

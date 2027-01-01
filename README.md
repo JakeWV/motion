@@ -1,4 +1,4 @@
-# Project Motion
+# Project Motion: free motion capture and game animations
 
 **6,606 free human moves on one skeleton.** 32 hours in 7,311 clips, as BVH, FBX, GLB and VRMA, each with a plain name, search words, license and credit. By Jake Vallens.
 
@@ -8,6 +8,7 @@ Free recordings of human motion are spread over many sites and skeletons, and so
 |---|---|
 | **The library** | [Every clip, with its license](library/catalog.csv) · [Credits](library/CREDITS.md). The files are too large for this repository. |
 | **In this repository** | 144 studied moves in [clips](clips), with timings, descriptions and floor contacts |
+| **A body to try it on** | A free mannequin on the same skeleton, FBX and GLB, in the download packs |
 | **Convert your own** | [C3D marker dots to BVH](CONVERSION.md), here or on the converter page in a browser. [BVH to VRMA](vrma.py) |
 | **Search** | `python -I find.py "zombie walk"`, or [connect Claude or Codex](#browse-and-search-offline) |
 

@@ -1,5 +1,5 @@
 """Build a portable folder. Pass an approved public base URL only at deployment."""
-import csv,sys,json,base64,shutil,zipfile,hashlib
+import csv,sys,json,base64,shutil,zipfile,hashlib,re
 from pathlib import Path
 from html import escape as esc
 import numpy as np
@@ -99,9 +99,15 @@ def meta(k):
 DOWNLOADS='downloads.html' if os.environ.get('MOTION_FULL') else 'packs/all.zip'
 
 
-def page(key,title,html,schema):
+def page(key,title,html,schema,about='',heading=''):
+    text=about or 'Free motion capture and animation on one skeleton, as BVH, FBX, GLB and VRMA. Free for commercial use with credit.'
+    full=heading or title+' · Project Motion'
+    head=f'<meta name="description" content="{esc(text)}"><meta property="og:type" content="website"><meta property="og:site_name" content="Project Motion"><meta property="og:title" content="{esc(full)}"><meta property="og:description" content="{esc(text)}"><meta property="og:image" content="{base}cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="One mannequin kicks high, the other blocks with both arms"><meta name="twitter:card" content="summary_large_image">'
+    if base:
+        address=base+('' if key=='index' else key+'.html')
+        head+=f'<link rel="canonical" href="{address}"><meta property="og:url" content="{address}">'
     (out/(key+'.html')).write_text((f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(title)} · Project Motion</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(full)}</title>{head}
 <noscript><style>.stage,.cards canvas,.search,#copy{{display:none}}</style></noscript><link rel="stylesheet" href="library.css"><script type="application/ld+json">{json.dumps(schema)}</script>
 <script defer src="player.js"></script></head><body>
 <header><a class="logo" href="index.html"><svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true"><path d="M3 26L15 6M14 26L26 6M25 26L37 6" stroke="#da5229" stroke-width="6"/></svg>Project Motion</a>
@@ -147,13 +153,60 @@ def build_full():
         return
     import build_library
     html=build_library.build(Path(full),out,os.environ.get('MOTION_FILES','full/'))
+    total=sum(len(g[4]) for g in json.loads((out/'library.json').read_text())['groups'])
     (out/'library-body.html').unlink()
     build_downloads(Path(full))
+    shutil.copytree(Path(full)/'character',out/'character',dirs_exist_ok=True)
+    shutil.copyfile(root/'web/cover.jpg',out/'cover.jpg')
     stage=player('big').replace('data-key="big"','data-key="big" data-bin="" data-meta="1,0,1"')
     hero='<noscript><img width="100%" alt="Pair 07, from stance through a high kick and recovery" src="karate.png"><p>The library needs scripts. The <a href="full-catalog.csv">catalog</a> lists every move.</p></noscript>'+player('pair-07',True)
-    page('index','Free motion library',hero+html.replace('PLAYER',stage),
+    links=build_topics()
+    page('index','Free motion library',hero+html.replace('PLAYER',stage).replace('<div class="bar"><h2>Moves</h2>',links+'<div class="bar"><h2>Moves</h2>',1),
          {'@context':'https://schema.org','@type':'Dataset','name':'Project Motion full library','description':'Motion capture and animation clips on a shared 21-joint skeleton, as BVH, FBX, GLB and VRMA.',
-          'creator':{'@type':'Person','name':'Jake Vallens'},'distribution':{'@type':'DataDownload','contentUrl':base+'full-catalog.csv','encodingFormat':'text/csv'}})
+          'creator':{'@type':'Person','name':'Jake Vallens'},'distribution':{'@type':'DataDownload','contentUrl':base+'full-catalog.csv','encodingFormat':'text/csv'}},
+         f'{total:,} free motion capture and game animations: fights for two people, zombies, dance, walks and more. FBX, BVH, GLB and VRMA, free for commercial use with credit.',
+         f'{total:,} free motion capture and game animations · Project Motion')
+
+
+def build_topics():
+    """Subject pages with real text, so that a search engine can read what the library holds."""
+    from topics import PAGES,select
+    full=Path(os.environ['MOTION_FULL'])
+    with (root/'library/catalog.csv').open() as f:
+        rows=list(csv.DictReader(f))
+    previews=json.loads((full/'previews.json').read_text())
+    address=os.environ.get('MOTION_PACKS','packs-full/')
+    done=[]
+    for key,title,text,pattern,pack in PAGES:
+        moves=select(rows,key,pattern)
+        count=sum(m[2] for m in moves)
+        cards=''
+        for r,name,n in moves[:12]:
+            lead=r['id'] if r['id'] in previews else r['partner']
+            p=previews[lead]
+            stem=re.sub('_a$','',lead) if r['partner'] else lead
+            cards+=f'<a href="index.html#{lead}"><canvas data-key="{lead}-small" data-bin="previews-all/{stem}.bin" data-meta="{p[0]},{p[1]},{2 if r["partner"] else 1}" aria-hidden="true"></canvas><small>{"Two people" if r["partner"] else "One person"} &nbsp; / &nbsp; {f"{n} takes" if n>1 else r["seconds"]+" s"}</small><h3>{esc(name)}</h3></a>'
+        more=''.join(f'<li><a href="index.html#{r["id"] if r["id"] in previews else r["partner"]}">{esc(name)}</a>{f" · {n} takes" if n>1 else ""}</li>' for r,name,n in moves[12:132])
+        credits=dict.fromkeys((r['source'],r['license'].split(':')[0]) for r,_,_ in moves)
+        links=''
+        for f in ('fbx','bvh','glb','vrma'):
+            size=(full/f'packs/motion-{pack}-{f}.zip').stat().st_size/1e6
+            links+=f'<a href="{address}motion-{pack}-{f}.zip" download>{f.upper()} <small>{f"{size/1000:.1f} GB" if size>=1000 else f"{size:.0f} MB"}</small></a>'
+        done.append((key,title,count))
+        about=f'{count:,} free {title[0].lower()+title[1:]} as FBX, BVH, GLB and VRMA for Unity, Unreal, Godot and Blender. {text}'
+        page(key,title,f'''<article class="packs"><h1>Free {title[0].lower()+title[1:]}</h1>
+<p>{text} <b>{count:,} moves</b> as FBX, BVH, GLB and VRMA, all on one 21-joint skeleton. Free for commercial use with credit.</p>
+<div class="downloads">{links}</div><p><small>The pack also holds related moves. For a single move, open it below.</small></p>
+<div class="cards">{cards}</div>{f'<h2>More</h2><ul class="names">{more}</ul>' if more else ''}
+<h2>Use them</h2><p>FBX goes into Unity and Unreal, GLB into Godot, Defold and the web, BVH into Blender, VRMA onto VRM avatars. Meters, Y up, facing +Z. <a href="guide.html">Import guide ↗</a> · <a href="downloads.html">Free mannequin and all packs ↗</a></p>
+<p>Sources and licenses here: {", ".join(f"{a} ({b})" for a,b in credits)}. Each move shows its full credit.</p></article>TOPICS''',
+             {'@context':'https://schema.org','@type':'CollectionPage','name':'Free '+title.lower(),'description':about,'isPartOf':{'@type':'Dataset','name':'Project Motion full library'},'creator':{'@type':'Person','name':'Jake Vallens'}},
+             about,f'Free {title[0].lower()+title[1:]}: FBX, BVH, GLB · Project Motion')
+    links='<section class="topics"><h2>Browse by subject</h2><p>'+' '.join(f'<a href="{k}.html">{t.replace(" animations","")} <small>{n:,}</small></a>' for k,t,n in done)+'</p></section>'
+    for key,_,_ in done:
+        path=out/(key+'.html')
+        path.write_text(path.read_text().replace('TOPICS',links,1))
+    return links
 
 
 def build_downloads(full):
@@ -178,7 +231,9 @@ def build_downloads(full):
         body+=f'<li><div><h2>{title}</h2><p>{text}. {count:,} clips.</p></div><div class="downloads">{links}</div></li>'
     page('downloads','Download packs',f'''<article class="packs"><h1>Download packs</h1>
 <p>Pick what you need, in the format your tool reads: <b>BVH</b> for Blender, <b>FBX</b> for Unity and Unreal, <b>GLB</b> for Godot, Defold and the web, <b>VRMA</b> for VRM avatars. Credits and licenses are inside each ZIP. A clip can be in more than one pack.</p>
-<p><a href="packs/starter.zip" download>Starter pack: 30 BVH clips and the import guide ↓</a> · <a href="full-catalog.csv" download>List of every clip, CSV ↓</a></p><ul>{body}</ul></article>''',
+<p><a href="packs/starter.zip" download>Starter pack: 30 BVH clips and the import guide ↓</a> · <a href="full-catalog.csv" download>List of every clip, CSV ↓</a></p>
+<h2>A body to start with</h2><p>A free mannequin already on our skeleton, with a walk and a kick to try. Load it, then play any clip on it. The body is by Quaternius, CC0, reshaped to fit.</p>
+<div class="downloads"><a href="character/mannequin.fbx" download>FBX</a><a href="character/mannequin.glb" download>GLB</a><a href="character/mannequin-walk.glb" download>Walking, GLB</a><a href="character/mannequin-walk.fbx" download>Walking, FBX</a><a href="character/mannequin-kick.fbx" download>Kicking, FBX</a></div><ul>{body}</ul></article>''',
          {'@context':'https://schema.org','@type':'Dataset','name':'Project Motion packs','description':'Themed ZIP files of motion clips as BVH, FBX, GLB and VRMA.','creator':{'@type':'Person','name':'Jake Vallens'}})
 
 
@@ -256,7 +311,7 @@ codex mcp add motion -- python3 -I "$server"</pre>
     (out/'catalog.json').write_text(json.dumps(list(moves.values()),ensure_ascii=False,indent=2))
     (out/'llms.txt').write_text('# Project Motion\n\n> Use it from Claude or Codex (ai.html). Turn C3D markers into BVH in the browser (convert.html). Each clip has a matching .json file. Free motion clips. full-catalog.csv lists the whole library, with licenses. Keep individual credits. Start paired clips together.\n\n'+
         '\n'.join(f'- [{m["name"]}]({base}{k}.html) — {m["license"]}' for k,m in moves.items()))
-    (out/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{esc(base+k)}.html</loc></url>' for k in ['index','guide','ai','convert',*(['studied','downloads'] if os.environ.get('MOTION_FULL') else []),*moves])+'</urlset>')
+    (out/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{esc(base+k)}.html</loc></url>' for k in ['index','guide','ai','convert',*(['studied','downloads']+[t[0] for t in __import__('topics').PAGES] if os.environ.get('MOTION_FULL') else []),*moves])+'</urlset>')
     cr=dict(data)
     cr['@context']={'@vocab':'https://schema.org/','cr':'http://mlcommons.org/croissant/','dct':'http://purl.org/dc/terms/'}
     cr['dct:conformsTo']='http://mlcommons.org/croissant/1.0'
