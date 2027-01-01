@@ -23,14 +23,14 @@ def build(full,out,base='full/'):
         credit=[r['source'],r['license'],r['credit'],r['method']]
         if credit not in credits:
             credits.append(credit)
-        group=groups.setdefault((name,r['kind'],credits.index(credit)),dict(words=set(),takes=[]))
+        group=groups.setdefault((name,credits.index(credit)),dict(words=set(),takes=[],kind=r['kind']))
         group['words'].update(re.findall('[a-z0-9]+',(r['keywords']+' '+r['original_file']).lower()))
         n,hit,start=previews[r['id']]
         group['takes'].append([r['path'][:-4],float(r['seconds']),n,hit,start,2 if r['partner'] else 1,float(r['fps']),
                                float(r['hit_seconds']) if r['hit_seconds'] else None,float(r['travel_m']),int(r['loops']=='yes'),float(r['reach_m'])])
         group.setdefault('note',r['instruction'])
     used=set()
-    for (name,kind,c),g in groups.items():
+    for (name,c),g in groups.items():
         page=slug(name)
         if page in used:
             page+='-'+slug(credits[c][0])
@@ -41,10 +41,14 @@ def build(full,out,base='full/'):
         used.add(page)
         g['page']=page+'-animation'
     data=dict(base=base,credits=credits,aliases=ALIASES,ignore=sorted(IGNORE),
-              groups=[[name,kind,c,' '.join(sorted(g['words']-set(re.findall('[a-z0-9]+',name.lower())))),g['takes'],g['page'],g['note']]
-                      for (name,kind,c),g in groups.items()])
+              groups=[[name,g['kind'],c,' '.join(sorted(g['words']-set(re.findall('[a-z0-9]+',name.lower())))),g['takes'],g['page'],g['note']]
+                      for (name,c),g in groups.items()])
     (out/'library.json').write_text(json.dumps(data,separators=(',',':'),ensure_ascii=False))
-    shutil.copytree(full/'previews',out/'previews-all',dirs_exist_ok=True)
+    (out/'previews-all').mkdir(exist_ok=True)
+    for r in rows:
+        if not (r['partner'] and r['id'].endswith('_b')):
+            name=r['id'].removesuffix('_a')+'.bin'
+            shutil.copyfile(full/'poses'/name,out/'previews-all'/name)
     for f in ('catalog.csv','catalog.json'):
         shutil.copyfile(full/f,out/('full-'+f))
     for f in ('library.js','player.js','library.css'):

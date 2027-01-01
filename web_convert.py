@@ -2,8 +2,7 @@
 import base64,io,json,tempfile,zipfile
 from pathlib import Path
 import numpy as np
-import bvh,c3d,c3d2bvh
-from trial import PARENT,END,HEEL
+import bvh,c3d,c3d2bvh,body_web
 
 PLAIN={'Invalid or unsupported C3D data':'This file is damaged or is not a C3D marker file.',
        'Unknown layout. Supply a label map for gait, push or overarm.':'The marker names in this file are new to the converter. You can match them up below.'}
@@ -22,19 +21,16 @@ def preview(files):
     tracks=[]
     for text in files[:2]:
         m=bvh.read(io.StringIO(text))
-        a,r=m.position,m.rotation
-        pts=[a[k] for k in PARENT]+[a[k]+r[k]@v for k,v in END.items()]
-        pts+=[a[s+'Foot']+r[s+'Foot']@HEEL for s in ('Left','Right')]
-        tracks.append(np.stack(pts,axis=1))
+        tracks.append(body_web.track(m))
     step=int(np.ceil(1/m.dt/60-1e-6))
     n=min(map(len,tracks))
-    whole=np.stack([t[:n:step] for t in tracks],axis=1)
-    data=whole[:3600]
+    index=np.arange(0,n,step)
+    cut=3600*m.dt*step if len(index)>3600 else 0
+    index=index[:3600]
     # Kept near the middle, so a long walk never leaves the preview's range. The files are not moved.
-    data=data-data[0].mean(axis=(0,1))*[1,0,1]
-    data=np.clip(np.rint(data*1000),-32000,32000)
-    return dict(n=len(data),people=len(tracks),rate=1/m.dt/step,tip=list(PARENT).index('RightHand'),hit=0,pad=False,cut=3600*m.dt*step if len(whole)>3600 else 0,
-                data=base64.b64encode(data.astype('<i2').tobytes()).decode())
+    middle=np.mean([t[0,:3] for t in tracks],axis=0)/1000*[1,0,1]
+    return dict(n=len(index),people=len(tracks),rate=1/m.dt/step,tip=body_web.NAMES.index('RightHand'),hit=0,pad=False,cut=cut,
+                data=base64.b64encode(body_web.packed(tracks,index,middle)).decode())
 
 def run(data,name='motion',names=''):
     """Return (json text, zip bytes). A failure explains itself and lists the marker names in the file."""

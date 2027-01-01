@@ -4,23 +4,85 @@ const colors=[['#62676a','#302f30','#16181a'],['#ff9862','#e26433','#a93516']];
 const bones=[[0,1,.112],[1,2,.125],[2,3,.13],[6,14,.064],[9,17,.095],[3,4,.05],
  [4,21,.076],[6,7,.061],[7,8,.047],[8,22,.048],[9,10,.082],[10,11,.059],[11,12,.04],[26,23,.038],
  [14,15,.061],[15,16,.047],[16,24,.048],[17,18,.082],[18,19,.059],[19,20,.04],[27,25,.038]];
+let rig=null;const stride1=87;
+const bytes=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+fetch('body.json').then(r=>r.json()).then(r=>{rig=r;for(const s of all.values())draw(s)}).catch(()=>{});
 function loadPose(key,obj){
- const s=all.get(key),raw=atob(obj.data),v=new DataView(Uint8Array.from(raw,c=>c.charCodeAt(0)).buffer);
- const stride=84*(obj.people+Number(obj.pad));
- s.frames=Array.from({length:obj.n},(_,f)=>Array.from({length:stride/3},(_,j)=>[0,1,2].map(i=>v.getInt16(2*(f*stride+3*j+i),true)/1000)));
- s.meta=obj;s.t=s.small?obj.hit/(obj.n-1):0;
+ const s=all.get(key);s.data=new Int16Array(bytes(obj.data).buffer);s.padded=obj.pad?new Int16Array(bytes(obj.pad).buffer):null;
+ s.meta=obj;s.t=s.small?obj.hit/Math.max(1,obj.n-1):0;s.route=null;
  if(s.range)s.range.max=obj.n-1;
  draw(s);
 }
+// One person at a moment between two frames: the turn and place of every joint.
+function pose(s,who,frame){
+ const m=s.meta,i=Math.min(Math.floor(frame),m.n-1),k=Math.min(i+1,m.n-1),f=frame-i,d=s.data,a=(i*m.people+who)*stride1,b=(k*m.people+who)*stride1,R=[],P=[];
+ for(let j=0;j<21;j++){
+   const u=a+3+4*j,v=b+3+4*j;let x=d[u]*(1-f),y=d[u+1]*(1-f),z=d[u+2]*(1-f),w=d[u+3]*(1-f);
+   const g=(d[u]*d[v]+d[u+1]*d[v+1]+d[u+2]*d[v+2]+d[u+3]*d[v+3]<0?-1:1)*f;x+=d[v]*g;y+=d[v+1]*g;z+=d[v+2]*g;w+=d[v+3]*g;
+   const l=Math.hypot(x,y,z,w)||1;x/=l;y/=l;z/=l;w/=l;
+   R.push([1-2*(y*y+z*z),2*(x*y-z*w),2*(x*z+y*w),2*(x*y+z*w),1-2*(x*x+z*z),2*(y*z-x*w),2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)]);
+   const o=rig.offset[j],q=rig.parent[j];
+   if(q<0)P.push([0,1,2].map(c=>(d[a+c]*(1-f)+d[b+c]*f)/1000));
+   else{const r=R[q],e=P[q];P.push([0,1,2].map(c=>e[c]+r[3*c]*o[0]+r[3*c+1]*o[1]+r[3*c+2]*o[2]))}
+ }
+ const pts=P.concat(rig.ends.map(([j,o])=>[0,1,2].map(c=>P[j][c]+R[j][3*c]*o[0]+R[j][3*c+1]*o[1]+R[j][3*c+2]*o[2])));
+ return {R,P,pts};
+}
+// The mannequin, drawn by the graphics chip on one shared sheet and copied to each player.
+const skin=[[[.82,.805,.765],[.83,.31,.12]],[[.86,.36,.14],[.20,.20,.215]]];
+let gl,sheet,program,at={};
+function startGl(){
+ sheet=document.createElement('canvas');gl=sheet.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:true});
+ if(!gl||gl.getParameter(gl.MAX_VERTEX_UNIFORM_VECTORS)<72){gl=null;return}
+ const make=(type,src)=>{const x=gl.createShader(type);gl.shaderSource(x,src);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x));return x};
+ try{
+  program=gl.createProgram();
+  gl.attachShader(program,make(gl.VERTEX_SHADER,`attribute vec3 p,n;attribute vec4 j,w;uniform vec4 B[63];uniform vec3 C;uniform vec3 V;uniform vec3 S;varying vec3 N;
+vec3 move(float i,vec4 v){int k=int(i)*3;return vec3(dot(B[k],v),dot(B[k+1],v),dot(B[k+2],v));}
+void main(){vec4 a=vec4(p*3.2767,1.),b=vec4(n,0.);vec3 q=w.x*move(j.x,a)+w.y*move(j.y,a)+w.z*move(j.z,a)+w.w*move(j.w,a),k=w.x*move(j.x,b)+w.y*move(j.y,b)+w.z*move(j.z,b)+w.w*move(j.w,b);q/=w.x+w.y+w.z+w.w;
+float x=q.x-C.x,z=q.z-C.z,d=x*V.y-z*V.x;gl_Position=vec4((x*V.x+z*V.y)*V.z/S.x*2.,1.-(S.y*S.z-q.y*V.z+d*.15*V.z)/S.y*2.,-d*.05,1.);N=vec3(k.x*V.x+k.z*V.y,k.y,k.x*V.y-k.z*V.x);}`));
+  gl.attachShader(program,make(gl.FRAGMENT_SHADER,`precision mediump float;varying vec3 N;uniform vec3 K;
+void main(){vec3 n=normalize(N);float q=.47+.58*max(0.,dot(n,vec3(-.38,.72,.58)))+.10*max(0.,n.y)-.12*(1.-max(0.,n.z))+.15*pow(max(0.,dot(n,vec3(-.25,.45,.86))),24.);gl_FragColor=vec4(min(K*q,vec3(1.)),1.);}`));
+  gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error('link');
+ }catch(e){gl=null;return}
+ gl.useProgram(program);
+ const give=(name,data,size,type,norm)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);const l=gl.getAttribLocation(program,name);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,size,type,norm,0,0)};
+ give('p',bytes(rig.place),3,gl.SHORT,true);
+ // three signed bytes do not line up in every browser, so a fourth is added
+ const n3=new Int8Array(bytes(rig.normal).buffer),n4=new Int8Array(n3.length/3*4);for(let i=0;i<n3.length/3;i++)for(let c=0;c<3;c++)n4[4*i+c]=n3[3*i+c];
+ {const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,n4,gl.STATIC_DRAW);const l=gl.getAttribLocation(program,'n');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,3,gl.BYTE,true,4,0)}
+ give('j',bytes(rig.joint),4,gl.UNSIGNED_BYTE,false);give('w',bytes(rig.weight),4,gl.UNSIGNED_BYTE,true);
+ const f=new Uint16Array(bytes(rig.face).buffer);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,f,gl.STATIC_DRAW);at.count=f.length;
+ for(const k of ['B','C','V','S','K'])at[k]=gl.getUniformLocation(program,k);
+ gl.enable(gl.DEPTH_TEST);sheet.addEventListener('webglcontextlost',()=>{gl=null});
+}
+function bodies(g,people,center,sn,cs,scale,w,h,low,dpr){
+ if(gl===undefined)startGl();
+ if(!gl||gl.isContextLost())return false;
+ const W=Math.round(w*dpr),H=Math.round(h*dpr);
+ if(sheet.width<W||sheet.height<H){sheet.width=Math.max(sheet.width,W);sheet.height=Math.max(sheet.height,H)}
+ gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ gl.uniform3f(at.C,center[0],center[1],center[2]);gl.uniform3f(at.V,sn,cs,scale);gl.uniform3f(at.S,w,h,low);
+ for(const [who,p] of people){
+   const B=new Float32Array(252);
+   for(let j=0;j<21;j++)for(let c=0;c<3;c++){const r=p.R[j],e=rig.rest[j],o=12*j+4*c;B[o]=r[3*c];B[o+1]=r[3*c+1];B[o+2]=r[3*c+2];B[o+3]=p.P[j][c]-(r[3*c]*e[0]+r[3*c+1]*e[1]+r[3*c+2]*e[2])}
+   gl.uniform4fv(at.B,B);
+   gl.uniform3fv(at.K,skin[who][0]);gl.drawElements(gl.TRIANGLES,rig.first,gl.UNSIGNED_SHORT,0);
+   gl.uniform3fv(at.K,skin[who][1]);gl.drawElements(gl.TRIANGLES,at.count-rig.first,gl.UNSIGNED_SHORT,rig.first*2);
+ }
+ g.drawImage(sheet,0,sheet.height-H,W,H,0,0,w,h);
+ return true;
+}
 function draw(s){
- if(!s.frames)return;
+ if(!s.data||!rig)return;
  const c=s.canvas,g=c.getContext('2d'),dpr=Math.min(devicePixelRatio,2);
  const w=c.clientWidth,h=c.clientHeight;
  if(!w||!h)return;
  if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
  g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
- const m=s.meta,frame=s.t*(m.n-1),idx=Math.floor(frame),next=Math.min(idx+1,m.n-1);
- const pts=s.frames[idx].map((p,i)=>p.map((a,j)=>a+(s.frames[next][i][j]-a)*(frame-idx)));
+ const m=s.meta,frame=s.t*(m.n-1),idx=Math.floor(frame),two=m.people===2;
+ const moved=[pose(s,0,frame)];if(two)moved.push(pose(s,1,frame));
+ const pts=moved[0].pts.concat(two?moved[1].pts:[]);
  if(s.range){s.range.value=Math.round(frame);s.output.value=(frame/m.rate).toFixed(2)+' s'}
  const center=pts[0].map((v,i)=>m.people===2?(v+pts[28][i])*.5:v);
  const scale=Math.min(h*(s.small?.405:.397),w/(m.people===2?3.32:2.62)),sn=Math.sin(s.angle),cs=Math.cos(s.angle);
@@ -61,14 +123,15 @@ function draw(s){
    }
  }
  if(m.pad){
-    const [x,y]=project(pts[28]);g.fillStyle='#dc5929';g.beginPath();
+    const [x,y]=project([0,1,2].map(c=>s.padded[3*idx+c]/1000));g.fillStyle='#dc5929';g.beginPath();
     g.roundRect(x-.06*scale,y-.23*scale,.12*scale,.46*scale,6);g.fill();
  }
  if(s.trail&&s.who!==2){
-    const at=f=>project(s.frames[f][m.tip]);
+    s.route??=Array.from({length:m.n},(_,f)=>pose(s,0,f).pts[m.tip]);const at=f=>project(s.route[f]);
     for(let i=Math.max(1,idx-Math.round(m.rate*.42));i<=idx;i++)
       line(at(i-1),at(i),'rgba(226,80,24,'+Math.max(.05,1-(idx-i)/(m.rate*.42))+')',3);
  }
+ if(bodies(g,moved.map((p,i)=>[i,p]).filter(([i])=>!s.who||i===s.who-1),center,sn,cs,scale,w,h,s.small?.848:.825,dpr))return;
  list.sort(([a,b],[u,v])=>a[2]+b[2]-u[2]-v[2]);
  for(const [a,b,r,j] of list){
     const rad=r*scale,dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;
@@ -84,13 +147,13 @@ async function loadBin(s){
  const d=s.canvas.dataset,[n,hit,people]=d.meta.split(',').map(Number),asked=s.asked=(s.asked||0)+1;
  try{
    const r=await fetch(d.bin);if(!r.ok)throw 0;
-   const v=new Int16Array(await r.arrayBuffer()),stride=84*people;
+   const v=new Int16Array(await r.arrayBuffer());
    if(asked!==s.asked)return;
-   s.frames=Array.from({length:n},(_,f)=>Array.from({length:stride/3},(_,j)=>[0,1,2].map(i=>v[f*stride+3*j+i]/1000)));
+   s.data=v;s.padded=null;s.route=null;
    s.meta={n,hit,people,rate:12,tip:8,pad:false,real:true};s.t=s.small?hit/Math.max(1,n-1):0;
    if(s.range)s.range.max=n-1;
    draw(s);s.canvas.removeAttribute('title');
- }catch{if(asked===s.asked&&!s.small){s.frames=null;const g=s.canvas.getContext('2d');g.clearRect(0,0,s.canvas.width,s.canvas.height);s.canvas.title='The preview could not load. The downloads still work.'}}
+ }catch{if(asked===s.asked&&!s.small){s.data=null;const g=s.canvas.getContext('2d');g.clearRect(0,0,s.canvas.width,s.canvas.height);s.canvas.title='The preview could not load. The downloads still work.'}}
 }
 const observer=new IntersectionObserver(entries=>{
  for(const e of entries){

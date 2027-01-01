@@ -49,7 +49,7 @@
  let now;
  function take(k){
    const t=now.takes[k],[source,license,credit,method]=data.credits[now.credit],s=all.get('big');
-   clip(stage,t,'big');s.frames=null;s.meta=null;s.who=0;s.loading=true;loadBin(s);
+   clip(stage,t,'big');s.data=null;s.meta=null;s.who=0;s.loading=true;loadBin(s);
    box.querySelector('[data-tool=people]').hidden=t[5]<2;
    const rows=[['Body','Included'],['People',t[5]],['Length',t[1].toFixed(1)+' s'],['Frames a second',t[6]],['Repeats smoothly',t[9]?'Yes':'No'],['Travels',t[8]>=.3?t[8].toFixed(1)+' m':t[10]<.3?'Stays in place':'Returns to the start']];
    if(t[7]!==null)rows.push([t[5]===2?'Closest at':'Key moment',t[7].toFixed(2)+' s']);

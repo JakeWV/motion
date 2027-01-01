@@ -46,7 +46,7 @@ ALIASES={'fighting':'combat','blocks':'block','blocking':'block','blocked':'bloc
          'people':'person','fighters':'fighter','solo':'alone','synchronized':'synced','shove':'push',
          'boxing':'punch','karate':'martial','defense':'block','defence':'block','face':'head',
          'round':'roundhouse','reacts':'reaction','gait':'walk','dodges':'dodge','throws':'throw','throwing':'throw','steps':'step','spins':'spinning'}
-IGNORE=set('a an the and to at on in from by with of his her their for this i me show find can you give want need someone somebody person fighter character free commercial use motion motions animation animations animated game games film clip clips bvh file download doing who is does some please my'.split())
+IGNORE=set('a an the and to at on in from by with of his her their for this i me show find can you give want need someone somebody person fighter character free commercial use motion motions animation animations animated game games film clip clips bvh file download doing who is does some please my cycle cycles sequence mocap motion-capture'.split())
 
 
 def words(s):

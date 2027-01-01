@@ -21,7 +21,7 @@ assert (root/'player.js').read_bytes()==(source/'web/player.js').read_bytes()
 pages=list(root.glob('*.html'))
 full=json.loads((root/'library.json').read_text())['groups'] if (root/'library.json').exists() else []
 assert len({g[5] for g in full})==len(full)
-assert len(pages)==len(catalog)+4+(5+len(__import__('topics').PAGES)+len(full))*(root/'studied.html').exists()
+assert len(pages)==len(catalog)+4+(6+len(__import__('topics').PAGES)+len(full))*(root/'studied.html').exists()
 assert len(ElementTree.parse(root/'sitemap.xml').getroot())==len(pages)-(root/'404.html').exists()
 assert len(json.loads((root/'croissant.json').read_text())['distribution'])==len(catalog)+1
 
@@ -48,18 +48,19 @@ for path in pages:
     NOT_FOUND=path.stem=='404'
     Check().feed(text)
     if path.stem=='guide' and not (root/'studied.html').exists():continue
-    assert json.loads(re.search(r'ld\+json">(.*?)</script>',text)[1])['@type']==({'ai':'TechArticle','credits':'WebPage','404':'WebPage','about':'AboutPage','guide':'TechArticle','convert':'WebApplication'}|{t[0]:'CollectionPage' for t in __import__('topics').PAGES}).get(path.stem,'Dataset')
+    assert json.loads(re.search(r'ld\+json">(.*?)</script>',text)[1])['@type']==({'ai':'TechArticle','credits':'WebPage','404':'WebPage','all-moves':'CollectionPage','about':'AboutPage','guide':'TechArticle','convert':'WebApplication'}|{t[0]:'CollectionPage' for t in __import__('topics').PAGES}).get(path.stem,'Dataset')
 for path in (root/'previews').glob('*.js'):
     key,data=json.loads('['+path.read_text()[9:-2]+']')
     assert key==path.stem and 0<=data['hit']<data['n']
     if key.endswith('-small'):
         full=json.loads('['+(root/'previews'/(key[:-6]+'.js')).read_text()[9:-2]+']')[1]
         def poster(obj):
-            stride=168*(obj['people']+obj['pad'])
+            stride=174*obj['people']
             start=obj['hit']*stride
             return base64.b64decode(obj['data'])[start:start+stride]
         assert poster(full)==poster(data),key
-    assert len(base64.b64decode(data['data']))==168*data['n']*(data['people']+data['pad'])
+    assert len(base64.b64decode(data['data']))==174*data['n']*data['people']
+    assert not data['pad'] or len(base64.b64decode(data['pad']))==6*data['n']
 for path in (root/'packs').glob('*.zip'):
     with zipfile.ZipFile(path) as z:
         for name in z.namelist():
@@ -83,3 +84,25 @@ for row in catalog:
         assert (root/row['pad']['file']).is_file()
     assert row['credit'] in (root/row['credit_path']).read_text()
 print(len(pages),'pages validated')
+titles={}
+linked=set()
+for path in pages:
+    text=path.read_text()
+    title=re.search('<title>(.*?)</title>',text)[1]
+    about=re.search('name="description" content="(.*?)"',text)
+    if path.stem not in ('404',) and (root/'studied.html').exists():
+        titles.setdefault(title,[]).append(path.name)
+        assert about and 50<=len(__import__('html').unescape(about[1]))<=160,(path.name,about and len(about[1]))
+        linked|=set(re.findall(r'href="([^"#?:/]+\.html)',text))
+twice={k:v for k,v in titles.items() if len(v)>1}
+assert not twice,list(twice.items())[:3]
+if titles:
+    lost={p.name for p in pages}-linked-{'404.html'}
+    assert not lost,('no link leads to',sorted(lost)[:5])
+if os.environ.get('MOTION_FULL'):
+    import tags,find
+    rows=list(csv.DictReader(open(Path(os.environ['MOTION_FULL'])/'catalog.csv')))
+    find.FULL={r['id']:r for r in rows}
+    wrong=tags.problems(rows,lambda q:find.search_full(q,1))
+    assert not wrong,'\n'.join(wrong)
+    print('names, search words and',len(tags.EXPECT),'everyday searches are good')

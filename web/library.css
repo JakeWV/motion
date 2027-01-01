@@ -265,3 +265,7 @@ aside{margin-top:30px}
 .poses{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.poses img{width:100%;height:auto;background:white;border-radius:10px}
 .first-pack{border:1px solid var(--border);border-radius:14px;padding:20px 24px;margin:22px 0;background:white}.first-pack h2{margin-top:0}.first-pack p{margin:6px 0 14px}
 .first-pack .primary{display:inline-block;padding:11px 18px;color:white}.first-pack .primary small{display:inline;color:#d9d6cc;margin:0 4px;text-transform:none;letter-spacing:0}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:white;padding:10px 16px;border-radius:8px;z-index:9}.skip:focus{left:12px}
+main:focus{outline:none}
+.plain a,.names a:hover{text-decoration:underline;text-underline-offset:4px}
+.all .topics{border:0;margin:0;padding:0}
