@@ -58,6 +58,7 @@
    const gets=el('gets'),end=data.base.startsWith('http')?'?download=true':'',pair=t[0].replace(/_a$/,'');gets.replaceChildren();
    const add=(text,href)=>{const a=document.createElement('a');a.href=data.base+href+end;a.download='';a.textContent=text+' ↓';if(!gets.children.length)a.className='primary';gets.append(a)};
    add(t[5]===2?'GLB with both bodies':'GLB with body','glb-body/'+(t[5]===2?pair:t[0])+'.glb');
+   add(t[5]===2?'FBX with both bodies':'FBX with body','fbx-body/'+(t[5]===2?pair:t[0])+'.fbx');
    for(const f of ['fbx','bvh','glb','vrma'])(t[5]===2?[pair+'_a',pair+'_b']:[t[0]]).forEach((n,i)=>add(f.toUpperCase()+(t[5]===2?' '+'AB'[i]:''),f+'/'+n+'.'+f));
    el('move-credit').textContent=credit;
    el('move-page').href=now.page+'.html#'+t[0].split('/').pop();

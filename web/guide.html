@@ -3,7 +3,7 @@
 <title>Import a motion · Project Motion</title>
 <style>
 body{max-width:72ch;margin:4vh auto;padding:0 5vw;background:#faf9f5;color:#20211f;font:17px/1.5 system-ui}
-h1,h2{letter-spacing:-.04em;line-height:1.1}h2,header{color:#ac3914}header{font-weight:bold}
+a{color:#ad3b13}h1,h2{letter-spacing:-.04em;line-height:1.1}h2,header{color:#ac3914}header{font-weight:bold}
 pre{background:#eeeae0;border-radius:10px;padding:14px 16px;overflow-x:auto;font:13px/1.5 ui-monospace,monospace;tab-size:4}h3{margin:18px 0 6px;font-size:16px}table{border-collapse:collapse;width:100%}th{text-align:left;font-weight:500}th,td{padding:6px 14px 6px 0;border-bottom:1px solid #d7d5cd;vertical-align:top}
 @media print{body{font-size:11pt;padding:0;margin:auto;background:white}h2{margin-bottom:0}}
 </style></head>
@@ -26,6 +26,13 @@ WHICH<p>All of them hold the same motion, frame for frame.</p>
 <p>These steps come from the engines' usual workflow. Tell us what you had to change.</p>
 <p><b>Unity</b> · Drop the FBX into Assets. In Rig choose Humanoid, create the Avatar and check the bone mapping. Preview the clip and add it to an Animator Controller.</p>
 <p><b>Unreal</b> · Import the FBX with Skeletal Mesh and Import Animations on. Leave Skeleton empty for the first file. Use an IK Retargeter to move it to your character.</p>
+<h2 id="draw">2D animators: draw over a move</h2>
+<p><b>Any program that opens pictures · tested in Blender.</b> Our <a href="draw_over.py" download>picture maker ↓</a> turns a move into numbered PNG pictures, 24 a second, with a clear background, from the front, three-quarter and side.</p>
+<ol><li>Download a GLB with body and the picture maker.</li><li>In the free Blender 4.2 or later, open the Scripting tab, open draw_over.py, put your file's name in the line MOVE, choose a folder in OUTPUT, and press Run.</li><li>Import the pictures as a reference layer and draw on top.</li></ol>
+<p><b>Toon Boom Harmony, pictures.</b> File → Import → Images, Browse, select them all. Choose Create Single Layer Named and Keep As Original Bitmap.</p>
+<p><b>Toon Boom Harmony Premium, real 3D.</b> Use the FBX with body. These steps come from Toon Boom's own documentation. We have not tried them.</p>
+<ol><li>File → Import → 3D Models, Browse. Leave Convert to 2D off.</li><li>The model stands still at first. Select the frames in the Timeline, then Animation → Cell → Set 3D Animation Timing, pick the animation and apply.</li><li>Turn on 3D for the layer to move and scale it. If the size is off, look at Use File Units in the layer's properties. If the speed is off, set 3D Interpreted Framerate there to the move's frames a second, shown beside each move.</li></ol>
+<p><b>Others.</b> Krita: File → Import Animation Frames. OpenToonz reads picture sequences. Clip Studio Paint opens FBX and GLB as 3D models, and a BVH as a row of poses to choose from. This too is from their documentation.</p>
 <h2>Code to copy · tested</h2>
 <p>Each one loads a GLB with body and plays it. Put your file's name in place of your-move.glb.</p>
 <h3>three.js 0.180</h3><pre>import * as THREE from &#x27;three&#x27;;

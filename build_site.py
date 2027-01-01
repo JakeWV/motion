@@ -150,6 +150,7 @@ def build_convert():
         for f in ['web_convert.py','c3d2bvh.py','c3d.py','pairs.py','trial.py','bvh.py','LICENSE']:
             z.write(root/f,f)
     shutil.copyfile(root/'web/convert.js',out/'convert.js')
+    shutil.copyfile(root/'tools/draw_over.py',out/'draw_over.py')
     (out/'convert-worker.js').write_text((root/'web/convert-worker.js').read_text().replace('ENGINE_NUMPY',wheel.name))
     page('convert','Convert C3D to BVH',(root/'web/convert.html').read_text().replace('PLAYER',player('result')),
          {'@context':'https://schema.org','@type':'WebApplication','name':'C3D to BVH converter','applicationCategory':'MultimediaApplication',
@@ -169,6 +170,7 @@ def build_full():
     build_downloads(Path(full))
     build_credits(Path(full))
     shutil.copytree(Path(full)/'character',out/'character',dirs_exist_ok=True)
+    (out/'character/CREDITS.txt').write_text('Mannequin: body by Quaternius (https://quaternius.com), CC0, reshaped to fit the Project Motion skeleton by Jake Vallens.\nWalk: Universal Animation Library by Quaternius, CC0.\nKick: Kyokushin karate motion capture by Agnieszka Szczęsna, Monika Błaszczyszyn and Magdalena Pawlyta, CC0, https://doi.org/10.6084/m9.figshare.c.4981073.\n')
     shutil.copyfile(root/'web/cover.jpg',out/'cover.jpg')
     stage=player('big').replace('data-key="big"','data-key="big" data-bin="" data-meta="1,0,1"')
     hero='<noscript><img width="100%" alt="Pair 07, from stance through a high kick and recovery" src="karate.png"><p>The library needs scripts. The <a href="full-catalog.csv">catalog</a> lists every move.</p></noscript>'+player('pair-07',True)
@@ -275,7 +277,7 @@ def build_moves(index,topics,by):
         rows=''
         for k,t in enumerate(takes):
             stem=re.sub('_a$','',t[0]) if two else t[0]
-            files=[('With body',f'glb-body/{stem}.glb')]
+            files=[('GLB with body',f'glb-body/{stem}.glb'),('FBX with body',f'fbx-body/{stem}.fbx')]
             for f in ('fbx','bvh','glb','vrma'):
                 files+=[(f.upper()+(' '+w.upper() if two else ''),f'{f}/{stem}{"_"+w if two else ""}.{f}') for w in (('a','b') if two else ('',))]
             links=' '.join(f'<a href="{at}{f}{GET}" download>{label}</a>' for label,f in files)
