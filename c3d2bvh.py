@@ -360,6 +360,22 @@ def follow_fast_toes(a,r,q,hz):
         reach(a,r,chain,a[toe]+delta*weight[:,None],weight>0)
 
 
+def level_head(r):
+    """A head band often sits tipped back, and the head with it. People look ahead on average, so take out a constant backward tilt.
+
+    Only a tilt of more than 8 degrees in upright moments counts. Returns the degrees turned."""
+    upright=r['Chest'][:,2,1]>.94
+    if upright.sum()<10:
+        return 0
+    tilt=float(np.degrees(np.median(np.arcsin(np.clip(r['Head'][upright,2,2],-1,1)))))
+    if tilt<8:
+        return 0
+    turn=min(tilt+2,35)
+    c,s=np.cos(np.radians(turn)),np.sin(np.radians(turn))
+    r['Head']=r['Head']@np.array([[1,0,0],[0,c,-s],[0,s,c]])
+    return round(turn)
+
+
 def fit(raw,layout,hz,standard=False):
     p,obs,log=clean(raw,layout,hz)
     if layout=='gait':
@@ -416,6 +432,7 @@ def fit(raw,layout,hz,standard=False):
     a,r=pose(target,seed,offsets)
     if layout=='gait' and not standard:
         follow_fast_toes(a,r,q,hz)
+    log['head_turned']=level_head(r)
     log['marker95']=round(float(np.percentile(np.concatenate(err),95)*100),2)
     log['joint95']=round(float(np.percentile([length(a[k]-q[k]) for k in q],95)*100),2)
     log['loss']=round(100*log['missing']/(len(a['Hips'])*len(keys(layout))),3)

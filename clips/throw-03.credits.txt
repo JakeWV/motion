@@ -4,6 +4,6 @@ Overarm Throwing Practice, CC0. Mapped and tagged by Jake Vallens.
 Overarm Throwing Practice · Figshare
 https://creativecommons.org/publicdomain/zero/1.0/
 
-S6_DP_05_O.c3d. Inferred joints and aligned peak hand travel to +Z. Mapped to the shared skeleton and adjusted foot contacts.
+S6_DP_05_O.c3d. Inferred joints and aligned peak hand travel to +Z. Mapped to the shared skeleton and adjusted foot contacts. Head levelled by a constant 18 degrees: the head band sat tipped back.
 
 Project Motion · Jake Vallens

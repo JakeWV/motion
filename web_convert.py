@@ -55,8 +55,8 @@ def run(data,name='motion',names=''):
         for k,v in text.items():
             z.writestr(f'{stem}-{k}.bvh',v)
         z.writestr('README.txt',NOTE+'person: the performer\'s own bone lengths\nstandard: the shared Project Motion skeleton\n'
-                   +'\n'.join(f"{r['output']}: {r['quality']}. {r['reason']}" for r in rows)+'\n')
-    keep=['output','layout','fps','frames','quality','reason']
+                   +'\n'.join(f"{r['output']}: {r['quality']}. {r['reason']}"+(f". Head band sat tipped back, head levelled by {r['head_turned']} degrees" if r['head_turned'] else '') for r in rows)+'\n')
+    keep=['output','layout','fps','frames','quality','reason','head_turned']
     groups=len({l.rpartition(':')[0] for l in labels if ':' in l}) if any(':' in l for l in labels) else 1
     result=dict(ok=True,name=stem,groups=max(groups,len(rows)//2),rows=[{k:(v.item() if hasattr(v,'item') else v) for k,v in r.items() if k in keep} for r in rows],
                 files=text,preview=preview([v for k,v in text.items() if k.startswith('standard')]))

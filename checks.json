@@ -1328,7 +1328,7 @@
     "minimum_y": -5.0306115999716e-10
   },
   "recover-l-90-1": {
-    "max_second_difference_cm": 0.6217,
+    "max_second_difference_cm": 0.8336,
     "frames": 456,
     "fps": 200.0,
     "minimum_y": -5.013366522966749e-10

@@ -55,7 +55,7 @@ function show({json,bytes}){
    const li=document.createElement('li'),b=document.createElement('button'),p=document.createElement('p');
    b.textContent=`${r.name}-${row.output}.bvh ↓`;
    b.onclick=()=>save(new Blob([r.files[row.output]],{type:'text/plain'}),`${r.name}-${row.output}.bvh`);
-   p.textContent=(row.output.startsWith('standard')?'Moved onto the shared skeleton, so reach and steps differ a little. ':'The performer’s own proportions. ')+'Fit to the dots: '+({checked:'good.',usable:'usable, ',rough:'rough, look it over, '}[row.quality])+(row.quality==='checked'?'':plain(row.reason)+'.');
+   p.textContent=(row.output.startsWith('standard')?'Moved onto the shared skeleton, so reach and steps differ a little. ':'The performer’s own proportions. ')+'Fit to the dots: '+({checked:'good.',usable:'usable, ',rough:'rough, look it over, '}[row.quality])+(row.quality==='checked'?'':plain(row.reason)+'.')+(row.head_turned?` The head band sat tipped back, so the head was levelled by ${row.head_turned}°.`:'');
    li.append(b,p);list.append(li);
  }
  at('result').hidden=false;

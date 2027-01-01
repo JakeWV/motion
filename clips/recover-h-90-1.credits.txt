@@ -4,6 +4,6 @@ Recorded by DeCIMo (Thomas Chatagnon), CC BY 4.0. Mapped, cleaned and tagged by 
 https://doi.org/10.5281/zenodo.10512652
 https://creativecommons.org/licenses/by/4.0/
 
-PH90_2.c3d. Frames 550–1042 from zero. Inferred joints and excluded the pole. Mapped to the shared skeleton and adjusted foot contacts.
+PH90_2.c3d. Frames 550–1042 from zero. Inferred joints and excluded the pole. Mapped to the shared skeleton and adjusted foot contacts. Head levelled by a constant 15 degrees: the head band sat tipped back.
 
 Project Motion · Jake Vallens
