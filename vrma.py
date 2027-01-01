@@ -29,7 +29,7 @@ def quaternion(m):
 
 def convert(source,out,credit=''):
     """Every frame of the source is kept, so a frame number means the same in all formats."""
-    with source.open() as stream:
+    with source.open(encoding='utf-8') as stream:
         m=bvh.read(stream)
     names=list(m.parent)
     children={k:[names.index(c) for c in names if m.parent[c]==k] for k in names}

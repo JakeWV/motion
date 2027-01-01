@@ -53,7 +53,7 @@ def run(item):
 def report(data,output):
     rows=[(t,rs) for t,rs,_ in data]
     if output:
-        with open(output,'x') as stream:
+        with open(output,'x',encoding='utf-8') as stream:
             table=csv.writer(stream,lineterminator='\n')
             table.writerow(['trial','quality','reason','max_joint_p95_cm','max_speed_change_pct',
                             'nearest_segment','method','source','license'])

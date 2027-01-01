@@ -38,10 +38,10 @@ def run(data,name='motion',names=''):
     stem=''.join(c if c.isalnum() or c in '-_' else '-' for c in Path(name).stem)[:60] or 'motion'
     labels=[]
     try:
-        labels=c3d.read(data)[0]
+        labels=c3d.read(data,labels_only=True)[0]
         with tempfile.TemporaryDirectory() as folder:
             rows=c3d2bvh.convert(data,Path(folder)/'out',aliases(names))
-            text={r['output']:(Path(folder)/'out'/(r['output']+'.bvh')).read_text() for r in rows}
+            text={r['output']:(Path(folder)/'out'/(r['output']+'.bvh')).read_text(encoding='utf-8') for r in rows}
     except (ValueError,OSError,KeyError,IndexError) as e:
         return json.dumps(dict(ok=False,error=PLAIN.get(str(e),str(e)) or type(e).__name__,
                                labels=sorted({l.rpartition(':')[2] for l in labels})[:300],

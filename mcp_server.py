@@ -50,7 +50,8 @@ def dispatch(msg):
 
 
 if __name__=='__main__':
-    for line in sys.stdin:
+    # Bytes, not text: requests are UTF-8 on every system, whatever the computer's own code page is.
+    for line in sys.stdin.buffer:
         try:reply=dispatch(json.loads(line))
         except ValueError:reply=dict(jsonrpc='2.0',id=None,error=dict(code=-32700,message='Parse error'))
         if reply:print(json.dumps(reply),flush=True)

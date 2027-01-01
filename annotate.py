@@ -79,7 +79,7 @@ def describe(d):
     ids=[name+'_a',name+'_b'] if pair else [name]
     poses=[]
     for ident in ids:
-        with open('clips/'+ident+'.bvh') as stream:
+        with open('clips/'+ident+'.bvh',encoding='utf-8') as stream:
             m=bvh.read(stream)
         poses.append((m.position,m.rotation))
     h=d['hz']
@@ -215,16 +215,16 @@ def describe(d):
         if pair:row.update(recorded_gap_cm=round(d['recorded']*100,2),standard_gap_cm=round(d['standard']*100,2))
         rows.append(row)
         Path('clips/'+ident+'.credits.txt').write_text('Project Motion · Jake Vallens\n'+CREDIT+'\n'+changes+'\n'+
-            ('Play with '+ids[1-j]+' from the same origin.\n' if pair else ''))
+            ('Play with '+ids[1-j]+' from the same origin.\n' if pair else ''),encoding='utf-8')
     return rows,note
 
 
 def build(selection):
     used.clear()
-    with open('catalog.csv') as f:
+    with open('catalog.csv',encoding='utf-8') as f:
         records=[r for r in csv.DictReader(f) if r['source']!='Kyokushin']
     notes_path=Path('motion-notes.json')
-    previous=json.loads(notes_path.read_text()) if notes_path.exists() else {}
+    previous=json.loads(notes_path.read_text(encoding='utf-8')) if notes_path.exists() else {}
     notes={r['id']:previous[r['id']] for r in records if r['id'] in previous}
     for d in selection:
         rows,note=describe(d)
@@ -234,8 +234,8 @@ def build(selection):
         others=[x for x in selection if x['id']!=d['id'] and x['id'].split('-')[0]==d['id'].split('-')[0]]
         note['similar']=['clips/'+x['id']+('_a' if x['id'].startswith('pair-') else '')+'.bvh' for x in sorted(others,key=difference)[:3]]
         notes[d['id']]=note
-    Path('motion-notes.json').write_text(json.dumps(notes,indent=2,ensure_ascii=False)+'\n')
-    with open('catalog.csv','w') as f:
+    Path('motion-notes.json').write_text(json.dumps(notes,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+    with open('catalog.csv','w',encoding='utf-8') as f:
         fields=list(dict.fromkeys(k for r in records for k in r))
         table=csv.DictWriter(f,fieldnames=fields,lineterminator='\n')
         table.writeheader()
@@ -243,4 +243,4 @@ def build(selection):
 
 
 if __name__=='__main__':
-    build(sum([json.loads(Path(p).read_text()) for p in sys.argv[1:]],[]))
+    build(sum([json.loads(Path(p).read_text(encoding='utf-8')) for p in sys.argv[1:]],[]))

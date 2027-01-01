@@ -25,14 +25,14 @@ def main():
         env = dict(os.environ, MOTION_OUTPUT=str(output))
         run('test_c3d.py')
         run('test_conversion.py')
-        with (stage/'checks.json').open('w') as report:
+        with (stage/'checks.json').open('w',encoding='utf-8') as report:
             run('check.py', stdout=report)
-        results = json.loads((stage/'checks.json').read_text())
-        with (ROOT/'catalog.csv').open() as f:
+        results = json.loads((stage/'checks.json').read_text(encoding='utf-8'))
+        with (ROOT/'catalog.csv').open(encoding='utf-8') as f:
             rows = list(csv.DictReader(f))
         if set(results) != {row['id'] for row in rows}:
             raise ValueError('Check results do not cover the catalog')
-        (stage/'catalog.json').write_text(json.dumps(rows, ensure_ascii=False, indent=2)+'\n')
+        (stage/'catalog.json').write_text(json.dumps(rows, ensure_ascii=False, indent=2)+'\n',encoding='utf-8')
         run('test_find.py')
         run('build_site.py', env=env)
         run('test_site.py', env=env)

@@ -2,6 +2,8 @@
 from pathlib import Path
 import numpy as np
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bvh import read, turn, write
 from trial import HERE, PARENT, OFFSET, END, HEEL, TOE, Y, frame, length, unit, fit
 
@@ -72,7 +74,7 @@ def errors(delta):
 def assess(markers, q, hz, file):
     # Estimate rigid marker offsets on an initial standing window only.
     # Evaluate them on the rest of the sequence, including the push.
-    with file.open() as f:
+    with file.open(encoding='utf-8') as f:
         motion = read(f)
     p, rot = motion.position, motion.rotation
     rest = int(.5*hz)
@@ -127,5 +129,5 @@ if __name__ == '__main__':
     file = HERE/'clips'/'push.bvh'
     write(file, PARENT, OFFSET, END, pos['Hips'], rot, fps=fps)
     report = assess(markers, q, fps, file)
-    (HERE/'marker-errors.json').write_text(json.dumps(report, indent=2)+'\n')
+    (HERE/'marker-errors.json').write_text(json.dumps(report, indent=2)+'\n',encoding='utf-8')
     print(report['rigid_markers_after_calibration'], report['joint_proxy_all_frames'])

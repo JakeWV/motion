@@ -1,10 +1,19 @@
 """Build the page for the full library. python3 -I build_library.py full_folder site [base address of the files]"""
-import csv,json,re,shutil,sys
+import csv,hashlib,json,re,shutil,sys
 from pathlib import Path
 from collections import OrderedDict
 root=Path(__file__).resolve().parent
 sys.path.insert(0,str(root))
 from find import ALIASES,IGNORE
+import body_web
+
+
+def trail(name):
+    """The joint whose path the viewer can show: the foot of a kick, otherwise a hand."""
+    low=name.lower().split(', opponent')[0]
+    side='Left' if re.search(r'\bleft\b',low) and not re.search(r'\bright\b',low) else 'Right'
+    return body_web.NAMES.index(side+('Foot' if re.search(r'\b(kick|knee|roundhouse|soccer)',low) else 'Hand'))
+
 
 FIRST=['Right high roundhouse kick, opponent answers with arm guard','Run','Back flip','Dance, loop','Overarm throw','Zombie walk forward, loop','Jump kick','Salsa dance','Sprint, loop','Sword regular combo','Jog to flip','Carry a heavy box',
        'Basketball - dribble, shoot','Roll','Old Man Walk','Climb ladder','High Five','Bow shoot','Strong push to the left, regaining balance','Lift a heavy box together','Moonwalk','Pick up kneeling','Right high spinning back kick in the air','Drunk Walk']
@@ -15,8 +24,8 @@ def slug(text):
 
 
 def build(full,out,base='full/'):
-    previews=json.loads((full/'previews.json').read_text())
-    with (full/'catalog.csv').open() as f:
+    previews=json.loads((full/'previews.json').read_text(encoding='utf-8'))
+    with (full/'catalog.csv').open(encoding='utf-8') as f:
         rows=list(csv.DictReader(f))
     have={r['id'] for r in rows}
     credits,groups=[],OrderedDict()
@@ -49,10 +58,17 @@ def build(full,out,base='full/'):
         named.setdefault(name.lower(),g['page'])
     featured=[named[n.lower()] for n in FIRST if n.lower() in named]
     print('first screen',len(featured),'of',len(FIRST),[n for n in FIRST if n.lower() not in named])
-    data=dict(featured=featured,base=base,credits=credits,aliases=ALIASES,ignore=sorted(IGNORE),
-              groups=[[name,g['kind'],c,' '.join(sorted(g['words']-set(re.findall('[a-z0-9]+',name.lower())))),g['takes'],g['page'],g['note']]
+    # Movement and pictures keep their names when they change, so their address carries a version.
+    made=hashlib.md5()
+    for r in rows:
+        if not (r['partner'] and r['id'].endswith('_b')):
+            key=r['id'].removesuffix('_a')
+            for p in (full/'poses'/(key+'.bin'),full/'thumbs'/(key+'.webp')):
+                made.update(p.read_bytes())
+    data=dict(v=made.hexdigest()[:8],featured=featured,base=base,credits=credits,aliases=ALIASES,ignore=sorted(IGNORE),
+              groups=[[name,g['kind'],c,' '.join(sorted(g['words']-set(re.findall('[a-z0-9]+',name.lower())))),g['takes'],g['page'],g['note'],trail(name)]
                       for (name,c),g in groups.items()])
-    (out/'library.json').write_text(json.dumps(data,separators=(',',':'),ensure_ascii=False))
+    (out/'library.json').write_text(json.dumps(data,separators=(',',':'),ensure_ascii=False),encoding='utf-8')
     (out/'poses').mkdir(exist_ok=True)
     for r in rows:
         if not (r['partner'] and r['id'].endswith('_b')):
@@ -67,10 +83,10 @@ def build(full,out,base='full/'):
     seconds=sum(float(r['seconds']) for r in rows)
     options=''.join(f'<option value="{k}">{k.capitalize()} ({n:,})</option>' for k,n in sorted(kinds.items(),key=lambda x:-x[1]) if k!='other')+f'<option value="other">Other ({kinds.get("other",0):,})</option>'
     sources=''.join(f'<option value="{i}">{c[0]} · {c[1].split(":")[0]}</option>' for i,c in enumerate(credits))
-    html=(root/'web/library.html').read_text()
+    html=(root/'web/library.html').read_text(encoding='utf-8')
     for k,v in dict(MOVES=f'{moves:,}',FILES=f'{len(rows):,}',HOURS=f'{seconds/3600:.0f}',KINDS=options,SOURCES=sources).items():
         html=html.replace('{'+k+'}',v)
-    (out/'library-body.html').write_text(html)
+    (out/'library-body.html').write_text(html,encoding='utf-8')
     print(len(data['groups']),'cards,',moves,'moves,',(out/'library.json').stat().st_size//1024,'KB index')
     return html
 

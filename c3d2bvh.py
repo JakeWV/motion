@@ -476,7 +476,7 @@ def alignment(p,layout):
 
 def paired(people,person,hz,details=None):
     from pairs import detect,adjust_pair,standard_pose,floor_pose
-    standard=[standard_pose(f,p) for f,(_,p) in zip(person,people)]
+    standard=[standard_pose(f,p,hz) for f,(_,p) in zip(person,people)]
     for pose in standard:
         floor_pose(pose)
     hit=detect(people,person,hz)
@@ -504,7 +504,7 @@ def convert(data,out,aliases=None,cut=False):
     else:
         # Bone lengths differ from the performer's, so carry the pose and grade the performer's own fit.
         from pairs import standard_pose,floor_pose
-        standard=[standard_pose(f,p) for f,(_,p) in zip(person,people)]
+        standard=[standard_pose(f,p,hz) for f,(_,p) in zip(person,people)]
         for pose in standard:
             floor_pose(pose)
     if cut:
@@ -537,7 +537,7 @@ def main():
     args=parser.parse_args()
     aliases={}
     if args.map:
-        for line in args.map.read_text().splitlines():
+        for line in args.map.read_text(encoding='utf-8').splitlines():
             if line.strip():
                 a,b=line.upper().split()
                 aliases[a]=b
@@ -555,7 +555,7 @@ def main():
         for row in result:
             rows.append(dict(trial=i,**row))
             print(i,row['quality'],row['reason'])
-    with (args.out/'catalog.csv').open('w') as f:
+    with (args.out/'catalog.csv').open('w',encoding='utf-8') as f:
         table=csv.DictWriter(f,fieldnames=list(dict.fromkeys(k for row in rows for k in row)))
         table.writeheader()
         table.writerows(rows)

@@ -15,9 +15,9 @@ scene.render.fps = 60
 scene.render.fps_base = 1
 to_source = axis_conversion(from_forward='Z', from_up='Y').to_4x4().inverted()
 
-for name in (HERE/'starter.txt').read_text().split()+['push']:
+for name in (HERE/'starter.txt').read_text(encoding='utf-8').split()+['push']:
     path = HERE/'clips'/f'{name}.bvh'
-    with path.open() as stream:
+    with path.open(encoding='utf-8') as stream:
         data = bvh.read(stream)
     scene.render.fps = round(1/data.dt)
     scene.render.fps_base = scene.render.fps*data.dt

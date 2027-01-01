@@ -114,10 +114,10 @@ Frame Time: 0.033333333333
     by_id = {row['id']: row for row in records}
     require(len(by_id) == len(records) and {'walk','cross','push'} <= by_id.keys(), 'Missing or duplicate clips')
     result = {}
-    notes=json.loads((HERE/'motion-notes.json').read_text())
+    notes=json.loads((HERE/'motion-notes.json').read_text(encoding='utf-8'))
     for row in records:
         name = row['id']
-        text = (HERE/'clips'/f'{name}.credits.txt').read_text()
+        text = (HERE/'clips'/f'{name}.credits.txt').read_text(encoding='utf-8')
         require('Project Motion' in text and row['credit'] in text, 'Inconsistent credit')
         if name not in ('walk','cross','push'):
             if row['partner']:
@@ -131,7 +131,7 @@ Frame Time: 0.033333333333
                 require(0<=note['poster']<note['frames'] and note['poster'] in note['timeline'].values(),
                         'Invalid poster for '+name)
             require(all((HERE/p).is_file() for p in note['similar']), 'Missing similar clip')
-            with (HERE/'clips'/f'{name}.bvh').open() as stream:
+            with (HERE/'clips'/f'{name}.bvh').open(encoding='utf-8') as stream:
                 clip=bvh.read(stream)
             require(clip.parent==PARENT and clip.end.keys()==END.keys(), 'Clip hierarchy')
             for k in PARENT:

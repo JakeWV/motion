@@ -1,13 +1,13 @@
 {
   "title": "Project Motion: free human motion on one skeleton",
   "upload_type": "dataset",
-  "description": "<p>Human motion recordings and hand-made animation from many free sources, mapped to one 21-joint skeleton, named, tagged and checked, with the tools that did it. This record holds the tools, the catalog and the studied clips. Each recording keeps its own license and credit, listed in the catalog and in library/CREDITS.md.</p>",
+  "description": "<p>Human motion recordings and hand-made animation from ten free sources, mapped to one 21-joint skeleton, named, tagged and checked, with the C3D converter and the search tools. Each recording keeps its own license and credit, listed in the catalog and in library/CREDITS.md.</p>",
   "creators": [
     {
       "name": "Vallens, Jake"
     }
   ],
-  "license": "cc-by-4.0",
+  "license": "other-at",
   "access_right": "open",
   "keywords": [
     "motion capture",
@@ -20,6 +20,6 @@
     "text-to-motion",
     "game development"
   ],
-  "notes": "The mapping, names and tags are CC BY 4.0. The tools are MIT. Recordings keep the license of their source.",
+  "notes": "There is no single license for this record. Each recording keeps the license of its source: CC0, CC BY 3.0, CC BY 4.0, Apache 2.0, or the CMU terms, under which the data may be used in commercial products but not resold by itself, even converted. The mapping, names and tags are CC BY 4.0, Jake Vallens. The tools are MIT.",
   "version": "1.0.0"
 }

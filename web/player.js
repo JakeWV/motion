@@ -151,20 +151,20 @@ function draw(s){
 }
 // Full library previews: plain signed millimeters, 12 frames a second.
 async function loadBin(s){
- const d=s.canvas.dataset,[n,hit,people]=d.meta.split(',').map(Number),asked=s.asked=(s.asked||0)+1;
+ const d=s.canvas.dataset,[n,hit,people,tip]=d.meta.split(',').map(Number),asked=s.asked=(s.asked||0)+1;
  try{
    const r=await fetch(d.bin);if(!r.ok)throw 0;
    const v=new Int16Array(await r.arrayBuffer());
    if(asked!==s.asked)return;
    s.data=v;s.padded=null;s.route=null;
-   s.meta={n,hit,people,rate:12,tip:8,pad:false,real:true};s.t=s.small?hit/Math.max(1,n-1):0;
+   s.meta={n,hit,people,rate:12,tip,pad:false,real:true};s.t=s.small?hit/Math.max(1,n-1):0;
    if(s.range)s.range.max=n-1;
    draw(s);s.canvas.removeAttribute('title');
  }catch{if(asked===s.asked&&!s.small){s.data=null;const g=s.canvas.getContext('2d');g.clearRect(0,0,s.canvas.width,s.canvas.height);s.canvas.title='The preview could not load. The downloads still work.'}}
 }
 const observer=new IntersectionObserver(entries=>{
  for(const e of entries){
-    const key=e.target.dataset.key,s=all.get(key);s.visible=e.isIntersecting;
+    const key=e.target.dataset.key,s=all.get(key);if(!s||s.canvas!==e.target)continue;s.visible=e.isIntersecting;
     if(s.visible&&!s.loading&&e.target.dataset.bin){s.loading=true;loadBin(s)}
     if(s.visible&&!s.loading){
       s.loading=true;const script=document.createElement('script');script.src='studied/'+key+'.js';document.head.append(script);
@@ -175,9 +175,11 @@ function mount(canvas){
  const key=canvas.dataset.key,small=key.endsWith('-small'),box=canvas.parentElement;
  const s={canvas,small,visible:false,angle:small?.24:.32,play:!reduced,turn:!small&&!reduced,grid:true,who:0,t:0,last:0};
  all.set(key,s);observer.observe(canvas);
- new ResizeObserver(()=>draw(s)).observe(canvas);
+ s.sizes=new ResizeObserver(()=>draw(s));s.sizes.observe(canvas);
  if(small){
     s.play=false;
+    // The library puts this canvas in and takes it out itself.
+    if('managed' in canvas.dataset)return s;
     let tapped=false;
     function preview(on){
        s.play=on;
@@ -225,7 +227,7 @@ function mount(canvas){
  return s;
 }
 for(const canvas of document.querySelectorAll('canvas[data-key]'))mount(canvas);
-function unmount(canvas){observer.unobserve(canvas);all.delete(canvas.dataset.key)}
+function unmount(canvas){observer.unobserve(canvas);const s=all.get(canvas.dataset.key);if(s?.canvas===canvas){s.sizes.disconnect();all.delete(canvas.dataset.key)}}
 let last=0;
 function tick(now){
  const dt=Math.min(.08,(now-last)/1000);last=now;

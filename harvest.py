@@ -138,7 +138,7 @@ def process(item):
         if not markers:return dict(trial=index,tech=tech,cuts=[])
         pad=np.mean(markers,axis=0)
     persons=[fit(p,k,h) for k,p in pp]
-    std=[standard_pose(f,p) for f,(_,p) in zip(persons,pp)]
+    std=[standard_pose(f,p,h) for f,(_,p) in zip(persons,pp)]
     cuts=events(pp,persons,h,tech,pad)
     for j,d in enumerate(cuts):
         t=d['frame']
@@ -177,6 +177,6 @@ if __name__=='__main__':
     else:
         with zipfile.ZipFile(path) as z:
             names=sorted(n for n in z.namelist() if re.search(r'-S0[2-5]-E'+mode+r'-T\d+\.c3d$',n,re.I) and '__MACOSX' not in n)
-    with mp.get_context('fork').Pool(4) as pool, (cache/'index').open('w') as out:
+    with mp.get_context('fork').Pool(4) as pool, (cache/'index').open('w',encoding='utf-8') as out:
         for row in pool.imap(scan,[(path,n,i,cache) for i,n in enumerate(names)]):
             print(json.dumps(row),file=out,flush=True)

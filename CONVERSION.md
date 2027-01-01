@@ -33,7 +33,7 @@ Both BVHs use meters, Y up, the original sample rate and one shared rotation tow
 
 ## Grades
 
-[The conversion catalog](conversion-catalog.csv) grades person fits. Trial numbers follow archive order for push and sorted readable files for overarm. The clip catalog separately lists the selected exports. No batch BVHs are published.
+[The conversion catalog](conversion-catalog.csv) grades person fits. Trial numbers follow archive order for push and sorted readable files for overarm. The clip catalog separately lists the selected exports. The full library holds the batch results that passed: 1,152 pushes and 56 throws.
 
 - **Checked** means complete observations with no detected events or repairs, marker p95 at most 3 cm and joint p95 at most 2 cm. This is an automatic check.
 - **Usable** means a repair, warning or larger residual within the rough cutoffs.

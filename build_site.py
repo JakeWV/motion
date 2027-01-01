@@ -37,7 +37,7 @@ def packed(group):
     ids=note.get('files',[group])
     tracks=[]
     for key in ids:
-        m=bvh.read((clips/(key+'.bvh')).open())
+        m=bvh.read((clips/(key+'.bvh')).open(encoding='utf-8'))
         tracks.append(body_web.track(m))
     count=min(map(len,tracks))
     pad=np.loadtxt(root/note['pad']['file'],delimiter=',',skiprows=1)[:,1:] if 'pad' in note else None
@@ -55,7 +55,7 @@ def packed(group):
                  pad=base64.b64encode(np.rint(pad[ix]*1000).astype('<i2').tobytes()).decode() if pad is not None else False,
                  data=base64.b64encode(body_web.packed(tracks,ix)).decode())
         key=group+('-small' if small else '')
-        (out/'studied'/(key+'.js')).write_text('loadPose('+json.dumps(key)+','+json.dumps(obj,separators=(',',':'))+');')
+        (out/'studied'/(key+'.js')).write_text('loadPose('+json.dumps(key)+','+json.dumps(obj,separators=(',',':'))+');',encoding='utf-8')
     files=[k+s for k in ids for s in ('.bvh','.credits.txt')]
     if 'pad' in note:files.append(Path(note['pad']['file']).name)
     for f in files:shutil.copyfile(clips/f,out/'files'/f)
@@ -70,10 +70,10 @@ if __name__=='__main__':
     for g in groups:files.extend(packed(g))
     with zipfile.ZipFile(out/'packs/all.zip','w',zipfile.ZIP_DEFLATED) as z:
         for f in files:z.write(clips/f,f)
-    starter=(root/'starter.txt').read_text().split()
+    starter=(root/'starter.txt').read_text(encoding='utf-8').split()
     if len(set(starter))!=30 or len(starter)!=30:
         raise ValueError('Choose exactly 30 different starter clips')
-    (out/'guide.html').write_text((root/'web/guide.html').read_text().replace('WHICH',(root/'web/which.html').read_text()).replace('<title>',HIDE_GUIDE+'<title>',1).replace('\n'+re.search(r'<div class="poses">.*?</div>',(root/'web/guide.html').read_text())[0],''))
+    (out/'guide.html').write_text((root/'web/guide.html').read_text(encoding='utf-8').replace('WHICH',(root/'web/which.html').read_text(encoding='utf-8')).replace('<title>',HIDE_GUIDE+'<title>',1).replace('\n'+re.search(r'<div class="poses">.*?</div>',(root/'web/guide.html').read_text(encoding='utf-8'))[0],''),encoding='utf-8')
     with zipfile.ZipFile(out/'packs/starter.zip','w',zipfile.ZIP_DEFLATED) as z:
         z.write(out/'guide.html','guide.html')
         for key in starter:
@@ -134,7 +134,7 @@ def page(key,title,html,schema,about='',heading='',picture=''):
 {top(key)}
 <main id="content" tabindex="-1">{html}</main>
 <footer{FOOT}><h2>Project Motion</h2><p>A free library of human motion on one skeleton, for games, films and research. Made by Jake Vallens with AI agents, from recordings that labs and artists chose to share. Keep each move’s credit.</p>
-<nav aria-label="More">FOOTLINKS</nav></footer></body></html>''').replace('FOOTLINKS',FOOTLINKS).replace('CATALOG',CATALOG))
+<nav aria-label="More">FOOTLINKS</nav></footer></body></html>''').replace('FOOTLINKS',FOOTLINKS).replace('CATALOG',CATALOG),encoding='utf-8')
 
 
 def player(group,hero=False):
@@ -155,6 +155,7 @@ def build_convert():
     if wheel is None:
         raise SystemExit('Run python3 -I web/fetch_engine.py first')
     shutil.copytree(engine,out/'engine',dirs_exist_ok=True)
+    shutil.copyfile(root/'web/sample.c3d',out/'engine/sample.c3d')
     with zipfile.ZipFile(out/'engine/converter.zip','w',zipfile.ZIP_DEFLATED) as z:
         for f in ['web_convert.py','c3d2bvh.py','c3d.py','pairs.py','trial.py','bvh.py','body_web.py','vrma.py','LICENSE']:
             z.write(root/f,f)
@@ -162,8 +163,8 @@ def build_convert():
     shutil.copyfile(root/'tools/draw_over.py',out/'draw_over.py')
     for k in (1,2,3):
         shutil.copyfile(root/f'web/draw-{k}.webp',out/f'draw-{k}.webp')
-    (out/'convert-worker.js').write_text((root/'web/convert-worker.js').read_text().replace('ENGINE_NUMPY',wheel.name))
-    page('convert','Convert C3D to BVH',(root/'web/convert.html').read_text().replace('PLAYER',player('result')),
+    (out/'convert-worker.js').write_text((root/'web/convert-worker.js').read_text(encoding='utf-8').replace('ENGINE_NUMPY',wheel.name),encoding='utf-8')
+    page('convert','Convert C3D to BVH',(root/'web/convert.html').read_text(encoding='utf-8').replace('PLAYER',player('result')),
          {'@context':'https://schema.org','@type':'WebApplication','name':'C3D to BVH converter','applicationCategory':'MultimediaApplication',
           'operatingSystem':'Any modern browser','description':'Turns C3D motion capture markers into a BVH skeleton in the browser. Files are not uploaded.',
           'offers':{'@type':'Offer','price':0,'priceCurrency':'USD'},'creator':{'@type':'Person','name':'Jake Vallens'}})
@@ -176,7 +177,7 @@ def build_full():
         return
     import build_library
     html=build_library.build(Path(full),out,os.environ.get('MOTION_FILES','full/'))
-    total=sum(len(g[4]) for g in json.loads((out/'library.json').read_text())['groups'])
+    total=sum(len(g[4]) for g in json.loads((out/'library.json').read_text(encoding='utf-8'))['groups'])
     (out/'library-body.html').unlink()
     build_downloads(Path(full))
     build_credits(Path(full))
@@ -186,22 +187,23 @@ def build_full():
     build_guide()
     build_missing()
     shutil.copytree(Path(full)/'character',out/'character',dirs_exist_ok=True)
-    (out/'character/CREDITS.txt').write_text('Mannequin: body by Quaternius (https://quaternius.com), CC0, reshaped to fit the Project Motion skeleton by Jake Vallens.\nWalk: Universal Animation Library by Quaternius, CC0.\nKick: Kyokushin karate motion capture by Agnieszka Szczęsna, Monika Błaszczyszyn and Magdalena Pawlyta, CC0, https://doi.org/10.6084/m9.figshare.c.4981073.\n')
+    (out/'character/CREDITS.txt').write_text('Mannequin: body by Quaternius (https://quaternius.com), CC0, reshaped to fit the Project Motion skeleton by Jake Vallens.\nWalk: Universal Animation Library by Quaternius, CC0.\nKick: Kyokushin karate motion capture by Agnieszka Szczęsna, Monika Błaszczyszyn and Magdalena Pawlyta, CC0, https://doi.org/10.6084/m9.figshare.c.4981073.\n',encoding='utf-8')
     shutil.copyfile(root/'web/cover.jpg',out/'cover.jpg')
     import body_web as bw
-    sprint=bw.track(bvh.read((Path(full)/'anim/anim-sprint.bvh').open()))
+    sprint=bw.track(bvh.read((Path(full)/'anim/anim-sprint.bvh').open(encoding='utf-8')))
     (out/'hero.bin').write_bytes(bw.packed([sprint],np.arange(len(sprint)),(sprint[0,0]/1000,0,sprint[0,2]/1000)))
     shutil.copyfile(root/'web/hero.webp',out/'hero.webp')
     stamp=hashlib.md5((out/'library.json').read_bytes()).hexdigest()[:8]
-    code=(root/'web/library.js').read_text().replace("'library.json'",f"'library.json?v={stamp}'")
-    (out/'library.js').write_text(code)
+    sprint_stamp=hashlib.md5((out/'hero.bin').read_bytes()).hexdigest()[:8]
+    code=(root/'web/library.js').read_text(encoding='utf-8').replace("'library.json'",f"'library.json?v={stamp}'").replace("'hero.bin'",f"'hero.bin?v={sprint_stamp}'")
+    (out/'library.js').write_text(code,encoding='utf-8')
     html=html.replace('src="library.js"',f'src="library.js?v={hashlib.md5(code.encode()).hexdigest()[:8]}"')
     links=build_topics()
     page('index','Free motion library',icons(html.replace('CARDS',static_cards()).replace('TOPICS',links).replace('HERO','hero.webp?v='+version('hero.webp'))),
          {'@context':'https://schema.org','@type':'Dataset','name':'Project Motion full library','alternateName':'Project Motion','url':base or 'index.html',
           'description':f'{total:,} human motion clips on a shared 21-joint skeleton: motion capture and hand animation from ten free sources, with a mannequin included, as GLB, FBX, BVH and VRMA. Every clip has a name, search words, license and credit.',
           'keywords':['motion capture','mocap','animation','human motion','BVH','FBX','GLB','VRMA','game development','text-to-motion'],'isAccessibleForFree':True,
-          'license':(base or '')+'credits.html','creator':{'@type':'Person','name':'Jake Vallens','url':'https://jakevallens.com/'},**({'sameAs':[v for k,v in json.loads((root/'release.json').read_text())['links'].items() if v and k!='website']} if (root/'release.json').exists() else {}),
+          'license':(base or '')+'credits.html','creator':{'@type':'Person','name':'Jake Vallens','url':'https://jakevallens.com/'},**({'sameAs':[v for k,v in json.loads((root/'release.json').read_text(encoding='utf-8'))['links'].items() if v and k!='website']} if (root/'release.json').exists() else {}),
           'distribution':[{'@type':'DataDownload','contentUrl':base+'full-catalog.csv','encodingFormat':'text/csv'}]},
          f'{total:,} free motion capture and game animations: fights for two people, zombies, dance, walks and more. FBX, BVH, GLB and VRMA, free for commercial use with credit.',
          f'{total:,} free motion capture and game animations · Project Motion')
@@ -210,7 +212,7 @@ def build_full():
 def share(picture,title):
     """The picture a link shows when somebody posts it."""
     if picture:
-        return f'<meta property="og:image" content="{base}{picture}"><meta property="og:image:width" content="384"><meta property="og:image:height" content="288"><meta property="og:image:alt" content="{esc(title)}"><meta name="twitter:card" content="summary">'
+        return f'<meta property="og:image" content="{base}{picture}"><meta property="og:image:width" content="572"><meta property="og:image:height" content="400"><meta property="og:image:alt" content="{esc(title)}"><meta name="twitter:card" content="summary">'
     return f'<meta property="og:image" content="{base}{COVER}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="One mannequin kicks high, the other blocks with both arms"><meta name="twitter:card" content="summary_large_image">'
 
 
@@ -218,7 +220,7 @@ def share(picture,title):
 FOOT='' if os.environ.get('MOTION_FULL') else ' id="about"'
 # A new picture gets a new address, so that nobody is shown an old stored one.
 COVER='cover.jpg?v='+hashlib.md5((root/'web/cover.jpg').read_bytes()).hexdigest()[:8]
-ICONS=json.loads((root/'web/icons.json').read_text())
+ICONS=json.loads((root/'web/icons.json').read_text(encoding='utf-8'))
 
 
 def icons(text):
@@ -243,16 +245,23 @@ def version(*names):
     return hashlib.md5(b''.join((root/'web'/n).read_bytes() for n in names)+str(os.environ.get('MOTION_STAMP','')).encode()).hexdigest()[:8]
 
 
+def media():
+    """The version of the movement files and the pictures, written by build_library."""
+    return '?v='+json.loads((out/'library.json').read_text(encoding='utf-8'))['v']
+
+
 LOOK='library.css?v='+version('library.css')
 PLAY='player.js?v='+version('player.js','body.npz')
 ABSENT=set()
 
 
 def weight(path):
-    if not path.exists():
+    sent=Path(os.environ['MOTION_FULL'])/'zenodo.json' if 'MOTION_FULL' in os.environ else Path('none')
+    known=json.loads(sent.read_text(encoding='utf-8')).get('size',{}) if sent.exists() else {}
+    if not path.exists() and path.name not in known:
         ABSENT.add(path.name)
         return '?'
-    size=path.stat().st_size/1e6
+    size=(path.stat().st_size if path.exists() else known[path.name])/1e6
     return f'{size/1000:.1f} GB' if size>=1000 else f'{max(1,size):.0f} MB'
 
 
@@ -272,7 +281,7 @@ def card(g,lazy=True):
     """A move as a picture with its name. It needs no script."""
     name,kind,c,_,takes,key=g[:6]
     t=takes[0]
-    source=json.loads((out/'library.json').read_text())['credits'][c][0] if c not in NAMES_OF else NAMES_OF[c]
+    source=json.loads((out/'library.json').read_text(encoding='utf-8'))['credits'][c][0] if c not in NAMES_OF else NAMES_OF[c]
     NAMES_OF[c]=source
     picture='pictures/'+re.sub('_a$','',t[0].split('/')[-1])+'.webp'
     first=Path(os.environ['MOTION_FULL'])/picture.replace('pictures/','thumbs/')
@@ -280,14 +289,14 @@ def card(g,lazy=True):
         (out/'pictures').mkdir(exist_ok=True)
         shutil.copyfile(first,out/picture)
     pair=icons('<span class="pair">ICON:users 2</span>') if t[5]==2 else ''
-    return f'''<article class="card"><a class="main" href="{key}.html"><span class="thumb"><img src="{picture}" width="572" height="400" alt=""{' loading="lazy"' if lazy else ''}>{pair}<span class="tag">{f"{len(takes)} takes" if len(takes)>1 else f"{t[1]:.1f} s"}</span></span><strong>{esc(name)}</strong><span class="cardmeta"><span>{kind.capitalize()}</span><i></i><span>{esc(source)}</span><span>{t[6]:g} fps</span></span></a></article>'''
+    return f'''<article class="card"><a class="main" href="{key}.html"><span class="thumb"><img src="{picture}{media()}" width="572" height="400" alt=""{' loading="lazy"' if lazy else ''}>{pair}<span class="tag">{f"{len(takes)} takes" if len(takes)>1 else f"{t[1]:.1f} s"}</span></span><strong>{esc(name)}</strong><span class="cardmeta"><span>{kind.capitalize()}</span><i></i><span>{esc(source)}</span><span>{t[6]:g} fps</span></span></a></article>'''
 
 
 NAMES_OF={}
 
 
 def static_cards():
-    index=json.loads((out/'library.json').read_text())
+    index=json.loads((out/'library.json').read_text(encoding='utf-8'))
     by={g[5]:g for g in index['groups']}
     return ''.join(card(by[k],n>7) for n,k in enumerate(index['featured']))
 
@@ -304,10 +313,10 @@ def build_topics():
     from topics import PAGES,select
     from packs import plan
     full=Path(os.environ['MOTION_FULL'])
-    with (full/'catalog.csv').open() as f:
+    with (full/'catalog.csv').open(encoding='utf-8') as f:
         rows=list(csv.DictReader(f))
     packs,pages=plan(rows)
-    index=json.loads((out/'library.json').read_text())
+    index=json.loads((out/'library.json').read_text(encoding='utf-8'))
     where={t[0].split('/')[-1]:g for g in index['groups'] for t in g[4]}
     chosen={key:select(rows,key,pattern) for key,_,_,pattern,_ in PAGES}
     done=[(key,title,sum(m[2] for m in chosen[key])) for key,title,_,_,_ in PAGES]
@@ -351,7 +360,7 @@ def build_topics():
 def small(g):
     """A card's canvas, drawn from the move's preview."""
     t=g[4][0]
-    return f'<canvas data-key="{g[5]}-small" data-bin="poses/{re.sub("_a$","",t[0].split("/")[-1])}.bin" data-meta="{t[2]},{t[3]},{t[5]}" aria-hidden="true"></canvas>'
+    return f'<canvas data-key="{g[5]}-small" data-bin="poses/{re.sub("_a$","",t[0].split("/")[-1])}.bin{media()}" data-meta="{t[2]},{t[3]},{t[5]},{g[7]}" aria-hidden="true"></canvas>'
 
 
 def build_moves(index,topics,by):
@@ -359,7 +368,7 @@ def build_moves(index,topics,by):
     at=index['base']
     import collections
     twice=collections.Counter(g[0] for g in index['groups'])
-    for name,kind,c,tags,takes,key,note in index['groups']:
+    for name,kind,c,tags,takes,key,note,tip in index['groups']:
         source,license,credit,method=index['credits'][c]
         two=takes[0][5]==2
         spans=[t[1] for t in takes]
@@ -386,9 +395,10 @@ def build_moves(index,topics,by):
         if source_picture.exists():
             (out/'pictures').mkdir(exist_ok=True)
             shutil.copyfile(source_picture,out/picture)
+            picture+=media()
         else:
             picture=''
-        stage=player('big').replace('data-key="big"',f'data-key="{key}" data-bin="poses/{re.sub("_a$","",first[0].split("/")[-1])}.bin" data-meta="{first[2]},{first[3]},{first[5]}"')
+        stage=player('big').replace('data-key="big"',f'data-key="{key}" data-bin="poses/{re.sub("_a$","",first[0].split("/")[-1])}.bin{media()}" data-meta="{first[2]},{first[3]},{first[5]},{tip}"')
         if not two:
             stage=re.sub(r'<button data-tool="people".*?</button>','',stage)
         trail=topics.get(key,{})
@@ -398,7 +408,7 @@ def build_moves(index,topics,by):
 <h2 id="downloads" tabindex="-1">Download{" a take" if len(takes)>1 else ""}</h2><p><a href="guide.html">Which file do I need?</a> · <a href="#credit">Get the credit</a> · <a href="#recording">Recording notes</a></p>
 <div class="scroll"><table class="takes{" five" if timed else ""}"><thead><tr><th>Take</th><th>Length</th><th><span class="long">Repeats smoothly</span><span class="short">Repeats</span></th><th>Travels</th>{f"<th>{'Closest at' if two else 'Key moment'}</th>" if timed else ""}<th>Files</th></tr></thead><tbody>{rows}</tbody></table></div>
 <h2>Credit to paste into your project</h2><p id="credit">{esc(credit)}</p><button id="copy">Copy credit</button>
-<h2 id="recording">Recording notes</h2><div class="with-picture">{f'<img src="{picture}" width="384" height="288" loading="lazy" alt="{esc(name)}, shown on the free mannequin">' if picture else ''}<div><p>{method[0].upper()+method[1:]}, {people}. {changes}</p>{said}</div></div>
+<h2 id="recording">Recording notes</h2><div class="with-picture">{f'<img src="{picture}" width="572" height="400" loading="lazy" alt="{esc(name)}, shown on the free mannequin">' if picture else ''}<div><p>{method[0].upper()+method[1:]}, {people}. {changes}</p>{said}</div></div>
 {f"<h2>More like this</h2><p>{see}</p>" if see else ""}</article>''',
              {'@context':'https://schema.org','@type':'Dataset','name':name+' animation','description':about,'license':SOURCES[source][1],'creditText':credit,**({'image':base+picture} if picture else {}),
               'isPartOf':{'@type':'Dataset','name':'Project Motion full library'},
@@ -422,12 +432,12 @@ def build_all(index):
 
 
 def build_about(full):
-    with (full/'catalog.csv').open() as f:
+    with (full/'catalog.csv').open(encoding='utf-8') as f:
         rows=list(csv.DictReader(f))
     lead=[r for r in rows if not (r['partner'] and r['id'].endswith('_b'))]
     words=dict(zip(range(13),'no one two three four five six seven eight nine ten eleven twelve'.split()))
     n=len({r['source'] for r in rows})
-    text=(root/'web/about.html').read_text().replace('BLURB',(root/'web/blurb.txt').read_text()).replace('src="cover.jpg"',f'src="{COVER}"')
+    text=(root/'web/about.html').read_text(encoding='utf-8').replace('BLURB',(root/'web/blurb.txt').read_text(encoding='utf-8')).replace('src="cover.jpg"',f'src="{COVER}"')
     for k,v in dict(MOVES=f'{len(lead):,}',SOURCES=words.get(n,str(n)),PAIRS=f"{sum(bool(r['partner']) for r in lead):,}",HOURS=f"{sum(float(r['seconds']) for r in rows)/3600:.0f}").items():
         text=text.replace('{'+k+'}',v)
     page('about','About',text,{'@context':'https://schema.org','@type':'AboutPage','name':'About Project Motion','creator':{'@type':'Person','name':'Jake Vallens'}},
@@ -435,7 +445,7 @@ def build_about(full):
 
 
 def build_guide():
-    text=(root/'web/guide.html').read_text().replace('WHICH',(root/'web/which.html').read_text())
+    text=(root/'web/guide.html').read_text(encoding='utf-8').replace('WHICH',(root/'web/which.html').read_text(encoding='utf-8'))
     body=re.search(r'(?s)</header>(.*)</body>',text)[1]
     page('guide','Import a motion','<article class="guide">'+body+'</article>',
          {'@context':'https://schema.org','@type':'TechArticle','headline':'Import a motion'},
@@ -451,12 +461,12 @@ def build_missing():
          {'@context':'https://schema.org','@type':'WebPage','name':'Page not found'})
     path=out/'404.html'
     top=os.environ.get('MOTION_TOP','/')
-    path.write_text(re.sub(r'(href|src)="(?!https?:|data:|#|/)',lambda m:f'{m[1]}="{top}',path.read_text()).replace('<title>','<title>' if DRAFT else '<meta name="robots" content="noindex"><title>',1))
+    path.write_text(re.sub(r'(href|src)="(?!https?:|data:|#|/)',lambda m:f'{m[1]}="{top}',path.read_text(encoding='utf-8')).replace('<title>','<title>' if DRAFT else '<meta name="robots" content="noindex"><title>',1),encoding='utf-8')
 
 
 def build_credits(full):
     """Every source with its license, address, full credit and what was changed."""
-    with (full/'catalog.csv').open() as f:
+    with (full/'catalog.csv').open(encoding='utf-8') as f:
         rows=list(csv.DictReader(f))
     parts=''
     for name in dict.fromkeys(r['source'] for r in rows):
@@ -480,12 +490,12 @@ def build_credits(full):
 def build_downloads(full):
     """One table of packs. MOTION_PACKS is the public address of the zip files."""
     from packs import plan,THEMES
-    with (full/'catalog.csv').open() as f:
+    with (full/'catalog.csv').open(encoding='utf-8') as f:
         packs,_=plan(list(csv.DictReader(f)))
     body=''.join(f'<li><div><h2>{title}</h2><p>{line}. {len(packs[key][2]):,} clips.</p></div><div class="downloads">{pack_links(full,key)}</div></li>' for key,title,line,_ in THEMES)
     page('downloads','Download packs',f'''<article class="packs"><h1>Download packs</h1>
 <section class="first-pack"><h2>Try it first</h2><p>30 BVH clips and the import guide, in one small ZIP.</p><a class="primary" href="packs/starter.zip" download>Starter pack <small>{weight(out/"packs/starter.zip")}</small> ↓</a></section>
-<details class="help" style="margin:0 0 12px"><summary>Which file do I need?</summary>{(root/'web/which.html').read_text()}</details>
+<details class="help" style="margin:0 0 12px"><summary>Which file do I need?</summary>{(root/'web/which.html').read_text(encoding='utf-8')}</details>
 <p>Credits, licenses and a list of the clips are inside each ZIP. A clip can be in more than one pack. Each subject page has its own pack. <a href="full-catalog.csv" download>List of every clip, CSV ↓</a></p>
 <ul>{body}</ul>
 <h2>Only the body</h2><p>The mannequin on our skeleton, by Quaternius, CC0, reshaped to fit. Load it, then play any clip on it.</p>
@@ -496,15 +506,15 @@ def build_downloads(full):
 def full_index():
     if not os.environ.get('MOTION_FULL'):
         return ''
-    data=json.loads((out/'library.json').read_text())
+    data=json.loads((out/'library.json').read_text(encoding='utf-8'))
     return '## Full library\n\n'+'\n'.join(f'- [{g[0]}]({base}{g[5]}.html): {len(g[4])} {"take" if len(g[4])==1 else "takes"}, {data["credits"][g[2]][1]}' for g in data['groups'])+'\n\n## Studied clips, with timings\n\n'
 
 
 def build_pages():
     shutil.copyfile(root/'karate.png',out/'karate.png')
-    (out/'body.json').write_text(body_web.mesh(root/'web/body.npz'))
+    (out/'body.json').write_text(body_web.mesh(root/'web/body.npz'),encoding='utf-8')
     shutil.copyfile(root/'web/library.css',out/'library.css')
-    (out/'player.js').write_text((root/'web/player.js').read_text().replace("'body.json'",f"'body.json?v={version('body.npz')}'"))
+    (out/'player.js').write_text((root/'web/player.js').read_text(encoding='utf-8').replace("'body.json'",f"'body.json?v={version('body.npz')}'"),encoding='utf-8')
     data={'@context':'https://schema.org','@type':'Dataset','name':'Project Motion','description':'BVH motion clips on a shared 21-joint skeleton. Meters, Y up, +Z forward.',
           'creator':{'@type':'Person','name':'Jake Vallens'},'hasPart':[{'@id':base+k+'.html#clip'} for k in moves]}
     cards=[]
@@ -554,7 +564,7 @@ CATALOG</article>""",
     build_convert()
     build_full()
     for k,m in moves.items():
-        (out/(k+'.json')).write_text(json.dumps(m,ensure_ascii=False,indent=2))
+        (out/(k+'.json')).write_text(json.dumps(m,ensure_ascii=False,indent=2),encoding='utf-8')
         g=k.split('_')[0]
         n=NOTES.get(g,{})
         opts=f'<a class="primary" download href="files/{k}.bvh">Download BVH ↓</a>'
@@ -574,17 +584,17 @@ CATALOG</article>""",
 {player(g)}<div class="marks">{marks}</div><div class="info"><div><h2>Movement</h2>{desc}<p>{m['method']} · {m['frames']} frames · {float(m['fps']):g} fps</p>
 <p>{esc(m['grade_reason'])}</p>{related}</div><aside><div class="downloads">{opts}</div><h2>Credit · {m['license']}</h2>
 <p id="credit">{esc(m['credit'])} · Project Motion</p><a href="files/{k}.credits.txt">Full credit and source</a> <button id="copy">Copy credit</button><p>{esc(m['changes'])}</p></aside></div></article>''',meta(k),(m['name']+'. '+' '.join(m['descriptions']))+' Free motion capture as BVH, with timings.')
-    (out/'catalog.json').write_text(json.dumps(list(moves.values()),ensure_ascii=False,indent=2))
+    (out/'catalog.json').write_text(json.dumps(list(moves.values()),ensure_ascii=False,indent=2),encoding='utf-8')
     (out/'llms.txt').write_text('# Project Motion\n\n> Use it from Claude or Codex (ai.html). Turn C3D markers into BVH in the browser (convert.html). Each clip has a matching .json file. Free motion clips. full-catalog.csv lists the whole library, with licenses. Keep individual credits. Start paired clips together.\n\n'+full_index()+
-        '\n'.join(f'- [{m["name"]}]({base}{k}.html) — {m["license"]}' for k,m in moves.items()))
-    (out/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{esc(base+("" if k=="index" and base else k+".html"))}</loc></url>' for k in ['index','guide','ai','convert',*(['studied','downloads','credits','about','all-moves']+[t[0] for t in __import__('topics').PAGES]+[g[5] for g in json.loads((out/'library.json').read_text())['groups']] if os.environ.get('MOTION_FULL') else []),*moves])+'</urlset>')
+        '\n'.join(f'- [{m["name"]}]({base}{k}.html) — {m["license"]}' for k,m in moves.items()),encoding='utf-8')
+    (out/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{esc(base+("" if k=="index" and base else k+".html"))}</loc></url>' for k in ['index','guide','ai','convert',*(['studied','downloads','credits','about','all-moves']+[t[0] for t in __import__('topics').PAGES]+[g[5] for g in json.loads((out/'library.json').read_text(encoding='utf-8'))['groups']] if os.environ.get('MOTION_FULL') else []),*moves])+'</urlset>',encoding='utf-8')
     cr=dict(data)
     cr['@context']={'@vocab':'https://schema.org/','cr':'http://mlcommons.org/croissant/','dct':'http://purl.org/dc/terms/'}
     cr['dct:conformsTo']='http://mlcommons.org/croissant/1.0'
     cr['distribution']=[{'@id':k,'@type':'cr:FileObject','name':k+'.bvh','contentUrl':base+'files/'+k+'.bvh','encodingFormat':'application/octet-stream','license':meta(k)['license'],'sha256':hashlib.sha256((clips/(k+'.bvh')).read_bytes()).hexdigest()} for k in moves]
     fields=list(next(iter(moves.values())))
     fields=[k for k in fields if k not in ('timeline','descriptions','contacts','similar','pad')]
-    with (out/'catalog.csv').open('w') as stream:
+    with (out/'catalog.csv').open('w',encoding='utf-8') as stream:
         table=csv.DictWriter(stream,fieldnames=fields,extrasaction='ignore',lineterminator='\n')
         table.writeheader()
         table.writerows(moves.values())
@@ -594,7 +604,7 @@ CATALOG</article>""",
     cr['cr:recordSet']=[{'@id':'motions','@type':'cr:RecordSet','name':'motions',
         'cr:field':[{'@id':'motions/'+key,'@type':'cr:Field','name':key,'cr:dataType':{'@id':'https://schema.org/Text'},
         'cr:source':{'cr:fileObject':{'@id':'catalog'},'cr:extract':{'cr:column':key}}} for key in fields]}]
-    (out/'croissant.json').write_text(json.dumps(cr,indent=2))
+    (out/'croissant.json').write_text(json.dumps(cr,indent=2),encoding='utf-8')
 
 
 if __name__=='__main__':

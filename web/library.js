@@ -8,6 +8,8 @@ const ICONS={"search": "<circle cx=\"10\" cy=\"10\" r=\"7.4\"/><path d=\"m16 16 
  catch{el('total').value='The full list could not load. Reload the page.';return}
  const words=v=>(v.toLowerCase().match(/[a-z0-9]+/g)||[]).map(w=>data.aliases[w]||w),skip=new Set([...data.ignore,'gets','getting','playing','guy','man','woman','very','then','while','into','onto','up','down','out','off'].filter(w=>!['up','down'].includes(w)));
  const stems=w=>[w,w.replace(/(ing|ed|es|s)$/,''),w.replace(/([a-z])\1(ing|ed)$/,'$1')].filter((x,i,a)=>x.length>2&&a.indexOf(x)===i);
+ // The joint that the trail follows: a foot for a kick, a hand for the rest.
+ const tips={};for(const g of data.groups)for(const t of g[4])tips[t[0]]=g[7];
  const moves=data.groups.map(([name,kind,credit,tags,takes,page],i)=>({i,name,kind,credit,takes,page,title:words(name),tags:[...words(tags),kind,...words(data.credits[credit][0]+' '+data.credits[credit][1])]}));
   // The chosen first screen, then a mix of all sources.
  const lanes=data.credits.map((_,c)=>{const l=moves.filter(m=>m.credit===c),step=Math.max(1,Math.floor(l.length/40));return l.map((m,k)=>[k%step,k,m]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2])});
@@ -43,24 +45,24 @@ const ICONS={"search": "<circle cx=\"10\" cy=\"10\" r=\"7.4\"/><path d=\"m16 16 
    shown=0;grid.replaceChildren();more();
    const n=found.reduce((a,m)=>a+m.takes.length,0);
    el('heading').textContent=onlySaved?'Saved moves':el('find').value?'Search results':'Explore moves';
-   el('total').value=loose?`Nothing fits every word. ${n.toLocaleString('en-US')} close ones`:`${n.toLocaleString('en-US')} ${n===1?'move':'moves'}`;
+   el('total').value=loose?`Nothing fits every word. ${n.toLocaleString('en-US')} close ones`:onlySaved&&found.length!==n?`${found.length.toLocaleString('en-US')} saved, ${n.toLocaleString('en-US')} takes`:`${n.toLocaleString('en-US')} ${n===1?'move':'moves'}`;
    el('none').hidden=n>0;el('why').textContent=onlySaved&&!saved.size?'Tap the bookmark on a move to keep it here.':'No move fits those words.';
    marks();
  }
  const file=t=>t[0].split('/').pop().replace(/_a$/,'');
- function clip(canvas,t,key){canvas.dataset.key=key;canvas.dataset.bin='poses/'+file(t)+'.bin';canvas.dataset.meta=[t[2],t[3],t[5]].join()}
+ function clip(canvas,t,key){canvas.dataset.key=key;canvas.dataset.bin='poses/'+file(t)+'.bin?v='+data.v;canvas.dataset.meta=[t[2],t[3],t[5],tips[t[0]]].join()}
  const colour=t=>[...file(t)].reduce((a,c)=>a+c.charCodeAt(0),0)%3===0?1:0;
  function more(){
    for(const m of found.slice(shown,shown+36)){
      const a=document.createElement('article'),t=m.takes[0],b=document.createElement('button');
      a.className='card';a.innerHTML=`<a class="main"><span class="thumb"><img loading="lazy" width="572" height="400" alt="">${t[5]===2?`<span class="pair">${icon('users')} 2</span>`:''}<span class="tag"></span></span><strong></strong><span class="cardmeta"><span></span><i></i><span></span><span></span></span></a>`;
      const link=a.firstChild,thumb=link.firstChild,meta=a.querySelector('.cardmeta').children;
-     link.href=m.page+'.html';thumb.querySelector('img').src='pictures/'+file(t)+'.webp';a.querySelector('.tag').textContent=m.takes.length>1?m.takes.length+' takes':t[1].toFixed(1)+' s';
+     link.href=m.page+'.html';thumb.querySelector('img').src='pictures/'+file(t)+'.webp?v='+data.v;a.querySelector('.tag').textContent=m.takes.length>1?m.takes.length+' takes':t[1].toFixed(1)+' s';
      a.querySelector('strong').textContent=m.name;meta[0].textContent=m.kind[0].toUpperCase()+m.kind.slice(1);meta[2].textContent=data.credits[m.credit][0];meta[3].textContent=t[6]+' fps';
      b.className='round save';b.dataset.save=m.page;b.dataset.name=m.name;b.innerHTML=icon('bookmark');b.onclick=()=>keep(m);
      link.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();open(m)};
      // The picture starts to move under the mouse.
-     thumb.onpointerenter=e=>{if(e.pointerType!=='mouse'||matchMedia('(prefers-reduced-motion: reduce)').matches||thumb.querySelector('canvas'))return;const c=document.createElement('canvas');c.setAttribute('aria-hidden','true');c.dataset.paint=colour(t);clip(c,t,'hover-small');thumb.append(c);const s=mount(c);s.play=true};
+     thumb.onpointerenter=e=>{if(e.pointerType!=='mouse'||matchMedia('(prefers-reduced-motion: reduce)').matches||thumb.querySelector('canvas'))return;const c=document.createElement('canvas');c.setAttribute('aria-hidden','true');c.dataset.paint=colour(t);c.dataset.managed='';clip(c,t,'hover-'+m.page+'-small');thumb.append(c);mount(c).play=true};
      thumb.onpointerleave=()=>{const c=thumb.querySelector('canvas');if(c){unmount(c);c.remove()}};
      a.append(b);grid.append(a);
    }

@@ -26,7 +26,7 @@ def load_body(path):
 
 def write(out,sources,body,credit=''):
     """Every frame of the source is kept, so a frame number means the same in all formats."""
-    motions=[bvh.read(open(s)) for s in sources]
+    motions=[bvh.read(open(s,encoding='utf-8')) for s in sources]
     blob,views,accessors=bytearray(),[],[]
 
     def store(data,kind,typ,component=5126,target=None,bounds=False):
@@ -51,6 +51,8 @@ def write(out,sources,body,credit=''):
                 JOINTS_0=store(where[body['order']].astype('u1'),'VEC4','u1',5121,34962),WEIGHTS_0=store(body['w'],'VEC4','<f4',target=34962))
     index=[store(f.reshape(-1),'SCALAR','<u2',5123,34963) for f in body['parts']]
     m=motions[0]
+    if any(len(x.position['Hips'])!=len(m.position['Hips']) or abs(x.dt-m.dt)>1e-6 for x in motions):
+        raise ValueError('The two people must have the same length and frame rate')
     rest={}
     for k in joints:
         rest[k]=np.zeros(3) if m.parent[k] is None else rest[m.parent[k]]+m.offset[k]

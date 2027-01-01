@@ -41,7 +41,7 @@ def exercise(query, expected=True):
             clip = call('get_motion', id=key)
             credit = call('get_credit', id=key)
             assert clip['credit'] == credit['credit'] and clip['license'] == credit['license']
-            assert credit['credit'] in (root/'clips'/(key+'.credits.txt')).read_text()
+            assert credit['credit'] in (root/'clips'/(key+'.credits.txt')).read_text(encoding='utf-8')
             assert (root/clip['path']).is_file() and clip['frames'] == move['frames']
 
 

@@ -7,6 +7,8 @@ import zipfile
 
 import numpy as np
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bvh
 
 HERE = Path(__file__).resolve().parent
@@ -297,7 +299,7 @@ def build(name, points, fps):
     pos, rot = fit(points, name == 'walk')
     path = HERE/'clips'/f'{name}.bvh'
     bvh.write(path, PARENT, OFFSET, END, pos['Hips'], rot, fps=fps)
-    with path.open() as f:
+    with path.open(encoding='utf-8') as f:
         check = bvh.read(f)
     err = np.stack([length(check.position[k]-pos[k]) for k in pos])*100
     print(name, 'frames', len(pos['Hips']), 'max cm', err.max(), 'rms cm', np.sqrt(np.mean(err**2)))

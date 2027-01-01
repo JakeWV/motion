@@ -5957,7 +5957,7 @@
     "pad": {
       "file": "clips/pad-12-target.csv",
       "site": "Mean of shield markers, meters, Y up",
-      "center_distance_cm": 15.09,
+      "center_distance_cm": 15.08,
       "toe_change_cm": 4.29
     },
     "tip": "LeftToes",
@@ -6067,7 +6067,7 @@
     "pad": {
       "file": "clips/pad-14-target.csv",
       "site": "Mean of shield markers, meters, Y up",
-      "center_distance_cm": 26.21,
+      "center_distance_cm": 26.2,
       "toe_change_cm": 4.12
     },
     "tip": "LeftToes",
@@ -6120,7 +6120,7 @@
     "pad": {
       "file": "clips/pad-15-target.csv",
       "site": "Mean of shield markers, meters, Y up",
-      "center_distance_cm": 8.59,
+      "center_distance_cm": 8.57,
       "toe_change_cm": 7.54
     },
     "tip": "RightToes",
@@ -6173,7 +6173,7 @@
     "pad": {
       "file": "clips/pad-16-target.csv",
       "site": "Mean of shield markers, meters, Y up",
-      "center_distance_cm": 17.84,
+      "center_distance_cm": 17.83,
       "toe_change_cm": 3.13
     },
     "tip": "RightToes",
@@ -6385,7 +6385,7 @@
     "pad": {
       "file": "clips/pad-20-target.csv",
       "site": "Mean of shield markers, meters, Y up",
-      "center_distance_cm": 19.52,
+      "center_distance_cm": 19.25,
       "toe_change_cm": 7.95
     },
     "tip": "RightToes",

@@ -41,5 +41,5 @@ NumPy 2.4.6, BSD 3-Clause. Its license text is inside {WHEEL}, folder numpy-2.4.
 
 Converter: Project Motion, Jake Vallens. See LICENSE in the project.
 Sample: artificial markers on the Project Motion skeleton, moved by a hand-animated kick from Quaternius, CC0. No person was measured.
-''')
+''',encoding='utf-8')
     print(sorted((f.name,f.stat().st_size) for f in out.iterdir()))

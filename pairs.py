@@ -91,7 +91,19 @@ def adjust_pair(poses,hit,hz):
     hit['error']=abs(hit['standard']-target)
 
 
-def standard_pose(person,markers):
+def brief(x,hz,seconds=.25):
+    """Remove what lasts shorter than this from a curve that is never below zero, and round the rest."""
+    k=max(1,round(hz*seconds)); pad=np.pad(x,k,mode='edge')
+    view=np.lib.stride_tricks.sliding_window_view
+    low=view(pad,k).min(1)
+    kept=view(low,k).max(1)[:len(x)+2]
+    kept=kept[(len(kept)-len(x))//2:][:len(x)]
+    w=np.hanning(max(3,round(hz*.1)|1)+2)[1:-1]
+    h=len(w)//2
+    return np.convolve(np.pad(kept,h,mode='edge'),w/w.sum(),'valid')
+
+
+def standard_pose(person,markers,hz=None):
     """Carry measured rotation onto adult offsets, then solve legs to the floor."""
     from c3d2bvh import unit,basis,swing
     from trial import PARENT
@@ -137,12 +149,15 @@ def standard_pose(person,markers):
     lift=np.where(np.isfinite(lift),lift,0)
     lift=np.convolve(np.pad(lift,12,mode='edge'),np.ones(25)/25,'valid')
     # Keep planted goals within reach even in a wide stance.
+    hold=np.zeros(len(lift))
     for side,_ in SIDES:
         weight,goal=feet[side]
         hip=a[side+'UpperLeg']
         horizontal=length((goal-hip)[:,:2])
         cap=goal[:,2]+np.sqrt(np.maximum(.01,.874**2-horizontal**2))-hip[:,2]
-        lift-=np.clip(weight[:,0]*2,0,1)*np.maximum(0,lift-cap)
+        hold=np.maximum(hold,np.clip(weight[:,0]*2,0,1)*np.maximum(0,lift-cap))
+    # At take-off the toe may leave the floor a little early. The body must never be held down and then let go.
+    lift=lift-(hold if hz is None else brief(hold,hz))
     for v in a.values():
         v[:,2]+=lift
     for side,_ in SIDES:

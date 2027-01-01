@@ -1,12 +1,12 @@
 # Project Motion: free motion capture and game animations
 
-**8,898 free human moves on one skeleton.** 113 hours in 9,707 clips, with a body included, as BVH, FBX, GLB and VRMA, each with a plain name, search words, license and credit. By Jake Vallens.
+**8,404 free human moves on one skeleton.** 112 hours in 9,212 clips, with a body included, as BVH, FBX, GLB and VRMA, each with a plain name, search words, license and credit. By Jake Vallens.
 
-Free recordings of human motion are spread over many sites and skeletons, and some exist only as raw marker dots. Project Motion brings ten sources onto one 21-joint skeleton and ships the tools that did it.
+Free recordings of human motion are spread over many sites and skeletons, and some exist only as raw marker dots. Project Motion brings ten sources onto one 21-joint skeleton and includes the converter for marker dots, the checks and the search. Browse, preview and download at [jakevallens.com/motion](https://jakevallens.com/motion).
 
 | | |
 |---|---|
-| **The library** | [Every clip, with its license](library/catalog.csv) · [Credits](library/CREDITS.md). The files are too large for this repository. |
+| **The library** | [Every clip, with its license](library/catalog.csv) · [Credits](library/CREDITS.md). The files are too large for this repository: get them at [jakevallens.com/motion](https://jakevallens.com/motion). |
 | **In this repository** | 144 studied moves in [clips](clips), with timings, descriptions and floor contacts |
 | **A body to try it on** | A free mannequin on the same skeleton, FBX and GLB, in the download packs |
 | **Convert your own** | [C3D marker dots to BVH](CONVERSION.md), here or on the converter page in a browser. [BVH to VRMA](vrma.py) |
@@ -38,11 +38,11 @@ python -I c3d2bvh.py input.c3d raw/example
 python -I check.py
 ```
 
-**Licenses** · The [MIT license](LICENSE) covers the tool and its documentation. Each motion keeps its own terms. Kyokushin recordings, pad tracks and Overarm Throwing Practice are CC0. ACCAD is CC BY 3.0. The 100STYLE walks, Jake Vallens cross and DeCIMo pushes are CC BY 4.0. Keep the credit and change details from each clip’s companion text file. The full library adds CMU recordings, which are free for research and commercial projects with CMU's acknowledgment, and Quaternius animation, which is CC0. The mapping, names and tags are CC BY 4.0, Jake Vallens.
+**Licenses** · The [MIT license](LICENSE) covers the tool and its documentation. Each motion keeps its own terms. Kyokushin recordings, pad tracks and Overarm Throwing Practice are CC0. ACCAD is CC BY 3.0. The 100STYLE walks, Jake Vallens cross and DeCIMo pushes are CC BY 4.0. Keep the credit and change details from each clip’s companion text file. The full library adds RoboMoCap (CC BY 4.0), OpenLoong and hhtools Parkour (Apache 2.0, modified), Quaternius animation (CC0) and CMU recordings, which are free for research and commercial projects with CMU's acknowledgment but may not be resold by themselves. The mapping, names and tags are CC BY 4.0, Jake Vallens.
 
 ### Browse and search offline
 
-Run `python -I make.py` with NumPy installed, then open `site/index.html` directly. The build checks the 227 studied clips and replaces the generated `site/` after validation. Keep local edits outside that folder. The site includes 218 BVH files in 144 moves. It excludes rough studies. Drag the player to turn, or focus it and use the arrow keys. Space pauses playback. The timeline buttons jump to frames. The downloads retain the source frame rate.
+Run `python -I make.py` with NumPy installed, then open `site/index.html` directly. The build checks the 227 studied clips and replaces the generated `site/` after validation. Keep local edits outside that folder. The site includes 218 BVH files in 144 moves. It excludes rough studies. Drag the player to turn, or focus it and use the arrow keys. Space pauses playback. The timeline buttons jump to frames. These studied clips keep the source frame rate. In the full library some long or fast recordings keep every second, third or fourth frame, as the catalog says.
 
 ```sh
 python -I find.py "someone blocks a kick to the head"

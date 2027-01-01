@@ -1,5 +1,6 @@
 """Offline, standard-library motion search."""
 import csv
+import functools
 import json
 import os
 import re
@@ -7,15 +8,15 @@ import sys
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parent
-NOTES=json.loads((ROOT/'motion-notes.json').read_text())
-with (ROOT/'catalog.csv').open() as stream:
+NOTES=json.loads((ROOT/'motion-notes.json').read_text(encoding='utf-8'))
+with (ROOT/'catalog.csv').open(encoding='utf-8') as stream:
     MOVES={r['id']:r for r in csv.DictReader(stream)}
 
 # The whole library, one row a clip. The files themselves live outside this repository.
 FULL_FILE=ROOT/'library'/'catalog.csv'
 FULL={}
 if FULL_FILE.exists():
-    with FULL_FILE.open() as stream:
+    with FULL_FILE.open(encoding='utf-8') as stream:
         FULL={r['id']:r for r in csv.DictReader(stream)}
 FORMATS=('glb-body','fbx','bvh','glb','vrma')
 # The public address of the library's files. Without it, answers give the file's name inside the library.
@@ -74,25 +75,35 @@ def stems(w):
     return [x for x in dict.fromkeys(options) if len(x)>2]
 
 
+@functools.lru_cache(maxsize=1)
+def prepared():
+    """The words of every clip, made once."""
+    out=[]
+    for key,r in FULL.items():
+        tags=words(r['keywords']+' '+r['kind']+' '+r['source']+' '+r['license'])+(['pair','two','person'] if r['partner'] else [])
+        out.append((key,r['source'],words(re.sub(r' · take \d+$','',r['name'])),tuple(dict.fromkeys(tags))))
+    return out
+
+
+def fits(stem,known):
+    return stem[0] in known or any(t.startswith(x) for x in stem for t in known)
+
+
 def search_full(query,limit):
     """Every word must fit the name or the search words. One result for each kind of move, with its number of takes."""
     tokens=[w for w in dict.fromkeys(words(query)) if w not in IGNORE]
     if not tokens:
         return []
     groups={}
-    for key,r in FULL.items():
-        name=words(re.sub(r' · take \d+$','',r['name']))
-        tags=words(r['keywords']+' '+r['kind']+' '+r['source']+' '+r['license'])
-        if r['partner']:
-            tags+=['pair','two','person']
-        fit=lambda w,known:w in known or any(t.startswith(x) for x in stems(w) for t in known)
+    tokens=[stems(w) or [w] for w in tokens]
+    for key,source,name,tags in prepared():
         score=0
         for w in tokens:
-            if fit(w,name):score+=4
-            elif fit(w,tags):score+=1
+            if fits(w,name):score+=4
+            elif fits(w,tags):score+=1
             else:break
         else:
-            group=groups.setdefault((r['source'],tuple(name)),[score-.05*len(name),key,0])
+            group=groups.setdefault((source,tuple(name)),[score-.05*len(name),key,0])
             group[2]+=1
     return [dict(get_credit(k),name=re.sub(r' · take \d+$','',FULL[k]['name']),takes=n,partner=FULL[k]['partner'],
                  files=get_motion(k)['files']) for _,k,n in sorted(groups.values(),key=lambda x:(-x[0],x[1]))[:limit]]

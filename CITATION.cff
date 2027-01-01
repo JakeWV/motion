@@ -5,9 +5,8 @@ type: dataset
 authors:
   - family-names: Vallens
     given-names: Jake
-license: CC-BY-4.0
-abstract: "Human motion recordings and hand-made animation from many free sources, mapped to one 21-joint skeleton, named, tagged and checked, with the tools that did it. Each recording keeps its own license and credit."
+abstract: "Human motion recordings and hand-made animation from many free sources, mapped to one 21-joint skeleton, named, tagged and checked, with the C3D converter and the search tools. Each recording keeps its own license and credit: CC0, CC BY 3.0, CC BY 4.0, Apache 2.0 or the CMU terms. The mapping, names and tags are CC BY 4.0."
 keywords: [motion capture, animation, human motion, BVH, FBX, GLB, VRMA, text-to-motion, game development]
 url: "https://jakevallens.com/motion"
 version: 1.0.0
-date-released: 2026-12-31
+date-released: 2027-01-01

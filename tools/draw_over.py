@@ -13,12 +13,13 @@ ANGLES = {"front": 0, "three-quarter": 40, "side": 90}
 if "--" in sys.argv:
     MOVE, OUTPUT = sys.argv[sys.argv.index("--") + 1:][:2]
 
-for thing in list(bpy.data.objects):
-    bpy.data.objects.remove(thing, do_unlink=True)
-scene = bpy.context.scene
+# A scene of its own, so that nothing in your file is touched. Delete the scene when you are done.
+old = set(bpy.data.actions)
+scene = bpy.data.scenes.new("Pictures to draw over")
+bpy.context.window.scene = scene
 scene.render.fps, scene.render.fps_base = 24, 1      # set first, so the move comes in at 24 a second
 bpy.ops.import_scene.gltf(filepath=MOVE)
-last = max(a.frame_range[1] for a in bpy.data.actions)
+last = max(a.frame_range[1] for a in set(bpy.data.actions) - old)
 scene.frame_start, scene.frame_end = 1, max(1, int(last))
 
 # Find the space the move needs, then a flat camera that holds all of it.
