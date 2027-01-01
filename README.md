@@ -1,6 +1,6 @@
 # Project Motion: free motion capture and game animations
 
-**8,404 free human moves on one skeleton.** 112 hours in 9,212 clips, with a body included, as BVH, FBX, GLB and VRMA, each with a plain name, search words, license and credit. By Jake Vallens.
+**8,411 free human moves on one skeleton.** 113 hours in 9,234 clips, with a body included, as BVH, FBX, GLB and VRMA, each with a plain name, search words, license and credit. By Jake Vallens.
 
 Free recordings of human motion are spread over many sites and skeletons, and some exist only as raw marker dots. Project Motion brings ten sources onto one 21-joint skeleton and includes the converter for marker dots, the checks and the search. Browse, preview and download at [jakevallens.com/motion](https://jakevallens.com/motion).
 

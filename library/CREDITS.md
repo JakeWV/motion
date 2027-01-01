@@ -4,7 +4,7 @@ Copy the credit of each source you use.
 
 ## Kyokushin
 
-1,601 moves. License: [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+1,608 moves. License: [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 > Kyokushin karate motion capture by Agnieszka Szczęsna, Monika Błaszczyszyn and Magdalena Pawlyta, https://doi.org/10.6084/m9.figshare.c.4981073. License: CC0, https://creativecommons.org/publicdomain/zero/1.0/. Changed: Mapped to the shared skeleton, cleaned and tagged by Jake Vallens, Project Motion (https://jakevallens.com/motion), CC BY 4.0.
 
@@ -28,13 +28,13 @@ Copy the credit of each source you use.
 
 ## ACCAD
 
-279 moves. License: [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+280 moves. License: [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
 
 > "Open Motion Project", motion capture data made available by the Advanced Computing Center for the Arts and Design (ACCAD) at The Ohio State University, https://accad.osu.edu/research/motion-lab/mocap-system-and-data. License: CC BY 3.0, https://creativecommons.org/licenses/by/3.0/. Changed: Mapped to the shared skeleton, cleaned and tagged by Jake Vallens, Project Motion (https://jakevallens.com/motion), CC BY 4.0.
 
 ## 100STYLE
 
-794 moves. License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+793 moves. License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 > "100STYLE Dataset" by Ian Mason, Sebastian Starke and Taku Komura, https://doi.org/10.5281/zenodo.8127870. License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Changed: Mapped to the shared skeleton, cleaned and tagged by Jake Vallens, Project Motion (https://jakevallens.com/motion), CC BY 4.0.
 
