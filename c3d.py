@@ -28,7 +28,7 @@ def read(data, labels_only=False):
     scale = float(floats(data[12:16])[0])
     rate = float(floats(data[20:24])[0])
     stop = (struct.unpack_from(endian+'H', data, 16)[0]-1)*512
-    require(0 < rate < 1e6 and 0 < abs(scale) < 1e6 and n and start+4 < stop < len(data))
+    require(10 <= rate <= 2000 and 0 < abs(scale) < 1e6 and n and start+4 < stop < len(data))
     groups, params = {}, {}
     i = start+4
     while i+2 <= stop:

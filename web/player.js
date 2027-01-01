@@ -76,7 +76,7 @@ function bodies(g,people,center,sn,cs,scale,w,h,low,dpr){
  return true;
 }
 function draw(s){
- if(!s.data||!rig)return;
+ if(!s.data||!s.meta||!rig)return;   // closed, or still loading
  const c=s.canvas,g=c.getContext('2d'),dpr=Math.min(devicePixelRatio,2);
  const w=c.clientWidth,h=c.clientHeight;
  if(!w||!h)return;
@@ -88,8 +88,8 @@ function draw(s){
  if(s.range){meter(s.range,frame);s.output.value=(frame/m.rate).toFixed(2)+' s'}
  const center=pts[0].map((v,i)=>m.people===2?(v+pts[28][i])*.5:v);
  // The highest point of the whole move decides the size, so that nobody jumps out of the picture.
- if(s.peakOf!==s.data){s.peakOf=s.data;s.peak=1.9;const step=Math.max(1,Math.ceil(m.n/40));for(let f=0;f<m.n;f+=step)for(let j=0;j<m.people;j++)for(const p of pose(s,j,f).pts)s.peak=Math.max(s.peak,p[1]+.06)}
- let low=s.ground??(s.small?.848:.86);const scale=Math.min(h*(s.small?.405:.41),h*(low-.035)/s.peak,w/(m.people===2?3.32:2.62))*(s.zoom||1);
+ if(s.peakOf!==s.data){s.peakOf=s.data;s.peak=1.9;s.wide=0;const step=Math.max(1,Math.ceil(m.n/40));for(let f=0;f<m.n;f+=step)for(let j=0;j<m.people;j++){const q=pose(s,j,f).pts,o=m.people===2?pose(s,1-j,f).pts[0]:q[0],x=(q[0][0]+o[0])/2,z=(q[0][2]+o[2])/2;for(const p of q){s.peak=Math.max(s.peak,p[1]+.06);s.wide=Math.max(s.wide,Math.hypot(p[0]-x,p[2]-z))}}}
+ let low=s.ground??(s.small?.848:.86);const scale=Math.min(h*(s.small?.405:.41),h*(low-.035)/s.peak,w/Math.max(m.people===2?3.32:2.62,2*s.wide+.1))*(s.zoom||1);
  // In a tall picture the figure moves up to the middle.
  if(!s.small&&s.ground===undefined)low=Math.min(low,.53+.95*scale/h);
  const sn=Math.sin(s.angle),cs=Math.cos(s.angle);

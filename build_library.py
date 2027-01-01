@@ -12,7 +12,7 @@ def trail(name):
     """The joint whose path the viewer can show: the foot of a kick, otherwise a hand."""
     low=name.lower().split(', opponent')[0]
     side='Left' if re.search(r'\bleft\b',low) and not re.search(r'\bright\b',low) else 'Right'
-    return body_web.NAMES.index(side+('Foot' if re.search(r'\b(kick|knee|roundhouse|soccer)',low) else 'Hand'))
+    return body_web.NAMES.index(side+('Foot' if re.search(r'(?<!of )\b(side)?kick(s|ing|ed)?\b|\bknee (strike|kick)|\bknees?\b(?! to| on| down)(?=.*(strike|hit))|\broundhouse\b|\bsoccer\b',low) else 'Hand'))
 
 
 FIRST=['Right high roundhouse kick, opponent answers with arm guard','Run','Back flip','Dance, loop','Overarm throw','Zombie walk forward, loop','Jump kick','Salsa dance','Sprint, loop','Sword regular combo','Jog to flip','Carry a heavy box',

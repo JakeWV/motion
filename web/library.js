@@ -40,7 +40,12 @@ const ICONS={"search": "<circle cx=\"10\" cy=\"10\" r=\"7.4\"/><path d=\"m16 16 
    const loose=!list.length&&near.length>0;
    if(loose){const best=Math.max(...near.map(x=>x[2]));list=near.filter(x=>x[2]===best)}
    if(query.length)list.sort((a,b)=>b[0]-a[0]);
-   found=list.map(x=>x[1]);const by=el('sort').selectedIndex,long=m=>m.takes[0][1];
+   found=list.map(x=>x[1]);const by=el('sort').selectedIndex,loops=query.some(w=>['loop','looping','seamless','cycle'].includes(w));
+   // The card shows, sorts by and opens the take that was asked for, not always the first one.
+   const at=(m,good)=>Math.max(0,m.takes.findIndex(good)),longest=m=>Math.max(...m.takes.map(t=>t[1])),shortest=m=>Math.min(...m.takes.map(t=>t[1]));
+   for(const m of moves)m.lead=0;
+   for(const m of found)m.lead=by===1?at(m,t=>t[1]===shortest(m)):by===2?at(m,t=>t[1]===longest(m)):loops?at(m,t=>t[9]):0;
+   const long=m=>m.takes[m.lead][1];
    if(by)found.sort((a,b)=>by===3?a.name.localeCompare(b.name):(by===1?1:-1)*(long(a)-long(b)));
    shown=0;grid.replaceChildren();more();
    const n=found.reduce((a,m)=>a+m.takes.length,0);
@@ -54,13 +59,13 @@ const ICONS={"search": "<circle cx=\"10\" cy=\"10\" r=\"7.4\"/><path d=\"m16 16 
  const colour=t=>[...file(t)].reduce((a,c)=>a+c.charCodeAt(0),0)%3===0?1:0;
  function more(){
    for(const m of found.slice(shown,shown+36)){
-     const a=document.createElement('article'),t=m.takes[0],b=document.createElement('button');
+     const a=document.createElement('article'),t=m.takes[m.lead||0],b=document.createElement('button');
      a.className='card';a.innerHTML=`<a class="main"><span class="thumb"><img loading="lazy" width="572" height="400" alt="">${t[5]===2?`<span class="pair">${icon('users')} 2</span>`:''}<span class="tag"></span></span><strong></strong><span class="cardmeta"><span></span><i></i><span></span><span></span></span></a>`;
      const link=a.firstChild,thumb=link.firstChild,meta=a.querySelector('.cardmeta').children;
      link.href=m.page+'.html';thumb.querySelector('img').src='pictures/'+file(t)+'.webp?v='+data.v;a.querySelector('.tag').textContent=m.takes.length>1?m.takes.length+' takes':t[1].toFixed(1)+' s';
      a.querySelector('strong').textContent=m.name;meta[0].textContent=m.kind[0].toUpperCase()+m.kind.slice(1);meta[2].textContent=data.credits[m.credit][0];meta[3].textContent=t[6]+' fps';
      b.className='round save';b.dataset.save=m.page;b.dataset.name=m.name;b.innerHTML=icon('bookmark');b.onclick=()=>keep(m);
-     link.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();open(m)};
+     link.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();open(m,m.lead||0)};
      // The picture starts to move under the mouse.
      thumb.onpointerenter=e=>{if(e.pointerType!=='mouse'||matchMedia('(prefers-reduced-motion: reduce)').matches||thumb.querySelector('canvas'))return;const c=document.createElement('canvas');c.setAttribute('aria-hidden','true');c.dataset.paint=colour(t);c.dataset.managed='';clip(c,t,'hover-'+m.page+'-small');thumb.append(c);mount(c).play=true};
      thumb.onpointerleave=()=>{const c=thumb.querySelector('canvas');if(c){unmount(c);c.remove()}};
@@ -73,7 +78,7 @@ const ICONS={"search": "<circle cx=\"10\" cy=\"10\" r=\"7.4\"/><path d=\"m16 16 
  function take(k){
    const t=now.takes[k],[source,license,credit,method]=data.credits[now.credit],s=all.get('big'),two=t[5]===2;
    stage.dataset.paint=two?0:colour(now.takes[0]);clip(stage,t,'big');s.data=null;s.meta=null;s.who=0;s.loading=true;loadBin(s);
-   box.querySelector('[data-tool=people]').hidden=!two;
+   const who=box.querySelector('[data-tool=people]');who.hidden=!two;who.textContent='Both';who.setAttribute('aria-label','Show both people');
    el('move-type').textContent=now.kind+' / '+(two?'two people':'solo');
    const rows=[['Length',t[1].toFixed(2)+' s'],['Frame rate',t[6]+' fps'],['Repeats smoothly',t[9]?'Yes':'No'],['Travels',t[8]>=.3?t[8].toFixed(1)+' m':t[10]<.3?'Stays in place':'Returns to the start']];
    if(t[7]!==null)rows.push([two?'Closest at':'Key moment',t[7].toFixed(2)+' s']);

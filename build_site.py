@@ -129,7 +129,7 @@ def page(key,title,html,schema,about='',heading='',picture=''):
         head+=f'<link rel="canonical" href="{address}"><meta property="og:url" content="{address}">'
     (out/(key+'.html')).write_text((f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(full)}</title>{HIDE}{head}
-<noscript><style>.stage,.cards canvas,.search,#copy{{display:none}}</style></noscript><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -4 40 40'%3E%3Cpath d='M3 26L15 6M14 26L26 6M25 26L37 6' stroke='%23da5229' stroke-width='6'/%3E%3C/svg%3E"><link rel="stylesheet" href="{LOOK}"><script type="application/ld+json">{json.dumps(schema)}</script>
+<noscript><style>.stage,.cards canvas,.search,#copy,[data-copy],.saved,#sort,#chips,#more,.study button,.study input,#drop,#sample{{display:none!important}}</style></noscript><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -4 40 40'%3E%3Cpath d='M3 26L15 6M14 26L26 6M25 26L37 6' stroke='%23da5229' stroke-width='6'/%3E%3C/svg%3E"><link rel="stylesheet" href="{LOOK}"><script type="application/ld+json">{json.dumps(schema)}</script>
 <link rel="preload" href="body.json?v={version('body.npz')}" as="fetch" crossorigin><script defer src="{PLAY}"></script></head><body><a class="skip" href="#content">Skip to content</a>{BANNER}
 {top(key)}
 <main id="content" tabindex="-1">{html}</main>
@@ -363,6 +363,17 @@ def small(g):
     return f'<canvas data-key="{g[5]}-small" data-bin="poses/{re.sub("_a$","",t[0].split("/")[-1])}.bin{media()}" data-meta="{t[2]},{t[3]},{t[5]},{g[7]}" aria-hidden="true"></canvas>'
 
 
+def takes_named(v):
+    """1, 2, 3, 5 becomes 1 to 3, 5."""
+    runs=[]
+    for k in v:
+        if runs and runs[-1][1]==k-1:
+            runs[-1][1]=k
+        else:
+            runs.append([k,k])
+    return ', '.join(f'{a}' if a==b else f'{a}, {b}' if b==a+1 else f'{a} to {b}' for a,b in runs)
+
+
 def build_moves(index,topics,by):
     """One page for each kind of move, with all its takes."""
     at=index['base']
@@ -386,7 +397,13 @@ def build_moves(index,topics,by):
             rows+=f'<tr id="{t[0].split("/")[-1]}"><th scope="row"><a href="index.html#{t[0].split("/")[-1]}" aria-label="Preview take {k+1}">{k+1} ▶</a></th><td>{t[1]:.1f} s</td><td>{"yes" if t[9] else "no"}</td><td>{f"{t[8]:.1f} m" if t[8]>=.3 else "in place" if t[10]<.3 else "returns"}</td>{f"<td>{hit}</td>" if timed else ""}<td>{links}</td></tr>'
         first=takes[0]
         said=f'<p>What the performer was asked to do: {esc(note)}</p>' if note else ''
-        changes=esc(by[first[0].split('/')[-1]]['changes'])
+        notes={}
+        for k,t in enumerate(takes):
+            notes.setdefault(by[t[0].split('/')[-1]]['changes'],[]).append(k+1)
+        if len(notes)==1:
+            changes=esc(next(iter(notes)))
+        else:
+            changes='</p><ul class="notes">'+''.join(f'<li><b>{"Take" if len(v)==1 else "Takes"} {takes_named(v)}:</b> {esc(c)}</li>' for c,v in notes.items())+'</ul><p>'
         see=' · '.join(f'<a href="{k}.html">{esc(t)}</a>' for k,t in topics.get(key,{}).items())
         people='two people, recorded together' if two else 'one person'
         about=f'{name}: free {"two-person " if two else ""}animation with a body included, {len(takes)} {"take" if len(takes)==1 else "takes"}, {span}. {method[0].upper()+method[1:]}. FBX, BVH, GLB and VRMA for Unity, Unreal, Godot and Blender.'
@@ -611,3 +628,5 @@ if __name__=='__main__':
     build_pages()
     if ABSENT:
         print('NOT READY TO PUBLISH:',len(ABSENT),'packs are not made yet')
+        if os.environ.get('MOTION_RELEASE'):
+            raise SystemExit(1)

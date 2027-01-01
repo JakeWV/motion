@@ -50,3 +50,31 @@ body={k:hip.copy() for k in PARENT}
 body['Head'][:,2]=1
 v,_=nearest(hip+[0,.2,.5],body)
 np.testing.assert_allclose(length(v),.2)
+
+
+def test_brief():
+    """A short hold is taken out, a long one stays, and one that touches an end of the clip counts as going on."""
+    from pairs import brief
+    x=np.zeros(100);x[48:53]=.1
+    assert brief(x,100).max()<1e-9
+    x=np.zeros(200);x[60:140]=.1
+    assert abs(brief(x,100)[100]-.1)<1e-9
+    for end in (slice(0,5),slice(95,100)):
+        x=np.zeros(100);x[end]=.1
+        assert brief(x,100)[0 if end.start==0 else -1]>.09
+    for n in (1,2,3,10):
+        for hz in (10,250,2000):
+            assert brief(np.zeros(n),hz).shape==(n,)
+
+
+def test_unknown_markers():
+    """A file with names we do not know must list them whole, so that a visitor can map them."""
+    import json,web_convert
+    data=(Path(__file__).resolve().parent/'web/sample.c3d').read_bytes().replace(b'LFHD',b'QFHD').replace(b'LASI',b'QASI')
+    report=json.loads(web_convert.run(data,'x')[0])
+    names=report.get('labels',[])
+    assert report['ok'] or ('QFHD' in names and all(len(n)>1 for n in names)),names[:5]
+
+
+test_brief()
+test_unknown_markers()
