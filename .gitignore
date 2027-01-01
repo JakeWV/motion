@@ -9,3 +9,4 @@ raw/
 # built by build_site.py
 /site/
 web/engine/
+/release/

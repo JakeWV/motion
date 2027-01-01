@@ -56,7 +56,7 @@
    const gets=el('gets');gets.replaceChildren();
    for(const f of ['bvh','fbx','glb','vrma']){
      const names=t[5]===2?[t[0],t[0].replace(/_a$/,'_b')]:[t[0]];
-     names.forEach((n,i)=>{const a=document.createElement('a');a.href=data.base+f+'/'+n+'.'+f;a.download='';a.textContent=f.toUpperCase()+(names.length>1?' '+'AB'[i]:'')+' ↓';if(f==='bvh')a.className='primary';gets.append(a)});
+     names.forEach((n,i)=>{const a=document.createElement('a');a.href=data.base+f+'/'+n+'.'+f+(data.base.startsWith('http')?'?download=true':'');a.download='';a.textContent=f.toUpperCase()+(names.length>1?' '+'AB'[i]:'')+' ↓';if(f==='bvh')a.className='primary';gets.append(a)});
    }
    el('move-credit').textContent=credit+(credit.includes(license)?'':' License: '+license+'.')+' · Project Motion';
  }

@@ -31,6 +31,7 @@ class Check(HTMLParser):
             if link in attr:
                 dest=attr[link].split('#')[0]
                 if dest.startswith(('packs-full/','https://huggingface.co/')):continue
+                if dest.startswith('https://') and tag=='link':dest=dest.split('/motion/')[1] or 'index.html'
                 assert not dest.startswith('/') and (root/dest).exists(),dest
         if tag=='canvas' and attr.get('data-bin'):
             assert (root/attr['data-bin']).exists(),attr['data-bin']

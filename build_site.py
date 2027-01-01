@@ -96,6 +96,8 @@ def meta(k):
             'creditText':m['credit'],'distribution':{'@type':'DataDownload','contentUrl':base+'files/'+k+'.bvh','encodingFormat':'application/octet-stream'}}
 
 
+# Hugging Face shows a file in the browser unless it is asked for as a download.
+GET='?download=true' if os.environ.get('MOTION_PACKS','').startswith('http') else ''
 DOWNLOADS='downloads.html' if os.environ.get('MOTION_FULL') else 'packs/all.zip'
 
 
@@ -191,7 +193,7 @@ def build_topics():
         links=''
         for f in ('fbx','bvh','glb','vrma'):
             size=(full/f'packs/motion-{pack}-{f}.zip').stat().st_size/1e6
-            links+=f'<a href="{address}motion-{pack}-{f}.zip" download>{f.upper()} <small>{f"{size/1000:.1f} GB" if size>=1000 else f"{size:.0f} MB"}</small></a>'
+            links+=f'<a href="{address}motion-{pack}-{f}.zip{GET}" download>{f.upper()} <small>{f"{size/1000:.1f} GB" if size>=1000 else f"{size:.0f} MB"}</small></a>'
         done.append((key,title,count))
         about=f'{count:,} free {title[0].lower()+title[1:]} as FBX, BVH, GLB and VRMA for Unity, Unreal, Godot and Blender. {text}'
         page(key,title,f'''<article class="packs"><h1>Free {title[0].lower()+title[1:]}</h1>
@@ -227,7 +229,7 @@ def build_downloads(full):
         links=''
         for f in ('bvh','fbx','glb','vrma'):
             size=(full/f'packs/motion-{key}-{f}.zip').stat().st_size/1e6
-            links+=f'<a href="{address}motion-{key}-{f}.zip" download>{f.upper()} <small>{size/1000:.1f} GB</small></a>' if size>=1000 else f'<a href="{address}motion-{key}-{f}.zip" download>{f.upper()} <small>{size:.0f} MB</small></a>'
+            links+=f'<a href="{address}motion-{key}-{f}.zip{GET}" download>{f.upper()} <small>{size/1000:.1f} GB</small></a>' if size>=1000 else f'<a href="{address}motion-{key}-{f}.zip{GET}" download>{f.upper()} <small>{size:.0f} MB</small></a>'
         body+=f'<li><div><h2>{title}</h2><p>{text}. {count:,} clips.</p></div><div class="downloads">{links}</div></li>'
     page('downloads','Download packs',f'''<article class="packs"><h1>Download packs</h1>
 <p>Pick what you need, in the format your tool reads: <b>BVH</b> for Blender, <b>FBX</b> for Unity and Unreal, <b>GLB</b> for Godot, Defold and the web, <b>VRMA</b> for VRM avatars. Credits and licenses are inside each ZIP. A clip can be in more than one pack.</p>
