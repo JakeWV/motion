@@ -191,11 +191,13 @@ def share(picture,title):
     """The picture a link shows when somebody posts it."""
     if picture:
         return f'<meta property="og:image" content="{base}{picture}"><meta property="og:image:width" content="384"><meta property="og:image:height" content="288"><meta property="og:image:alt" content="{esc(title)}"><meta name="twitter:card" content="summary">'
-    return f'<meta property="og:image" content="{base}cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="One mannequin kicks high, the other blocks with both arms"><meta name="twitter:card" content="summary_large_image">'
+    return f'<meta property="og:image" content="{base}{COVER}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="One mannequin kicks high, the other blocks with both arms"><meta name="twitter:card" content="summary_large_image">'
 
 
 # The full site has an About page. Only the small one still jumps to its footer.
 FOOT='' if os.environ.get('MOTION_FULL') else ' id="about"'
+# A new picture gets a new address, so that nobody is shown an old stored one.
+COVER='cover.jpg?v='+hashlib.md5((root/'web/cover.jpg').read_bytes()).hexdigest()[:8]
 ABSENT=set()
 
 
@@ -335,7 +337,7 @@ def build_about(full):
     lead=[r for r in rows if not (r['partner'] and r['id'].endswith('_b'))]
     words=dict(zip(range(13),'no one two three four five six seven eight nine ten eleven twelve'.split()))
     n=len({r['source'] for r in rows})
-    text=(root/'web/about.html').read_text().replace('BLURB',(root/'web/blurb.txt').read_text())
+    text=(root/'web/about.html').read_text().replace('BLURB',(root/'web/blurb.txt').read_text()).replace('src="cover.jpg"',f'src="{COVER}"')
     for k,v in dict(MOVES=f'{len(lead):,}',SOURCES=words.get(n,str(n)),PAIRS=f"{sum(bool(r['partner']) for r in lead):,}",HOURS=f"{sum(float(r['seconds']) for r in rows)/3600:.0f}").items():
         text=text.replace('{'+k+'}',v)
     page('about','About',text,{'@context':'https://schema.org','@type':'AboutPage','name':'About Project Motion','creator':{'@type':'Person','name':'Jake Vallens'}},

@@ -31,7 +31,7 @@ class Check(HTMLParser):
         attr=dict(attrs)
         for link in ('href','src'):
             if link in attr:
-                dest=attr[link].split('#')[0]
+                dest=attr[link].split('#')[0].split('?')[0]
                 if tag=='a' and dest.startswith(('http://','https://')) or dest.startswith('data:'):continue
                 if dest.startswith(('packs-full/','full/','https://huggingface.co/')):continue
                 if dest.startswith('https://') and tag=='link':dest=dest.split('/motion/')[1] or 'index.html'
