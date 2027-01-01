@@ -30,7 +30,7 @@ function pose(s,who,frame){
 }
 // The mannequin, drawn by the graphics chip on one shared sheet and copied to each player.
 const skin=[[[.82,.805,.765],[.83,.31,.12]],[[.86,.36,.14],[.20,.20,.215]]];
-let gl,sheet,program,at={};
+let gl,sheet,program,glAt={};
 function startGl(){
  sheet=document.createElement('canvas');gl=sheet.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:true});
  if(!gl||gl.getParameter(gl.MAX_VERTEX_UNIFORM_VECTORS)<72){gl=null;return}
@@ -52,8 +52,8 @@ void main(){vec3 n=normalize(N);float q=.47+.58*max(0.,dot(n,vec3(-.38,.72,.58))
  const n3=new Int8Array(bytes(rig.normal).buffer),n4=new Int8Array(n3.length/3*4);for(let i=0;i<n3.length/3;i++)for(let c=0;c<3;c++)n4[4*i+c]=n3[3*i+c];
  {const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,n4,gl.STATIC_DRAW);const l=gl.getAttribLocation(program,'n');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,3,gl.BYTE,true,4,0)}
  give('j',bytes(rig.joint),4,gl.UNSIGNED_BYTE,false);give('w',bytes(rig.weight),4,gl.UNSIGNED_BYTE,true);
- const f=new Uint16Array(bytes(rig.face).buffer);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,f,gl.STATIC_DRAW);at.count=f.length;
- for(const k of ['B','C','V','S','K'])at[k]=gl.getUniformLocation(program,k);
+ const f=new Uint16Array(bytes(rig.face).buffer);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,f,gl.STATIC_DRAW);glAt.count=f.length;
+ for(const k of ['B','C','V','S','K'])glAt[k]=gl.getUniformLocation(program,k);
  gl.enable(gl.DEPTH_TEST);sheet.addEventListener('webglcontextlost',()=>{gl=null});
 }
 function bodies(g,people,center,sn,cs,scale,w,h,low,dpr){
@@ -62,13 +62,13 @@ function bodies(g,people,center,sn,cs,scale,w,h,low,dpr){
  const W=Math.round(w*dpr),H=Math.round(h*dpr);
  if(sheet.width<W||sheet.height<H){sheet.width=Math.max(sheet.width,W);sheet.height=Math.max(sheet.height,H)}
  gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
- gl.uniform3f(at.C,center[0],center[1],center[2]);gl.uniform3f(at.V,sn,cs,scale);gl.uniform3f(at.S,w,h,low);
+ gl.uniform3f(glAt.C,center[0],center[1],center[2]);gl.uniform3f(glAt.V,sn,cs,scale);gl.uniform3f(glAt.S,w,h,low);
  for(const [who,p] of people){
    const B=new Float32Array(252);
    for(let j=0;j<21;j++)for(let c=0;c<3;c++){const r=p.R[j],e=rig.rest[j],o=12*j+4*c;B[o]=r[3*c];B[o+1]=r[3*c+1];B[o+2]=r[3*c+2];B[o+3]=p.P[j][c]-(r[3*c]*e[0]+r[3*c+1]*e[1]+r[3*c+2]*e[2])}
-   gl.uniform4fv(at.B,B);
-   gl.uniform3fv(at.K,skin[who][0]);gl.drawElements(gl.TRIANGLES,rig.first,gl.UNSIGNED_SHORT,0);
-   gl.uniform3fv(at.K,skin[who][1]);gl.drawElements(gl.TRIANGLES,at.count-rig.first,gl.UNSIGNED_SHORT,rig.first*2);
+   gl.uniform4fv(glAt.B,B);
+   gl.uniform3fv(glAt.K,skin[who][0]);gl.drawElements(gl.TRIANGLES,rig.first,gl.UNSIGNED_SHORT,0);
+   gl.uniform3fv(glAt.K,skin[who][1]);gl.drawElements(gl.TRIANGLES,glAt.count-rig.first,gl.UNSIGNED_SHORT,rig.first*2);
  }
  g.drawImage(sheet,0,sheet.height-H,W,H,0,0,w,h);
  return true;

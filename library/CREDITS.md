@@ -1,46 +1,70 @@
 # Credits and licenses
 
+Copy the credit of each source you use.
+
 ## Kyokushin
 
-1,601 moves. License: CC0. Source: https://doi.org/10.6084/m9.figshare.c.4981073
+1,601 moves. License: [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 
-> Kyokushin karate motion capture, CC0. DOI 10.6084/m9.figshare.c.4981073. Retargeted by Jake Vallens.
+> Kyokushin karate motion capture by Agnieszka Szczęsna, Monika Błaszczyszyn and Magdalena Pawlyta, https://doi.org/10.6084/m9.figshare.c.4981073. License: CC0, https://creativecommons.org/publicdomain/zero/1.0/. Changed: Mapped to the shared skeleton, cleaned and tagged by Jake Vallens, Project Motion (https://jakevallens.com/motion), CC BY 4.0.
 
 ## DeCIMo
 
-1,255 moves. License: CC BY 4.0. 
+1,152 moves. License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-> Recorded by DeCIMo (Thomas Chatagnon), CC BY 4.0. Mapped, cleaned and tagged by Jake Vallens.
+> "Full Body Motion Capture of Single Individuals Following External Perturbations from Different Directions" by Thomas Chatagnon (DeCIMo), https://doi.org/10.5281/zenodo.10512652. License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Changed: Mapped to the shared skeleton, cleaned and tagged by Jake Vallens, Project Motion (https://jakevallens.com/motion), CC BY 4.0.
 
 ## Overarm
 
-133 moves. License: CC0. 
+56 moves. License: [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 
-> Overarm Throwing Practice, CC0. Mapped and tagged by Jake Vallens.
+> Overarm Throwing Practice (Figshare). License: CC0, https://creativecommons.org/publicdomain/zero/1.0/. Changed: Mapped to the shared skeleton, cleaned and tagged by Jake Vallens, Project Motion (https://jakevallens.com/motion), CC BY 4.0.
 
 ## Quaternius
 
-256 moves. License: CC0. Source: https://quaternius.com
+253 moves. License: [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 
-> Animated by Quaternius (Universal Animation Library 1 and 2), CC0. Mapped and tagged by Jake Vallens.
+> Universal Animation Library 1 and 2 by Quaternius, https://quaternius.com. License: CC0, https://creativecommons.org/publicdomain/zero/1.0/. Changed: Mapped to the shared skeleton, cleaned and tagged by Jake Vallens, Project Motion (https://jakevallens.com/motion), CC BY 4.0.
 
 ## ACCAD
 
-279 moves. License: CC BY 3.0. Source: https://accad.osu.edu/research/motion-lab/mocap-system-and-data
+279 moves. License: [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
 
-> Motion capture data made available by the Advanced Computing Center for the Arts and Design (ACCAD) at The Ohio State University. CC BY 3.0. Mapped and tagged by Jake Vallens.
+> "Open Motion Project", motion capture data made available by the Advanced Computing Center for the Arts and Design (ACCAD) at The Ohio State University, https://accad.osu.edu/research/motion-lab/mocap-system-and-data. License: CC BY 3.0, https://creativecommons.org/licenses/by/3.0/. Changed: Mapped to the shared skeleton, cleaned and tagged by Jake Vallens, Project Motion (https://jakevallens.com/motion), CC BY 4.0.
 
 ## 100STYLE
 
-794 moves. License: CC BY 4.0. Source: https://www.ianxmason.com/100style/
+794 moves. License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-> Recorded by Ian Mason, Sebastian Starke and Taku Komura (100STYLE), CC BY 4.0. Mapped, cleaned and tagged by Jake Vallens.
+> "100STYLE Dataset" by Ian Mason, Sebastian Starke and Taku Komura, https://doi.org/10.5281/zenodo.8127870. License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Changed: Mapped to the shared skeleton, cleaned and tagged by Jake Vallens, Project Motion (https://jakevallens.com/motion), CC BY 4.0.
 
 ## CMU
 
-2,288 moves. License: CMU terms: free for research and commercial projects. Source: http://mocap.cs.cmu.edu
+1,836 moves. License: [CMU terms, no resale of the data](http://mocap.cs.cmu.edu)
 
-> The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. BVH conversion by B. Hahne (cgspeed.com). Mapped and tagged by Jake Vallens.
+> The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. BVH conversion by Bruce Hahne (cgspeed.com). CMU terms: free for research and commercial projects. You may include the data in products you sell, but you may not resell the data itself, even in converted form. Changed: mapped to the shared skeleton, cleaned and tagged by Jake Vallens, Project Motion (https://jakevallens.com/motion). The CC BY 4.0 license of the mapping does not change CMU's terms for the recording.
+
+## RoboMoCap
+
+2,188 moves. License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+> "RoboMoCap: A Large-Scale Whole-Body Motion Capture Dataset with Egocentric Vision for Robot Learning" by Mayur Deshmukh, Junyi Li, Aaron Tung, Nikash Bhardwaj, Ademi Adeniji, Vincent Liu, Michael Cho and Jiafei Duan (BitRobot), https://huggingface.co/datasets/BitRobot/robomocap. License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Changed: Mapped to the shared skeleton, cleaned and tagged by Jake Vallens, Project Motion (https://jakevallens.com/motion), CC BY 4.0.
+
+## OpenLoong
+
+147 moves. License: [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0)
+
+> OpenLoong motion capture data, https://huggingface.co/datasets/OpenLoong/mocap_dataes. License: Apache 2.0, https://www.apache.org/licenses/LICENSE-2.0. Changed: Mapped to the shared skeleton, cleaned and tagged by Jake Vallens, Project Motion (https://jakevallens.com/motion), CC BY 4.0.
+
+## hhtools Parkour
+
+98 moves. License: [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0)
+
+> hhtools Parkour Mocap by YaojieShen, from the GLB edition by codepawl, https://huggingface.co/datasets/YaojieShen/hhtools_parkour_mocap. License: Apache 2.0, https://www.apache.org/licenses/LICENSE-2.0. Changed: Mapped to the shared skeleton, cleaned and tagged by Jake Vallens, Project Motion (https://jakevallens.com/motion), CC BY 4.0.
+
+## Mannequin
+
+Body by Quaternius, CC0, https://quaternius.com, reshaped to fit the skeleton.
 
 ## Mapping, cleaning, names and tags
 
