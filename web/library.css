@@ -173,3 +173,4 @@ aside{margin-top:30px}
 .help summary{cursor:pointer;color:#ad3b13;text-decoration:underline;text-underline-offset:4px;padding:8px 0}
 .note{font-size:14px;color:#63645f}
 #move{overflow-x:hidden}
+.draft{margin:14px 0 0;padding:8px 14px;border-radius:8px;background:#f4e6db;color:#8a3413;font-size:14px;max-width:none}

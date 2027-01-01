@@ -70,6 +70,7 @@ def packed(group):
             for f in files:z.write(clips/f,f)
     return files
 
+HIDE_GUIDE='<meta name="robots" content="noindex,nofollow">' if os.environ.get('MOTION_DRAFT') else ''
 if __name__=='__main__':
     files=[]
     for g in groups:files.extend(packed(g))
@@ -78,7 +79,7 @@ if __name__=='__main__':
     starter=(root/'starter.txt').read_text().split()
     if len(set(starter))!=30 or len(starter)!=30:
         raise ValueError('Choose exactly 30 different starter clips')
-    (out/'guide.html').write_text((root/'web/guide.html').read_text().replace('WHICH',(root/'web/which.html').read_text()))
+    (out/'guide.html').write_text((root/'web/guide.html').read_text().replace('WHICH',(root/'web/which.html').read_text()).replace('<title>',HIDE_GUIDE+'<title>',1))
     with zipfile.ZipFile(out/'packs/starter.zip','w',zipfile.ZIP_DEFLATED) as z:
         z.write(out/'guide.html','guide.html')
         for key in starter:
@@ -103,6 +104,12 @@ CATALOG='<a href="full-catalog.csv">Full catalog</a> · <a href="catalog.json">S
 DOWNLOADS='downloads.html' if os.environ.get('MOTION_FULL') else 'packs/all.zip'
 
 
+# A draft asks search engines to stay away and says that its downloads are not connected.
+DRAFT=bool(os.environ.get('MOTION_DRAFT'))
+HIDE='<meta name="robots" content="noindex,nofollow">' if DRAFT else ''
+BANNER='<p class="draft">Draft for review. The download buttons are not connected yet.</p>' if DRAFT else ''
+
+
 def page(key,title,html,schema,about='',heading=''):
     text=about or 'Free motion capture and animation on one skeleton, as BVH, FBX, GLB and VRMA. Free for commercial use with credit.'
     full=heading or title+' · Project Motion'
@@ -111,9 +118,9 @@ def page(key,title,html,schema,about='',heading=''):
         address=base+('' if key=='index' else key+'.html')
         head+=f'<link rel="canonical" href="{address}"><meta property="og:url" content="{address}">'
     (out/(key+'.html')).write_text((f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(full)}</title>{head}
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(full)}</title>{HIDE}{head}
 <noscript><style>.stage,.cards canvas,.search,#copy{{display:none}}</style></noscript><link rel="stylesheet" href="library.css"><script type="application/ld+json">{json.dumps(schema)}</script>
-<script defer src="player.js"></script></head><body>
+<script defer src="player.js"></script></head><body>{BANNER}
 <header><a class="logo" href="index.html"><svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true"><path d="M3 26L15 6M14 26L26 6M25 26L37 6" stroke="#da5229" stroke-width="6"/></svg>Project Motion</a>
 <nav><a href="index.html#library">Library</a><a href="convert.html">Convert C3D</a><a href="#about">About</a><a class="primary" href="DOWNLOADS">Download ↓</a></nav></header>
 <main>{html}</main>
