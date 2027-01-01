@@ -95,7 +95,7 @@ def meta(k):
 # Hugging Face shows a file in the browser unless it is asked for as a download.
 GET='?download=true' if os.environ.get('MOTION_PACKS','').startswith('http') else ''
 CATALOG='<h2>Data files</h2><p>These are for programs and researchers, and open as raw text.</p><ul class="plain">'+('<li><a href="full-catalog.csv" download>Full catalog, CSV</a>: every clip with its name, facts, license and credit. Also as <a href="full-catalog.json" download>JSON</a>.</li>' if os.environ.get('MOTION_FULL') else '')+'<li><a href="catalog.json" download>Studied clips, JSON</a>: 218 clips with descriptions and timings.</li><li><a href="croissant.json" download>Croissant file</a>: describes the dataset to machine learning tools.</li><li><a href="llms.txt">Text index</a>: a plain list of pages for AI assistants.</li></ul>'
-FOOTLINKS=''.join(f'<a href="{h}">{t}</a>' for h,t in ([('about.html','About'),('guide.html','Import guide'),('all-moves.html','All moves'),('convert.html','Convert C3D'),('downloads.html','Downloads'),('credits.html','Credits and licenses'),('ai.html','For developers and AI')] if os.environ.get('MOTION_FULL') else [('guide.html','Import guide'),('convert.html','Convert C3D'),('ai.html','For developers and AI')]))
+FOOTLINKS=''.join(f'<a href="{h}">{t}</a>' for h,t in ([('about.html','About'),('guide.html','Import guide'),('all-moves.html','All moves'),('convert.html','Convert C3D'),('downloads.html','Downloads'),('credits.html','Credits and licenses'),('ai.html','AI agents and developers')] if os.environ.get('MOTION_FULL') else [('guide.html','Import guide'),('convert.html','Convert C3D'),('ai.html','AI agents and developers')]))
 DOWNLOADS='downloads.html' if os.environ.get('MOTION_FULL') else 'packs/all.zip'
 
 
@@ -227,7 +227,7 @@ def icons(text):
     return re.sub(r'ICON:([a-z]+)',lambda m:f'<svg aria-hidden="true" viewBox="0 0 24 24">{ICONS[m[1]]}</svg>',text)
 
 
-MENU=[('index.html#library','Library','index'),('guide.html','Import guide','guide'),('credits.html','Licenses','credits'),('convert.html','Convert C3D','convert'),('about.html','About','about')]
+MENU=[('index.html#library','Library','index'),('guide.html','Import guide','guide'),('credits.html','Licenses','credits'),('convert.html','Convert C3D','convert'),('ai.html','AI agents','ai'),('about.html','About','about')]
 
 
 def top(key):
@@ -424,6 +424,7 @@ def build_moves(index,topics,by):
 <dl class="facts-row"><div><dt>Body</dt><dd>Included</dd></div><div><dt>People</dt><dd>{2 if two else 1}</dd></div><div><dt>Takes</dt><dd>{len(takes)}</dd></div><div><dt>Length</dt><dd>{span}</dd></div><div><dt>Frame rate</dt><dd>{rates} fps</dd></div><div><dt>License</dt><dd>{esc(license.split(",")[0])}</dd></div></dl>
 <h2 id="downloads" tabindex="-1">Download{" a take" if len(takes)>1 else ""}</h2><p><a href="guide.html">Which file do I need?</a> · <a href="#credit">Get the credit</a> · <a href="#recording">Recording notes</a></p>
 <div class="scroll"><table class="takes{" five" if timed else ""}"><thead><tr><th>Take</th><th>Length</th><th><span class="long">Repeats smoothly</span><span class="short">Repeats</span></th><th>Travels</th>{f"<th>{'Closest at' if two else 'Key moment'}</th>" if timed else ""}<th>Files</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="fetch">Or let your <a href="ai.html">AI agent or terminal</a> fetch it: <code>python3 motion.py get {re.sub('_a$','',first[0].split('/')[-1])} --for blender</code></p>
 <h2>Credit to paste into your project</h2><p id="credit">{esc(credit)}</p><button id="copy">Copy credit</button>
 <h2 id="recording">Recording notes</h2><div class="with-picture">{f'<img src="{picture}" width="572" height="400" loading="lazy" alt="{esc(name)}, shown on the free mannequin">' if picture else ''}<div><p>{method[0].upper()+method[1:]}, {people}. {changes}</p>{said}</div></div>
 {f"<h2>More like this</h2><p>{see}</p>" if see else ""}</article>''',
@@ -512,6 +513,7 @@ def build_downloads(full):
     body=''.join(f'<li><div><h2>{title}</h2><p>{line}. {len(packs[key][2]):,} clips.</p></div><div class="downloads">{pack_links(full,key)}</div></li>' for key,title,line,_ in THEMES)
     page('downloads','Download packs',f'''<article class="packs"><h1>Download packs</h1>
 <section class="first-pack"><h2>Try it first</h2><p>30 BVH clips and the import guide, in one small ZIP.</p><a class="primary" href="packs/starter.zip" download>Starter pack <small>{weight(out/"packs/starter.zip")}</small> ↓</a></section>
+<section class="first-pack"><h2>Only need a few moves?</h2><p>Ask your AI agent, or use one line in a terminal. Just those files land in your project, with the credit.</p><a class="outline" href="ai.html">How it works</a></section>
 <details class="help" style="margin:0 0 12px"><summary>Which file do I need?</summary>{(root/'web/which.html').read_text(encoding='utf-8')}</details>
 <p>Credits, licenses and a list of the clips are inside each ZIP. A clip can be in more than one pack. Each subject page has its own pack. <a href="full-catalog.csv" download>List of every clip, CSV ↓</a></p>
 <ul>{body}</ul>
@@ -565,19 +567,32 @@ def build_pages():
 <p hidden id="empty">We couldn't find a move matching those words and filters. Try <a href="pair-07_a.html">a kick and block</a>, <a href="walk.html">a walk</a> or <a href="cross.html">a punch</a>.</p>
 <noscript>Use your browser’s Find command to search these titles. Enable scripts for playback.</noscript>
 <div class="cards">{''.join(cards)}</div></section><script type="application/json" id="terms">{options}</script>''',data)
-    page('ai','For developers and AI',"""<article class="setup">
-<h1>For developers and AI</h1>
-<h2>Search from Claude or Codex</h2>
-<p>Open the Project Motion source folder in a terminal. You need Python 3.10 or later. Choose one of the last two lines for your client.</p>
-<pre>server="$PWD/mcp_server.py"
-claude mcp add --transport stdio motion -- python3 -I "$server"
-codex mcp add motion -- python3 -I "$server"</pre>
-<h2>Try a search</h2>
-<p>Restart the client. Ask it to find a light two-step push recovery, read the timing and give you the file path and credit.</p>
-<p>Use <code>search_motions</code> with a query. Pass a result ID to <code>get_motion</code> and <code>get_credit</code>. Each answer names the file inside the library, and gives a <code>local_path</code> when it is on your computer. Load both partners together.</p>
-<p>The server reads local files. Your AI client may send tool results to its provider. The local protocol was tested separately from the two apps.</p>
+    shutil.copyfile(root/'motion.py',out/'motion.py')
+    page('ai','Get motions from your AI agent',"""<article class="setup">
+<h1>Get one move, not the whole library</h1>
+<p>One small program finds a move and puts just that file into your project, with the credit beside it. It is for AI agents and for people. It needs Python 3.9 or later, and nothing else.</p>
+<h2>For Claude, Codex and other agents</h2>
+<p>Download <a href="motion.py" download>motion.py ↓</a>, then add it once. Use the line for your program.</p>
+<pre>curl -o ~/motion.py https://jakevallens.com/motion/motion.py
+claude mcp add --scope user motion -- python3 ~/motion.py mcp
+codex mcp add motion -- python3 ~/motion.py mcp</pre>
+<p>Then ask for what you need:</p>
+<blockquote>“I need a zombie that shambles in a loop, somebody getting knocked down, and a high kick that the other person blocks. Put them into assets/moves for Godot.”</blockquote>
+<p>The agent searches, looks at pictures of the moves, fetches the files it chose and tells you which credit to keep. It only writes inside the project it works in.</p>
+<h2>In a terminal</h2>
+<pre>python3 motion.py find "drunk walk"
+python3 motion.py find walk --loop --max-seconds 3
+python3 motion.py get cmu-13-13 --for blender
+python3 motion.py get "roundhouse kick blocked" --for unity --to Assets/Moves</pre>
+<p>Say which program you use: blender, unity, unreal, godot, three or vrm. Or name a format: glb-body, fbx-body, fbx, bvh, glb, vrma.</p>
+<h2>In your own code</h2>
+<p>Every file has an address of its own, so a program can load a move when it needs it. <a href="library.json">library.json ↗</a> lists all moves and the address they start from. <a href="full-catalog.csv">The catalog as CSV ↓</a> has every fact about each one.</p>
+<h2>Good to know</h2>
+<ul><li>Files come straight from Hugging Face, where the library is stored. A very large number of downloads in a short time can be slowed down there. Setting <code>HF_TOKEN</code> to your own free key raises that limit.</li>
+<li>Fetched moves stay in a cache on your computer, so they also work offline. <code>python3 motion.py cache</code> shows it, and <code>--clear</code> empties it.</li>
+<li><code>CREDITS.txt</code> is written beside your files and holds the credit each source asks for. Copy it into your own credits.</li></ul>
 CATALOG</article>""",
-         {'@context':'https://schema.org','@type':'TechArticle','headline':'Use it from Claude or Codex'})
+         {'@context':'https://schema.org','@type':'TechArticle','headline':'Get single moves from an AI agent, a terminal or your own code'})
     build_convert()
     build_full()
     for k,m in moves.items():
@@ -602,7 +617,7 @@ CATALOG</article>""",
 <p>{esc(m['grade_reason'])}</p>{related}</div><aside><div class="downloads">{opts}</div><h2>Credit · {m['license']}</h2>
 <p id="credit">{esc(m['credit'])} · Project Motion</p><a href="files/{k}.credits.txt">Full credit and source</a> <button id="copy">Copy credit</button><p>{esc(m['changes'])}</p></aside></div></article>''',meta(k),(m['name']+'. '+' '.join(m['descriptions']))+' Free motion capture as BVH, with timings.')
     (out/'catalog.json').write_text(json.dumps(list(moves.values()),ensure_ascii=False,indent=2),encoding='utf-8')
-    (out/'llms.txt').write_text('# Project Motion\n\n> Use it from Claude or Codex (ai.html). Turn C3D markers into BVH in the browser (convert.html). Each clip has a matching .json file. Free motion clips. full-catalog.csv lists the whole library, with licenses. Keep individual credits. Start paired clips together.\n\n'+full_index()+
+    (out/'llms.txt').write_text('# Project Motion\n\n> To find and fetch single motions, use motion.py (one file, Python 3.9, also an MCP server): see ai.html. Turn C3D markers into BVH in the browser (convert.html). Each clip has a matching .json file. Free motion clips. full-catalog.csv lists the whole library, with licenses. Keep individual credits. Start paired clips together.\n\n'+full_index()+
         '\n'.join(f'- [{m["name"]}]({base}{k}.html) — {m["license"]}' for k,m in moves.items()),encoding='utf-8')
     (out/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{esc(base+("" if k=="index" and base else k+".html"))}</loc></url>' for k in ['index','guide','ai','convert',*(['studied','downloads','credits','about','all-moves']+[t[0] for t in __import__('topics').PAGES]+[g[5] for g in json.loads((out/'library.json').read_text(encoding='utf-8'))['groups']] if os.environ.get('MOTION_FULL') else []),*moves])+'</urlset>',encoding='utf-8')
     cr=dict(data)

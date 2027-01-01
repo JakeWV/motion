@@ -10,7 +10,7 @@ Free recordings of human motion are spread over many sites and skeletons, and so
 | **In this repository** | 144 studied moves in [clips](clips), with timings, descriptions and floor contacts |
 | **A body to try it on** | A free mannequin on the same skeleton, FBX and GLB, in the download packs |
 | **Convert your own** | [C3D marker dots to BVH](CONVERSION.md), here or on the converter page in a browser. [BVH to VRMA](vrma.py) |
-| **Search** | `python -I find.py "zombie walk"`, or [connect Claude or Codex](#browse-and-search-offline) |
+| **Get one move** | `python3 motion.py get "zombie walk" --for blender` fetches just that file. [motion.py](motion.py) also connects Claude, Codex and other agents: [how](https://jakevallens.com/motion/ai.html) |
 
 ![Four frames of pair 07 from the BVHs. The striker in green lifts a foot, kicks toward the raised guard and recovers.](karate.png)
 

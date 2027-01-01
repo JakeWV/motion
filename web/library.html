@@ -1,6 +1,6 @@
 <div class="hero" id="top"><div><div class="eyebrow">Free motion library</div><h1>{MOVES} moves.<br>One skeleton<span>.</span></h1>
 <p class="lead">Preview human motion in 3D. Download a move for your own rig, or use the included mannequin. Free for commercial use, with credit where the source asks for it.</p>
-<div class="formats"><span>FBX</span><span>BVH</span><span>GLB</span><span>VRMA</span><a href="guide.html">Which format?ICON:arrow</a></div></div>
+<div class="formats"><span>FBX</span><span>BVH</span><span>GLB</span><span>VRMA</span><a href="guide.html">Which format?ICON:arrow</a><a href="ai.html">Use it from your AI agentICON:arrow</a></div></div>
 <section class="study" aria-label="Motion study: a sprint"><img src="HERO" width="1300" height="634" alt="Five moments of one sprint, the last one in orange" fetchpriority="high"><canvas id="strip" aria-hidden="true"></canvas>
 <div class="stamp"><i></i>Motion study &nbsp;/&nbsp; 01</div><a class="round expand" href="sprint-loop-animation.html" aria-label="Open the sprint">ICON:expand</a>
 <div class="herofoot" hidden><button class="play" id="hero-play" aria-label="Play sprint">ICON:play</button><b>Sprint</b><input type="range" id="scrub" aria-label="Sprint frame" min="0" max="20" value="6" step="1"><output class="time" id="frame">07 / 21</output></div></section></div>
@@ -15,9 +15,13 @@
 <div id="none" hidden><h3 id="why">No move fits those words.</h3><p>Try fewer, or a plainer one like <button data-try="kick">kick</button> <button data-try="dance">dance</button> <button data-try="fall">fall</button></p><button id="reset" class="outline">Show all moves</button></div>
 <button id="more" class="outline" hidden>Show more</button>
 <noscript><p class="note">These are 24 of {MOVES} moves. <a href="all-moves.html">See all of them by name ↗</a></p></noscript>
+<section class="agent" aria-labelledby="agent-title"><div><div class="eyebrow">One move at a time</div><h2 id="agent-title">Ask your AI for a move</h2>
+<p>Claude, Codex and other agents can search the library, look at the moves and put just the files you need into your project. The credit comes along.</p><a class="primary" href="ai.html">Set it up</a></div>
+<div class="talk"><p class="you">I need a zombie that shambles in a loop, and a high kick that the other person blocks. It’s for Godot.</p>
+<ul><li>anim-zombie-walk-fwd.glb</li><li>pair-0008.glb</li><li>CREDITS.txt</li></ul></div></section>
 TOPICS
 <section class="resources"><h2>More ways to use the library</h2><p>{HOURS} hours of motion in {FILES} files.</p>
-<p><a href="guide.html#draw">Draw over a move in 2D</a> · <a href="studied.html">144 moves with timings</a> · <a href="convert.html">Convert C3D to BVH</a> · <a href="ai.html">Search from Claude or Codex</a></p></section></section>
+<p><a href="guide.html#draw">Draw over a move in 2D</a> · <a href="studied.html">144 moves with timings</a> · <a href="convert.html">Convert C3D to BVH</a> · <a href="ai.html">Get moves from your AI agent</a></p></section></section>
 <dialog id="move" aria-labelledby="move-name"><form method="dialog"><button class="round" aria-label="Close" id="close">ICON:close</button></form><div id="detail">
 <div class="viewer"><span class="label">Drag to rotate</span><canvas data-key="big" data-bin="" data-meta="1,0,1" aria-label="3D preview. Drag or use the left and right arrow keys to rotate" tabindex="0"></canvas>
 <div class="controls"><button class="play" data-tool="play" aria-label="Pause"></button><input type="range" aria-label="Frame" min="0" max="1" value="0"><output class="time">0.00 s</output><button data-tool="slow" aria-pressed="false" aria-label="0.5× speed">0.5×</button><button data-tool="people" aria-label="Show both people">Both</button></div></div>

@@ -1,0 +1,121 @@
+"""motion.py against a small made-up library on this computer. No internet, standard library only."""
+import http.server
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import threading
+
+ROOT=Path(__file__).resolve().parent
+work=Path(tempfile.mkdtemp()).resolve()
+site=work/'site'
+game=work/'game'
+(site/'files/bvh/set').mkdir(parents=True)
+(site/'files/glb-body/set').mkdir(parents=True)
+(site/'pictures').mkdir()
+game.mkdir()
+seen=[]
+
+
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def __init__(self,*a,**k):
+        super().__init__(*a,directory=str(site),**k)
+
+    def log_message(self,*a):
+        pass
+
+    def do_GET(self):
+        seen.append((self.path,self.headers.get('Authorization')))
+        if 'short' in self.path:      # says more than it sends
+            self.send_response(200)
+            self.send_header('Content-Length','9999')
+            self.end_headers()
+            self.wfile.write(b'HIERARCHY cut')
+            return
+        super().do_GET()
+
+
+server=http.server.ThreadingHTTPServer(('localhost',0),Handler)
+threading.Thread(target=server.serve_forever,daemon=True).start()
+address=f'http://localhost:{server.server_port}/'
+take=lambda path,people=1,loop=0,seconds=2.:[path,seconds,10,0,0.,people,60.,None,1.,loop,1.]
+credit=[['Lab','CC0','Recorded by Ana Żółć, CC0.','recorded with markers']]
+groups=[['Zombie walk','walk',0,'undead horror',[take('set/z-1',loop=1)],'zombie',"",16],
+        ['Zombie walk, slow and long','walk',0,'undead',[take('set/z-2',seconds=90.)],'zombie-2',"",16],
+        ['High kick, opponent blocks','strike',0,'fight karate',[take('set/p-1_a',2),take('set/p-2_a',2)],'kick',"",19],
+        ['Broken','other',0,'broken',[take('set/short')],'broken',"",16],
+        ['Not a motion','other',0,'page',[take('set/page')],'page',"",16]]
+(site/'library.json').write_text(json.dumps(dict(v='abc',base=address+'files/',aliases={'kicks':'kick'},ignore=['a','the'],credits=credit,featured=[],groups=groups)),encoding='utf-8')
+for n in ('z-1','z-2','p-1_a','p-1_b'):
+    (site/f'files/bvh/set/{n}.bvh').write_text('HIERARCHY '+n)
+(site/'files/bvh/set/page.bvh').write_text('<html>sign in</html>')
+(site/'files/glb-body/set/p-1.glb').write_bytes(b'glTF two people')
+(site/'pictures/z-1.webp').write_bytes(b'RIFF picture')
+env=dict(os.environ,MOTION_SITE=address,MOTION_CACHE=str(work/'cache'),HF_TOKEN='secret-token')
+env.pop('MOTION_FOLDER',None)
+
+
+def run(*a,ok=True):
+    r=subprocess.run([sys.executable,'-I',str(ROOT/'motion.py'),*a],cwd=str(game),env=env,capture_output=True,text=True,encoding='utf-8')
+    assert (r.returncode==0)==ok,(a,r.stdout,r.stderr)
+    assert 'Traceback' not in r.stderr and 'secret-token' not in r.stdout+r.stderr,r.stderr
+    return r.stdout+r.stderr
+
+
+# Search: the short loop first, words in any form, filters, and nothing invented.
+assert [x['id'] for x in json.loads(run('find','zombie walking','--json'))]==['z-1','z-2']
+assert json.loads(run('find','kicks','--people','2','--json'))[0]['takes_like_this']==2
+assert 'Nothing fits' in run('find','submarine')
+# Fetch: two people are two files without a body, one file with.
+run('get','p-1','--for','bvh')
+assert {p.name for p in (game/'motions').glob('*.bvh')}=={'p-1_a.bvh','p-1_b.bvh'}
+run('get','p-1_a','--for','blender')
+text=(game/'motions/CREDITS.txt').read_text(encoding='utf-8')
+assert 'Ana Żółć' in text and 'Mannequin' in text and (game/'motions/p-1.glb').exists()
+# A second fetch comes from the cache. A different file of the same name is never overwritten.
+before=len(seen)
+run('get','p-1','--for','bvh')
+assert len(seen)==before
+(game/'motions/z-1.bvh').write_text('my own work')
+assert 'something else' in run('get','z-1','--for','bvh',ok=False)
+assert (game/'motions/z-1.bvh').read_text()=='my own work'
+# Half a file and a sign-in page are not motions, and leave nothing behind.
+for bad in ('short','page'):
+    run('get',bad,'--for','bvh','--to','bad',ok=False)
+assert not list((work/'cache').rglob('*.part')) and not (game/'bad').exists()
+# The key goes to its own server only.
+assert all(a is None for _,a in seen)
+
+# The agent's side.
+with subprocess.Popen([sys.executable,'-I',str(ROOT/'motion.py'),'mcp'],cwd=str(game),env=env,stdin=subprocess.PIPE,stdout=subprocess.PIPE) as client:
+    def say(method,id=1,**params):
+        client.stdin.write(json.dumps(dict(jsonrpc='2.0',id=id,method=method,params=params),ensure_ascii=False).encode()+b'\n')
+        client.stdin.flush()
+        return json.loads(client.stdout.readline())
+
+    def tool(name,**a):
+        return say('tools/call',name=name,arguments=a)['result']
+    assert say('initialize',protocolVersion='2025-06-18')['result']['serverInfo']['name']=='Project Motion'
+    assert {t['name'] for t in say('tools/list')['result']['tools']}=={'find_motions','show_motions','list_takes','fetch_motion'}
+    assert json.loads(tool('find_motions',query='zombie',loop=True)['content'][0]['text'])[0]['id']=='z-1'
+    assert tool('show_motions',ids=['z-1'])['content'][1]['type']=='image'
+    assert json.loads(tool('list_takes',id='p-1')['content'][0]['text'])['total']==2
+    got=json.loads(tool('fetch_motion',id='z-2',format='bvh',folder='assets/moves')['content'][0]['text'])
+    assert Path(got['files'][0])==game/'assets/moves/z-2.bvh' and 'Żółć' in got['credit']
+    for folder in ('../outside','/etc',str(work)):
+        assert tool('fetch_motion',id='z-2',format='bvh',folder=folder)['isError']
+    for a in (dict(),dict(query=5),dict(query='x',limit=True),dict(query='x',other=1)):
+        assert tool('find_motions',**a)['isError']
+    assert tool('no_such_tool')['isError'] and tool('fetch_motion',id='../../etc/passwd')['isError']
+    client.stdin.write(b'\xff\xfe not json\n')
+    client.stdin.flush()
+    assert json.loads(client.stdout.readline())['error']['code']==-32700
+    assert say('ping')['result']=={}
+    client.stdin.close()
+assert not (work/'outside').exists()
+server.shutdown()
+# With the server gone, the kept list and the kept moves still work.
+run('get','z-2','--for','bvh','--to','offline')
+print('motion.py: search, fetch, cache, credits, agent, limits: good')
