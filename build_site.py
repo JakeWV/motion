@@ -171,6 +171,8 @@ def build_full():
     (out/'library-body.html').unlink()
     build_downloads(Path(full))
     build_credits(Path(full))
+    if (root/'release.json').exists():
+        shutil.copyfile(root/'release.json',out/'release.json')
     build_about(Path(full))
     build_guide()
     build_missing()

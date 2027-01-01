@@ -2,9 +2,24 @@
   "title": "Project Motion: free human motion on one skeleton",
   "upload_type": "dataset",
   "description": "<p>Human motion recordings and hand-made animation from many free sources, mapped to one 21-joint skeleton, named, tagged and checked, with the tools that did it. This record holds the tools, the catalog and the studied clips. Each recording keeps its own license and credit, listed in the catalog and in library/CREDITS.md.</p>",
-  "creators": [{"name": "Vallens, Jake"}],
+  "creators": [
+    {
+      "name": "Vallens, Jake"
+    }
+  ],
   "license": "cc-by-4.0",
   "access_right": "open",
-  "keywords": ["motion capture", "animation", "human motion", "BVH", "FBX", "GLB", "VRMA", "text-to-motion", "game development"],
-  "notes": "The mapping, names and tags are CC BY 4.0. The tools are MIT. Recordings keep the license of their source."
+  "keywords": [
+    "motion capture",
+    "animation",
+    "human motion",
+    "BVH",
+    "FBX",
+    "GLB",
+    "VRMA",
+    "text-to-motion",
+    "game development"
+  ],
+  "notes": "The mapping, names and tags are CC BY 4.0. The tools are MIT. Recordings keep the license of their source.",
+  "version": "1.0.0"
 }
