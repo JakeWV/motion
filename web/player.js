@@ -1,8 +1,8 @@
 'use strict';
 const all=new Map(), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const colors=[['#62676a','#302f30','#16181a'],['#ff9862','#e26433','#a93516']];
-const bones=[[0,1,.112],[1,2,.125],[2,3,.136],[6,14,.084],[9,17,.095],[3,4,.059],
- [4,21,.097],[6,7,.061],[7,8,.047],[8,22,.048],[9,10,.082],[10,11,.059],[11,12,.04],[26,23,.038],
+const bones=[[0,1,.112],[1,2,.125],[2,3,.13],[6,14,.064],[9,17,.095],[3,4,.05],
+ [4,21,.076],[6,7,.061],[7,8,.047],[8,22,.048],[9,10,.082],[10,11,.059],[11,12,.04],[26,23,.038],
  [14,15,.061],[15,16,.047],[16,24,.048],[17,18,.082],[18,19,.059],[19,20,.04],[27,25,.038]];
 function loadPose(key,obj){
  const s=all.get(key),raw=atob(obj.data),v=new DataView(Uint8Array.from(raw,c=>c.charCodeAt(0)).buffer);
@@ -54,7 +54,9 @@ function draw(s){
    }
    for(let [a,b,r] of bones){
      let A=pos(a),B=pos(b);
-     if(a===4)B=B.map((x,i)=>A[i]+(x-A[i])*.55);
+     // The chest ends below the collar and the head starts above the joint, so that the neck shows.
+     if(a===2)B=B.map((x,i)=>A[i]+(x-A[i])*.08);
+     if(a===4){const at=t=>B.map((x,i)=>A[i]+(x-A[i])*t);[A,B]=[at(.27),at(.58)]}
      list.push([A,B,r,j]);
    }
  }
