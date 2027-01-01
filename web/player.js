@@ -174,6 +174,11 @@ if(copy)copy.onclick=async()=>{
  try{await navigator.clipboard.writeText(text);copy.textContent='Copied'}
  catch{const a=document.createElement('textarea');a.value=text;document.body.append(a);a.select();copy.textContent=document.execCommand('copy')?'Copied':'Select the credit above';a.remove()}
 };
+for(const b of document.querySelectorAll('[data-copy]'))b.onclick=async()=>{
+ const text=document.getElementById(b.dataset.copy).textContent,was=b.textContent;
+ try{await navigator.clipboard.writeText(text);b.textContent='Copied'}catch{b.textContent='Select the text'}
+ setTimeout(()=>b.textContent=was,1800);
+};
 const q=document.querySelector('#query');
 if(q){
  const [aliases,ignore]=JSON.parse(document.querySelector('#terms').textContent);

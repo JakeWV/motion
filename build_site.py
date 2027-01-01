@@ -79,7 +79,7 @@ if __name__=='__main__':
     starter=(root/'starter.txt').read_text().split()
     if len(set(starter))!=30 or len(starter)!=30:
         raise ValueError('Choose exactly 30 different starter clips')
-    (out/'guide.html').write_text((root/'web/guide.html').read_text().replace('WHICH',(root/'web/which.html').read_text()).replace('<title>',HIDE_GUIDE+'<title>',1))
+    (out/'guide.html').write_text((root/'web/guide.html').read_text().replace('WHICH',(root/'web/which.html').read_text()).replace('<title>',HIDE_GUIDE+'<title>',1).replace('\n'+re.search(r'<div class="poses">.*?</div>',(root/'web/guide.html').read_text())[0],''))
     with zipfile.ZipFile(out/'packs/starter.zip','w',zipfile.ZIP_DEFLATED) as z:
         z.write(out/'guide.html','guide.html')
         for key in starter:
@@ -122,10 +122,10 @@ def page(key,title,html,schema,about='',heading='',picture=''):
 <noscript><style>.stage,.cards canvas,.search,#copy{{display:none}}</style></noscript><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -4 40 40'%3E%3Cpath d='M3 26L15 6M14 26L26 6M25 26L37 6' stroke='%23da5229' stroke-width='6'/%3E%3C/svg%3E"><link rel="stylesheet" href="library.css"><script type="application/ld+json">{json.dumps(schema)}</script>
 <script defer src="player.js"></script></head><body>{BANNER}
 <header><a class="logo" href="index.html"><svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true"><path d="M3 26L15 6M14 26L26 6M25 26L37 6" stroke="#da5229" stroke-width="6"/></svg>Project Motion</a>
-<nav><a href="index.html#library">Library</a><a href="convert.html">Convert C3D</a><a href="ABOUT">About</a><a class="primary" href="DOWNLOADS">Download ↓</a></nav></header>
+<nav><a href="index.html#library">SEARCH</a><a href="convert.html">Convert C3D</a><a href="ABOUT">About</a><a class="primary" href="DOWNLOADS">Download ↓</a></nav></header>
 <main>{html}</main>
 <footer{FOOT}><h2>Project Motion</h2><p>A free library of human motion on one skeleton, for games, films and research. Made by Jake Vallens with AI agents, from recordings that labs and artists chose to share. Keep each move’s credit.</p>
-<a href="ABOUT">About</a> · <a href="guide.html">Import guide</a> · CREDITS<a href="ai.html">For developers and AI</a></footer></body></html>''').replace('DOWNLOADS',DOWNLOADS).replace('CATALOG',CATALOG).replace('CREDITS<a','<a href="downloads.html">Downloads</a> · <a href="credits.html">Credits and licenses</a> · <a' if os.environ.get('MOTION_FULL') else '<a').replace('ABOUT','about.html' if os.environ.get('MOTION_FULL') else '#about'))
+<a href="ABOUT">About</a> · <a href="guide.html">Import guide</a> · <a href="convert.html">Convert C3D</a> · CREDITS<a href="ai.html">For developers and AI</a></footer></body></html>''').replace('DOWNLOADS',DOWNLOADS).replace('CATALOG',CATALOG).replace('SEARCH','Search' if key=='index' else 'Library').replace('CREDITS<a','<a href="downloads.html">Downloads</a> · <a href="credits.html">Credits and licenses</a> · <a' if os.environ.get('MOTION_FULL') else '<a').replace('ABOUT','about.html' if os.environ.get('MOTION_FULL') else '#about'))
 
 
 def player(group,hero=False):
@@ -134,7 +134,7 @@ def player(group,hero=False):
     if len(n.get('files',[]))==2 or group in ('result','big'):tools.append(('people','Both'))
     buttons=''.join(f'<button data-tool="{k}" aria-label="{v}" aria-pressed="{str(k in ("turn","grid")).lower()}">{v}</button>' for k,v in tools)
     label='<a class="feature" href="pair-07_a.html"><small>FEATURED PAIR</small>High kick &amp; block ↗</a>' if hero else ''
-    return f'''<section class="stage">{label}<canvas data-key="{group}" aria-label="Rotating 3D motion preview. Drag to turn." tabindex="0"></canvas>
+    return f'''<section class="stage">{label}<canvas data-key="{group}" aria-label="Rotating 3D motion preview. Drag or use the left and right arrow keys to turn." tabindex="0"></canvas>
 <div class="controls"><button data-tool="play" aria-label="Pause">Ⅱ</button><button data-tool="back" aria-label="Previous frame">‹</button><button data-tool="next" aria-label="Next frame">›</button>
 <input type="range" aria-label="Frame" min="0" max="1" value="0"><output>0.00 s</output>{buttons}</div></section>'''
 
@@ -151,6 +151,8 @@ def build_convert():
             z.write(root/f,f)
     shutil.copyfile(root/'web/convert.js',out/'convert.js')
     shutil.copyfile(root/'tools/draw_over.py',out/'draw_over.py')
+    for k in (1,2,3):
+        shutil.copyfile(root/f'web/draw-{k}.webp',out/f'draw-{k}.webp')
     (out/'convert-worker.js').write_text((root/'web/convert-worker.js').read_text().replace('ENGINE_NUMPY',wheel.name))
     page('convert','Convert C3D to BVH',(root/'web/convert.html').read_text().replace('PLAYER',player('result')),
          {'@context':'https://schema.org','@type':'WebApplication','name':'C3D to BVH converter','applicationCategory':'MultimediaApplication',
@@ -214,8 +216,14 @@ def pack_links(full,pack):
     return ''.join(f'<a{" class=primary" if f=="glb-body" else ""} href="{address}motion-{pack}-{f}.zip{GET}" download>{label} <small>{weight(full/f"packs/motion-{pack}-{f}.zip")}</small></a>' for f,label in FORMATS if f in formats(pack))
 
 
+FIRST=['walk-animations','punch-animations','run-animations','kick-animations','dance-animations','zombie-animations']
+
+
 def topic_bar(done):
-    return '<section class="topics"><h2>Browse by subject</h2><p>'+' '.join(f'<a href="{k}.html">{t.replace(" animations","")} <small>{n:,}</small></a>' for k,t,n in done)+'</p></section>'
+    link=lambda d:f'<a href="{d[0]}.html">{d[1].replace(" animations","")} <small>{d[2]:,}</small></a>'
+    first=sorted((d for d in done if d[0] in FIRST),key=lambda d:FIRST.index(d[0]))
+    rest=[d for d in done if d[0] not in FIRST]
+    return '<section class="topics"><h2>Browse by subject</h2><p>'+' '.join(map(link,first))+'</p><details><summary>More subjects</summary><p>'+' '.join(map(link,rest))+'</p></details></section>'
 
 
 def build_topics():
@@ -246,12 +254,14 @@ def build_topics():
         more=''.join(f'<li><a href="{group(r)[5]}.html">{esc(name)}</a>{f" · {n} takes" if n>1 else ""}</li>' for r,name,n,_ in moves[12:])
         credits=dict.fromkeys((r['source'],r['license'].split(':')[0]) for r,_,_,_ in moves)
         wide=pages[key]!=key.replace('-animations','')
-        note=f'This is the wider pack “{packs[pages[key]][0]}”, {len(packs[pages[key]][2]):,} clips. It holds every move of this page.' if wide else f'Exactly the moves of this page, {len(packs[pages[key]][2]):,} clips.'
+        pack=packs[pages[key]]
+        named=pack[0] if wide else title
+        note=f'A bigger pack, {len(pack[2]):,} clips. It holds every move of this page and related ones.' if wide else f'Exactly the moves of this page, {len(pack[2]):,} clips.'
         head=title[0].lower()+title[1:]
         about=f'{count:,} free {head} with a body included, as FBX, BVH, GLB and VRMA for Unity, Unreal, Godot and Blender. {text}'
-        page(key,title,f'''<article class="packs"><h1>Free {head}</h1>
-<p>{text} <b>{count:,} moves</b> on one 21-joint skeleton, with a body or without. Free for commercial use, with credit where the source asks for it.</p>
-<div class="downloads">{pack_links(full,pages[key])}</div><p class="note">{note} <a href="guide.html">Which file do I need? ↗</a></p>
+        page(key,title,f'''<article class="packs"><div class="pack-intro"><div><h1>Free {head}</h1>
+<p>{text} <b>{count:,} moves</b> on one skeleton, with a body or without.</p><p class="note">Free for commercial use. Each move shows the credit it needs.</p></div>
+<section><h2>Pack: {named}</h2><p class="note">{note}</p><div class="downloads">{pack_links(full,pages[key])}</div><p class="note"><a href="guide.html">Which file do I need?</a></p></section></div>
 <div class="cards">{cards}</div>{f'<h2>More</h2><ul class="names">{more}</ul>' if more else ''}
 <p>Sources and licenses here: {", ".join(f"{a} ({b})" for a,b in credits)}. Each move shows its full credit.</p></article>{bar}''',
              {'@context':'https://schema.org','@type':'CollectionPage','name':'Free '+title.lower(),'description':about,'isPartOf':{'@type':'Dataset','name':'Project Motion full library'},'creator':{'@type':'Person','name':'Jake Vallens'}},
@@ -277,9 +287,10 @@ def build_moves(index,topics,by):
         source,license,credit,method=index['credits'][c]
         two=takes[0][5]==2
         spans=[t[1] for t in takes]
-        span=f'{min(spans):.1f} to {max(spans):.1f} seconds' if max(spans)-min(spans)>.05 else f'{spans[0]:.1f} seconds'
+        span=f'{min(spans):.1f} to {max(spans):.1f} s' if max(spans)-min(spans)>.05 else f'{spans[0]:.1f} s'
         rates='/'.join(f'{x:g}' for x in dict.fromkeys(t[6] for t in takes))
         rows=''
+        timed=any(t[7] is not None for t in takes)
         for k,t in enumerate(takes):
             stem=re.sub('_a$','',t[0]) if two else t[0]
             files=[('GLB with body',f'glb-body/{stem}.glb'),('FBX with body',f'fbx-body/{stem}.fbx')]
@@ -287,7 +298,7 @@ def build_moves(index,topics,by):
                 files+=[(f.upper()+(' '+w.upper() if two else ''),f'{f}/{stem}{"_"+w if two else ""}.{f}') for w in (('a','b') if two else ('',))]
             links=' '.join(f'<a href="{at}{f}{GET}" download>{label}</a>' for label,f in files)
             hit=f'{t[7]:.2f} s' if t[7] is not None else ''
-            rows+=f'<tr id="{t[0].split("/")[-1]}"><td><a href="index.html#{t[0].split("/")[-1]}">{k+1} ▶</a></td><td>{t[1]:.1f} s</td><td>{"yes" if t[9] else "no"}</td><td>{f"{t[8]:.1f} m" if t[8]>=.3 else "in place" if t[10]<.3 else "returns"}</td><td>{hit}</td><td>{links}</td></tr>'
+            rows+=f'<tr id="{t[0].split("/")[-1]}"><th scope="row"><a href="index.html#{t[0].split("/")[-1]}" aria-label="Preview take {k+1}">{k+1} ▶</a></th><td>{t[1]:.1f} s</td><td>{"yes" if t[9] else "no"}</td><td>{f"{t[8]:.1f} m" if t[8]>=.3 else "in place" if t[10]<.3 else "returns"}</td>{f"<td>{hit}</td>" if timed else ""}<td>{links}</td></tr>'
         first=takes[0]
         said=f'<p>What the performer was asked to do: {esc(note)}</p>' if note else ''
         changes=esc(by[first[0].split('/')[-1]]['changes'])
@@ -304,12 +315,13 @@ def build_moves(index,topics,by):
         stage=player('big').replace('data-key="big"',f'data-key="{key}" data-bin="previews-all/{re.sub("_a$","",first[0].split("/")[-1])}.bin" data-meta="{first[2]},{first[3]},{first[5]}"')
         if not two:
             stage=re.sub(r'<button data-tool="people".*?</button>','',stage)
-        page(key,name,f'''<article class="one"><a href="index.html#library">← Library</a><h1>{esc(name)}</h1>{stage}
-<dl class="facts-row"><div><dt>Body</dt><dd>Included</dd></div><div><dt>People</dt><dd>{2 if two else 1}</dd></div><div><dt>Takes</dt><dd>{len(takes)}</dd></div><div><dt>Length</dt><dd>{span}</dd></div><div><dt>Frames a second</dt><dd>{rates}</dd></div><div><dt>License</dt><dd>{esc(license)}</dd></div></dl>
-<div class="with-picture">{f'<img src="{picture}" width="384" height="288" loading="lazy" alt="{esc(name)}, shown on the free mannequin">' if picture else ''}<div><p>{method[0].upper()+method[1:]}, {people}. {changes}</p>{said}</div></div>
-<h2>Downloads</h2><div class="scroll"><table class="takes"><thead><tr><th>Take</th><th>Length</th><th>Repeats smoothly</th><th>Travels</th><th>{"Closest at" if two else "Key moment"}</th><th>Files</th></tr></thead><tbody>{rows}</tbody></table></div>
-<p><a href="guide.html">Which file do I need? ↗</a></p>
+        page(key,name,f'''<article class="one"><a href="index.html#library">← Library</a><div class="take-head"><h1>{esc(name)}</h1><a class="primary" href="#downloads">{f"See {len(takes)} takes" if len(takes)>1 else "Download"} ↓</a></div>{stage}
+{f'<p class="note">Preview of take 1: 6 seconds, starting at {first[4]:.1f} s. Downloads hold the full take.</p>' if first[1]>6.5 else ''}
+<dl class="facts-row"><div><dt>Body</dt><dd>Included</dd></div><div><dt>People</dt><dd>{2 if two else 1}</dd></div><div><dt>Takes</dt><dd>{len(takes)}</dd></div><div><dt>Length</dt><dd>{span}</dd></div><div><dt>Frame rate</dt><dd>{rates} fps</dd></div><div><dt>License</dt><dd>{esc(license.split(",")[0])}</dd></div></dl>
+<h2 id="downloads" tabindex="-1">Download{" a take" if len(takes)>1 else ""}</h2><p><a href="guide.html">Which file do I need?</a> · <a href="#credit">Get the credit</a> · <a href="#recording">Recording notes</a></p>
+<div class="scroll"><table class="takes{" five" if timed else ""}"><thead><tr><th>Take</th><th>Length</th><th><span class="long">Repeats smoothly</span><span class="short">Repeats</span></th><th>Travels</th>{f"<th>{'Closest at' if two else 'Key moment'}</th>" if timed else ""}<th>Files</th></tr></thead><tbody>{rows}</tbody></table></div>
 <h2>Credit to paste into your project</h2><p id="credit">{esc(credit)}</p><button id="copy">Copy credit</button>
+<h2 id="recording">Recording notes</h2><div class="with-picture">{f'<img src="{picture}" width="384" height="288" loading="lazy" alt="{esc(name)}, shown on the free mannequin">' if picture else ''}<div><p>{method[0].upper()+method[1:]}, {people}. {changes}</p>{said}</div></div>
 {f"<h2>More like this</h2><p>{see}</p>" if see else ""}</article>''',
              {'@context':'https://schema.org','@type':'Dataset','name':name+' animation','description':about,'license':SOURCES[source][1],'creditText':credit,**({'image':base+picture} if picture else {}),
               'isPartOf':{'@type':'Dataset','name':'Project Motion full library'},
@@ -323,7 +335,7 @@ def build_about(full):
     lead=[r for r in rows if not (r['partner'] and r['id'].endswith('_b'))]
     words=dict(zip(range(13),'no one two three four five six seven eight nine ten eleven twelve'.split()))
     n=len({r['source'] for r in rows})
-    text=(root/'web/about.html').read_text()
+    text=(root/'web/about.html').read_text().replace('BLURB',(root/'web/blurb.txt').read_text())
     for k,v in dict(MOVES=f'{len(lead):,}',SOURCES=words.get(n,str(n)),PAIRS=f"{sum(bool(r['partner']) for r in lead):,}",HOURS=f"{sum(float(r['seconds']) for r in rows)/3600:.0f}").items():
         text=text.replace('{'+k+'}',v)
     page('about','About',text,{'@context':'https://schema.org','@type':'AboutPage','name':'About Project Motion','creator':{'@type':'Person','name':'Jake Vallens'}},
@@ -360,8 +372,10 @@ def build_credits(full):
         license,address,_,link,method,must=SOURCES[name]
         changes=''.join(f'<li>{esc(c)}</li>' for c in dict.fromkeys(r['changes'] for r in mine))
         where=f' · <a href="{link}">Source ↗</a>' if link else ''
+        key='credit-'+re.sub('[^a-z0-9]+','-',name.lower())
         parts+=f'''<section><h2>{esc(name)}</h2><p>{len(mine):,} clips. {method[0].upper()+method[1:]}. <a href="{address}">{esc(license)} ↗</a>{where}</p>
-<p>{"Credit required" if must else "Credit is a courtesy"}: {esc(mine[0]['credit'])}</p><p>What was changed:</p><ul class="plain">{changes}</ul></section>'''
+<div class="copy-row"><button data-copy="{key}">Copy credit</button><span class="note">{"Credit required" if must else "Credit is a courtesy"}</span></div>
+<details><summary>Full credit and changes</summary><p id="{key}">{esc(mine[0]['credit'])}</p><ul class="plain">{changes}</ul></details></section>'''
     (out/'LICENSE-Apache-2.0.txt').write_bytes((root/'licenses/Apache-2.0.txt').read_bytes())
     page('credits','Credits and licenses',f'''<article class="one credits"><h1>Credits and licenses</h1>
 <p>Each recording keeps its own license. Copy the credit of every source you use. The clips from Apache 2.0 sources were all modified, and the <a href="LICENSE-Apache-2.0.txt">license text</a> is here.</p>{parts}
@@ -378,9 +392,9 @@ def build_downloads(full):
         packs,_=plan(list(csv.DictReader(f)))
     body=''.join(f'<li><div><h2>{title}</h2><p>{line}. {len(packs[key][2]):,} clips.</p></div><div class="downloads">{pack_links(full,key)}</div></li>' for key,title,line,_ in THEMES)
     page('downloads','Download packs',f'''<article class="packs"><h1>Download packs</h1>
-{(root/'web/which.html').read_text()}
-<p>Credits, licenses and a list of the clips are inside each ZIP. A clip can be in more than one pack. Each subject page has its own smaller pack.</p>
-<p><a href="packs/starter.zip" download>Starter pack: 30 BVH clips and the import guide ↓</a> · <a href="full-catalog.csv" download>List of every clip, CSV ↓</a></p>
+<section class="first-pack"><h2>Try it first</h2><p>30 BVH clips and the import guide, in one small ZIP.</p><a class="primary" href="packs/starter.zip" download>Starter pack <small>{weight(out/"packs/starter.zip")}</small> ↓</a></section>
+<details class="help" style="margin:0 0 12px"><summary>Which file do I need?</summary>{(root/'web/which.html').read_text()}</details>
+<p>Credits, licenses and a list of the clips are inside each ZIP. A clip can be in more than one pack. Each subject page has its own pack. <a href="full-catalog.csv" download>List of every clip, CSV ↓</a></p>
 <ul>{body}</ul>
 <h2>Only the body</h2><p>The mannequin on our skeleton, by Quaternius, CC0, reshaped to fit. Load it, then play any clip on it.</p>
 <div class="downloads"><a href="character/mannequin.fbx" download>FBX</a><a href="character/mannequin.glb" download>GLB</a></div></article>''',

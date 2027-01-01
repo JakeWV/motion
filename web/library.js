@@ -77,7 +77,6 @@
  for(const id of ['find','kinds','people','sources'])el(id).oninput=search;
  for(const b of document.querySelectorAll('[data-try]'))b.onclick=()=>{el('find').value=b.dataset.try;search()};
  el('more').onclick=more;
- new IntersectionObserver(e=>{if(e[0].isIntersecting&&shown&&shown<found.length&&shown<144)more()},{rootMargin:'600px'}).observe(el('more'));
  search();
  const id=location.hash.slice(1),is=t=>[t[0],t[0].replace(/_a$/,'_b')].some(x=>x.split('/').pop()===id),m=id&&moves.find(m=>m.takes.some(is));
  if(m)open(m,m.takes.findIndex(is));
