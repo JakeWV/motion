@@ -46,14 +46,16 @@ function show({json,bytes}){
    return;
  }
  zip=new Blob([bytes],{type:'application/zip'});shown=r;
+ const skipped=r.groups-r.rows.length/2,cut=r.preview.cut;
  const rough=r.rows.filter(x=>x.quality==='rough').length,people=r.rows.length/2;
- say(`Done. ${people} ${people===1?'person':'people'}, ${r.rows[0].frames} frames at ${+r.rows[0].fps.toFixed(2)} fps.`,rough?'warn':'good');
+ say(`Done. ${people} ${people===1?'person':'people'}, ${r.rows[0].frames} frames at ${+r.rows[0].fps.toFixed(2)} fps.`+(skipped>0?` ${skipped} more marker ${skipped===1?'group was':'groups were'} left out, because the names did not match a whole body.`:''),rough||skipped>0?'warn':'good');
+ at('shown').textContent=(people>2?'The preview shows the first two people. ':'')+(cut?`The preview shows the first ${cut.toFixed(0)} seconds. `:'')+(people>2||cut?'The files hold everything.':'');
  const list=at('files');list.replaceChildren();
  for(const row of r.rows){
    const li=document.createElement('li'),b=document.createElement('button'),p=document.createElement('p');
    b.textContent=`${r.name}-${row.output}.bvh ↓`;
    b.onclick=()=>save(new Blob([r.files[row.output]],{type:'text/plain'}),`${r.name}-${row.output}.bvh`);
-   p.textContent=(row.output.startsWith('standard')?'Shared skeleton. ':'The performer’s own proportions. ')+({checked:'Good fit.',usable:'Usable: ',rough:'Rough, look it over: '}[row.quality])+(row.quality==='checked'?'':plain(row.reason)+'.');
+   p.textContent=(row.output.startsWith('standard')?'Moved onto the shared skeleton, so reach and steps differ a little. ':'The performer’s own proportions. ')+'Fit to the dots: '+({checked:'good.',usable:'usable, ',rough:'rough, look it over, '}[row.quality])+(row.quality==='checked'?'':plain(row.reason)+'.');
    li.append(b,p);list.append(li);
  }
  at('result').hidden=false;
@@ -68,7 +70,9 @@ function save(blob,name){
 async function take(file){
  if(!file)return;
  if(!/\.c3d$/i.test(file.name)){say('Choose a .c3d file. Other formats are not read here.','bad');return}
- convert(file.name,await file.arrayBuffer());
+ if(file.size>256*2**20){say('This file is over 256 MB. Cut it into shorter takes first.','bad');return}
+ if(busy){say('Still converting the last file. One moment.','warn');return}
+ try{convert(file.name,await file.arrayBuffer())}catch{say('This browser could not open the file. It may be too large for this device.','bad')}
 }
 const drop=at('drop'),pick=at('pick');
 pick.onchange=()=>{take(pick.files[0]);pick.value=''};

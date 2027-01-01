@@ -27,11 +27,11 @@ def quaternion(m):
     return q*flip[:,None]
 
 
-def convert(source,out,credit='',rate=60):
+def convert(source,out,credit=''):
+    """Every frame of the source is kept, so a frame number means the same in all formats."""
     with source.open() as stream:
         m=bvh.read(stream)
     names=list(m.parent)
-    step=max(1,round(1/m.dt/rate))
     children={k:[names.index(c) for c in names if m.parent[c]==k] for k in names}
     blob,views,accessors=bytearray(),[],[]
 
@@ -45,8 +45,8 @@ def convert(source,out,credit='',rate=60):
         accessors.append(a)
         return len(accessors)-1
 
-    count=len(m.position['Hips'][::step])
-    clock=store(np.arange(count)*m.dt*step,'SCALAR',True)
+    count=len(m.position['Hips'])
+    clock=store(np.arange(count)*m.dt,'SCALAR',True)
     # The T-pose stands with its feet on the floor.
     def rest(k):
         return m.offset[k]*(m.parent[k] is not None)+(rest(m.parent[k]) if m.parent[k] else 0)
@@ -60,12 +60,12 @@ def convert(source,out,credit='',rate=60):
         nodes.append(node)
     samplers,channels=[],[]
     for i,k in enumerate(names):
-        world=m.rotation[k][::step]
+        world=m.rotation[k]
         up=m.parent[k]
-        local=m.rotation[up][::step].transpose(0,2,1)@world if up else world
+        local=m.rotation[up].transpose(0,2,1)@world if up else world
         tracks=[('rotation',store(quaternion(local),'VEC4'))]
         if not up:
-            tracks.append(('translation',store(m.position[k][::step],'VEC3')))
+            tracks.append(('translation',store(m.position[k],'VEC3')))
         for path,index in tracks:
             samplers.append(dict(input=clock,output=index,interpolation='LINEAR'))
             channels.append(dict(sampler=len(samplers)-1,target=dict(node=i,path=path)))

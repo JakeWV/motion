@@ -1,6 +1,7 @@
 """Offline, standard-library motion search."""
 import csv
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -16,7 +17,24 @@ FULL={}
 if FULL_FILE.exists():
     with FULL_FILE.open() as stream:
         FULL={r['id']:r for r in csv.DictReader(stream)}
-FORMATS=('bvh','fbx','glb','vrma')
+FORMATS=('glb-body','fbx','bvh','glb','vrma')
+# The public address of the library's files. Without it, answers give the file's name inside the library.
+PUBLIC=os.environ.get('MOTION_ADDRESS','')
+# Set MOTION_FILES to the folder of a downloaded copy of the library, and answers also give the path on this computer.
+LOCAL=os.environ.get('MOTION_FILES','')
+
+
+def files(r):
+    result={}
+    for f in FORMATS:
+        stem=r['path'][:-4]
+        if f=='glb-body' and r['partner']:
+            stem=re.sub('_[ab]$','',stem)
+        name=f'{f}/{stem}.{f.split("-")[0]}'
+        here=Path(LOCAL).expanduser()/name if LOCAL else None
+        found=bool(here and here.is_file())
+        result[f]=dict(file=name,**({'download_url':PUBLIC.rstrip('/')+'/'+name} if PUBLIC else {}),available_locally=found,**({'local_path':str(here)} if found else {}))
+    return result
 
 EXTRA={
     'walk':['A relaxed forward walk that loops with each stride.','Walk straight ahead at a steady pace.','A traveling walk cycle for a game character.'],
@@ -38,7 +56,7 @@ def words(s):
 def get_motion(key):
     if key not in MOVES and key in FULL:
         r=FULL[key]
-        return dict(**r,files={f:f'{f}/{r["path"][:-4]}.{f}' for f in FORMATS})
+        return dict(**r,files=files(r))
     r=MOVES[key]
     note=NOTES.get(key.split('_')[0],{})
     desc=EXTRA[key] if key in EXTRA else note['partner_descriptions' if key.endswith('_b') else 'descriptions']
@@ -103,7 +121,7 @@ def search_studied(query,limit=10):
         score+=2*(('block' in tokens or 'reaction' in tokens)==key.endswith('_b'))
         score+=int(key=='cross' and 'punch' in tokens)
         result.append((-score,key))
-    return [dict(get_credit(k),name=MOVES[k]['name'],partner=MOVES[k]['partner'],path='clips/'+k+'.bvh')
+    return [dict(get_credit(k),name=MOVES[k]['name'],partner=MOVES[k]['partner'],path='clips/'+k+'.bvh',local_path=str(ROOT/'clips'/(k+'.bvh')),available_locally=(ROOT/'clips'/(k+'.bvh')).is_file())
             for _,k in sorted(result)[:max(1,min(50,limit))]]
 
 

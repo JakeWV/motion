@@ -6,6 +6,10 @@ root=Path(__file__).resolve().parent
 sys.path.insert(0,str(root))
 from find import ALIASES,IGNORE
 
+def slug(text):
+    return re.sub('[^a-z0-9]+','-',text.lower()).strip('-')[:70].strip('-')
+
+
 def build(full,out,base='full/'):
     previews=json.loads((full/'previews.json').read_text())
     with (full/'catalog.csv').open() as f:
@@ -22,9 +26,22 @@ def build(full,out,base='full/'):
         group=groups.setdefault((name,r['kind'],credits.index(credit)),dict(words=set(),takes=[]))
         group['words'].update(re.findall('[a-z0-9]+',(r['keywords']+' '+r['original_file']).lower()))
         n,hit,start=previews[r['id']]
-        group['takes'].append([r['path'][:-4],float(r['seconds']),n,hit,start,2 if r['partner'] else 1])
+        group['takes'].append([r['path'][:-4],float(r['seconds']),n,hit,start,2 if r['partner'] else 1,float(r['fps']),
+                               float(r['hit_seconds']) if r['hit_seconds'] else None,float(r['travel_m']),int(r['loops']=='yes'),float(r['reach_m'])])
+        group.setdefault('note',r['instruction'])
+    used=set()
+    for (name,kind,c),g in groups.items():
+        page=slug(name)
+        if page in used:
+            page+='-'+slug(credits[c][0])
+        n=2
+        while page in used:
+            page=slug(name)+f'-{n}'
+            n+=1
+        used.add(page)
+        g['page']=page+'-animation'
     data=dict(base=base,credits=credits,aliases=ALIASES,ignore=sorted(IGNORE),
-              groups=[[name,kind,c,' '.join(sorted(g['words']-set(re.findall('[a-z0-9]+',name.lower())))),g['takes']]
+              groups=[[name,kind,c,' '.join(sorted(g['words']-set(re.findall('[a-z0-9]+',name.lower())))),g['takes'],g['page'],g['note']]
                       for (name,kind,c),g in groups.items()])
     (out/'library.json').write_text(json.dumps(data,separators=(',',':'),ensure_ascii=False))
     shutil.copytree(full/'previews',out/'previews-all',dirs_exist_ok=True)

@@ -24,7 +24,8 @@ def load_body(path):
     return dict(p=p,n=n,names=names,order=order,w=w/w.sum(1,keepdims=True),parts=[face[b['M']==k] for k in range(2)])
 
 
-def write(out,sources,body,credit='',rate=60):
+def write(out,sources,body,credit=''):
+    """Every frame of the source is kept, so a frame number means the same in all formats."""
     motions=[bvh.read(open(s)) for s in sources]
     blob,views,accessors=bytearray(),[],[]
 
@@ -57,9 +58,8 @@ def write(out,sources,body,credit='',rate=60):
     bind[:,3,:3]=[-rest[k] for k in joints]      # column-major in the file
     inverse=store(bind.reshape(-1,16),'MAT4','<f4')
     nodes,meshes,materials,skins,samplers,channels,roots=[],[],[],[],[],[],[]
-    step=max(1,round(1/m.dt/rate))
-    clock=store(np.arange(len(m.position['Hips'][::step]))*m.dt*step,'SCALAR','<f4',bounds=True)
-    accessors[clock].update(min=[0.0],max=[float((accessors[clock]['count']-1)*m.dt*step)])
+    clock=store(np.arange(len(m.position['Hips']))*m.dt,'SCALAR','<f4',bounds=True)
+    accessors[clock].update(min=[0.0],max=[float((accessors[clock]['count']-1)*m.dt)])
     for who,m in enumerate(motions):
         tag='' if len(motions)==1 else '_'+'AB'[who]
         base=len(nodes)
@@ -70,12 +70,12 @@ def write(out,sources,body,credit='',rate=60):
             if kids:
                 node['children']=kids
             nodes.append(node)
-            world=m.rotation[k][::step]
+            world=m.rotation[k]
             up=m.parent[k]
-            turn=m.rotation[up][::step].transpose(0,2,1)@world if up else world
+            turn=m.rotation[up].transpose(0,2,1)@world if up else world
             samplers.append(dict(input=clock,output=store(quaternion(turn),'VEC4','<f4'),interpolation='LINEAR'))
             channels.append(dict(sampler=len(samplers)-1,target=dict(node=base+joints.index(k),path='rotation')))
-        samplers.append(dict(input=clock,output=store(m.position['Hips'][::step],'VEC3','<f4'),interpolation='LINEAR'))
+        samplers.append(dict(input=clock,output=store(m.position['Hips'],'VEC3','<f4'),interpolation='LINEAR'))
         channels.append(dict(sampler=len(samplers)-1,target=dict(node=base,path='translation')))
         mats=[]
         for name,c in zip(('Body','Joints'),COLORS[who]):

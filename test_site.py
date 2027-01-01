@@ -19,7 +19,9 @@ assert (root/'packs/starter.zip').is_file()
 assert (root/'packs/all.zip').is_file()
 assert (root/'player.js').read_bytes()==(source/'web/player.js').read_bytes()
 pages=list(root.glob('*.html'))
-assert len(pages)==len(catalog)+4+(2+len(__import__('topics').PAGES))*(root/'studied.html').exists()
+full=json.loads((root/'library.json').read_text())['groups'] if (root/'library.json').exists() else []
+assert len({g[5] for g in full})==len(full)
+assert len(pages)==len(catalog)+4+(2+len(__import__('topics').PAGES)+len(full))*(root/'studied.html').exists()
 assert len(ElementTree.parse(root/'sitemap.xml').getroot())==len(pages)
 assert len(json.loads((root/'croissant.json').read_text())['distribution'])==len(catalog)+1
 
@@ -30,7 +32,7 @@ class Check(HTMLParser):
         for link in ('href','src'):
             if link in attr:
                 dest=attr[link].split('#')[0]
-                if dest.startswith(('packs-full/','https://huggingface.co/')):continue
+                if dest.startswith(('packs-full/','full/','https://huggingface.co/')):continue
                 if dest.startswith('https://') and tag=='link':dest=dest.split('/motion/')[1] or 'index.html'
                 assert not dest.startswith('/') and (root/dest).exists(),dest
         if tag=='canvas' and attr.get('data-bin'):

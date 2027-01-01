@@ -4,7 +4,7 @@ import re
 PAGES=[
  # file, heading, what it is good for, words that must fit, pack, kinds or sources allowed
  ('zombie-animations','Zombie animations','Shambling walks and runs in every direction, idles, a bite, a scratch and one that climbs out of the ground.',r'zombie','zombies-and-creatures'),
- ('fight-animations-two-people','Fight animations for two people','An attacker and a defender recorded together, so the kick arrives where the block is. Load both files at the same place and start them on the same frame.',r'two person.*(strike|defend|karate)|karate.*two person','fighting-pairs'),
+ ('fight-animations-two-people','Fight animations for two people','An attacker and a defender recorded together, so a block answers the kick that was really thrown. Distance and timing are theirs. On other bodies, adjust the contact. Load both files at the same place and start them on the same frame.',r'two person.*(strike|defend|karate)|karate.*two person','fighting-pairs'),
  ('punch-animations','Punch animations','Straight punches, jabs, crosses, hooks and uppercuts, in the air and against a partner.',r'\bpunch(?!.*kick)|uppercut|\bjab|\bhook\b','fighting-solo'),
  ('kick-animations','Kick animations','Front kicks, roundhouse kicks and spinning back kicks at three heights, left and right, recorded from karate fighters.',r'\bkick','fighting-solo'),
  ('roundhouse-kick-animations','Roundhouse kick animations','Low, middle and high, in the air, at a pad and against a partner who blocks.',r'roundhouse','fighting-pairs'),
@@ -23,7 +23,7 @@ PAGES=[
  ('climb-animations','Climbing animations','Ladders, ledges, playground equipment and pulling up.',r'\bclimb|ladder|ledge','jump-climb-sneak'),
  ('crawl-and-roll-animations','Crawl and roll animations','Crawling in four directions, forward rolls, lying down and getting up.',r'crawl|\broll\b|lay to idle|idle to lay|get up|kip up','jump-climb-sneak'),
  ('swim-animations','Swimming animations','Swimming forward, treading water and swimming motions on land.',r'\bswim','jump-climb-sneak'),
- ('parkour-animations','Flips, vaults and wall run animations','Back flips, cartwheels, wall runs, vaults and handstands.',r'flip|vault|wall run|cartwheel|handstand|acrobat|run ?up','jump-climb-sneak'),
+ ('parkour-animations','Parkour animations','Vaults over boxes and blocks, flips, cartwheels, wall runs and handstands.',r'flip|vault|wall run|cartwheel|handstand|acrobat|run ?up|balance beam|over a slope','jump-climb-sneak'),
  ('dance-animations','Dance animations','Modern dance, ballet, salsa, Charleston, chicken dance and freestyle.',r'\bdanc|pirouette|arabesque|salsa|charleston','dance-and-sport'),
  ('basketball-animations','Basketball animations','Dribbling, shooting, defending and signals.',r'basketball|dribbl','dance-and-sport'),
  ('sports-animations','Sports animations','Football, golf, baseball, soccer and basketball.',r'\bsport|golf|soccer|football|baseball','dance-and-sport'),
@@ -32,7 +32,7 @@ PAGES=[
  ('idle-animations','Idle animations','Standing still in many moods and styles, for characters who wait.',r'\bidle\b','everyday-and-social'),
  ('talk-and-gesture-animations','Talking and gesture animations','Conversations, waving, pointing, phone calls, arguing and greeting.',r'gesture|convers|\btalk|waving|\bwave|phone|shake hands|high.five|quarrel','everyday-and-social'),
  ('two-person-social-animations','Two people together','Handshakes, high fives, comforting, pulling somebody up, scrambling for the last seat.',r'human interaction','everyday-and-social'),
- ('pick-up-and-carry-animations','Pick up and carry animations','Lifting boxes, carrying suitcases, putting things down.',r'\bpick(?!et)|\blift (?!air)|\bcarry|suitcase|put down','everyday-and-social'),
+ ('pick-up-and-carry-animations','Pick up and carry animations','Lifting boxes, carrying suitcases, putting things down, alone and with a second person.',r'\bpick(?!et)|\blift (?!air)|\bcarry|suitcase|put down','carry-and-work'),
  ('work-and-chores-animations','Work and chores animations','Washing, sweeping, chopping, hammering, farming, fishing and mining.',r'\bwash|sweep|\bmop|chop|hammer|\bfarm|\bfish|mining|vacuum|paint','everyday-and-social'),
  ('animal-pantomime-animations','People acting as animals','Bear, chicken, cat, monkey, elephant, penguin and more, played by people.',r'pantomime|\banimal','zombies-and-creatures'),
  ('death-and-fall-animations','Fall and death animations','Falling, dying, being knocked back and getting up again.',r'\bdeath|\bfall(?!.*push)|knockback|lay to idle|kip up|\btrip\b|\bslip','pushed-and-hurt'),
@@ -44,7 +44,7 @@ BY_WORDS={'fight-animations-two-people','karate-animations','animal-pantomime-an
 
 
 def select(rows,page,pattern):
-    """The moves of one page: [row, name, takes], one for each name, most takes first."""
+    """The moves of one page: [row, name, takes, clip ids], one for each name, most takes first."""
     seen={}
     for r in rows:
         second=bool(r['partner']) and r['id'].endswith('_b')
@@ -65,6 +65,7 @@ def select(rows,page,pattern):
         name=re.sub(r' · take \d+$','',r['name'])
         if name in seen:
             seen[name][2]+=1
+            seen[name][3].append(r['id'])
         else:
-            seen[name]=[r,name,1]
+            seen[name]=[r,name,1,[r['id']]]
     return sorted(seen.values(),key=lambda e:-e[2])

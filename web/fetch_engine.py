@@ -40,6 +40,6 @@ It includes CPython, Python Software Foundation License: https://docs.python.org
 NumPy 2.4.6, BSD 3-Clause. Its license text is inside {WHEEL}, folder numpy-2.4.6.dist-info.
 
 Converter: Project Motion, Jake Vallens. See LICENSE in the project.
-Sample recording: Kyokushin karate motion capture, CC0. DOI 10.6084/m9.figshare.c.4981073
+Sample: artificial markers on the Project Motion skeleton, moved by a hand-animated kick from Quaternius, CC0. No person was measured.
 ''')
     print(sorted((f.name,f.stat().st_size) for f in out.iterdir()))

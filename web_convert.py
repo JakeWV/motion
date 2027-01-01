@@ -26,11 +26,14 @@ def preview(files):
         pts=[a[k] for k in PARENT]+[a[k]+r[k]@v for k,v in END.items()]
         pts+=[a[s+'Foot']+r[s+'Foot']@HEEL for s in ('Left','Right')]
         tracks.append(np.stack(pts,axis=1))
-    step=max(1,round(1/m.dt/60))
+    step=int(np.ceil(1/m.dt/60-1e-6))
     n=min(map(len,tracks))
-    data=np.stack([t[:n:step] for t in tracks],axis=1)[:3600]
+    whole=np.stack([t[:n:step] for t in tracks],axis=1)
+    data=whole[:3600]
+    # Kept near the middle, so a long walk never leaves the preview's range. The files are not moved.
+    data=data-data[0].mean(axis=(0,1))*[1,0,1]
     data=np.clip(np.rint(data*1000),-32000,32000)
-    return dict(n=len(data),people=len(tracks),rate=1/m.dt/step,tip=list(PARENT).index('RightHand'),hit=0,pad=False,
+    return dict(n=len(data),people=len(tracks),rate=1/m.dt/step,tip=list(PARENT).index('RightHand'),hit=0,pad=False,cut=3600*m.dt*step if len(whole)>3600 else 0,
                 data=base64.b64encode(data.astype('<i2').tobytes()).decode())
 
 def run(data,name='motion',names=''):
@@ -54,6 +57,7 @@ def run(data,name='motion',names=''):
         z.writestr('README.txt',NOTE+'person: the performer\'s own bone lengths\nstandard: the shared Project Motion skeleton\n'
                    +'\n'.join(f"{r['output']}: {r['quality']}. {r['reason']}" for r in rows)+'\n')
     keep=['output','layout','fps','frames','quality','reason']
-    result=dict(ok=True,name=stem,rows=[{k:(v.item() if hasattr(v,'item') else v) for k,v in r.items() if k in keep} for r in rows],
+    groups=len({l.rpartition(':')[0] for l in labels if ':' in l}) if any(':' in l for l in labels) else 1
+    result=dict(ok=True,name=stem,groups=max(groups,len(rows)//2),rows=[{k:(v.item() if hasattr(v,'item') else v) for k,v in r.items() if k in keep} for r in rows],
                 files=text,preview=preview([v for k,v in text.items() if k.startswith('standard')]))
     return json.dumps(result),buffer.getvalue()

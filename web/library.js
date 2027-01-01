@@ -6,7 +6,7 @@
  catch{el('total').value='The list could not load. Reload the page.';return}
  const words=v=>(v.toLowerCase().match(/[a-z0-9]+/g)||[]).map(w=>data.aliases[w]||w),skip=new Set([...data.ignore,'gets','getting','playing','guy','man','woman','very','then','while','into','onto','up','down','out','off'].filter(w=>!['up','down'].includes(w)));
  const stems=w=>[w,w.replace(/(ing|ed|es|s)$/,''),w.replace(/([a-z])\1(ing|ed)$/,'$1')].filter((x,i,a)=>x.length>2&&a.indexOf(x)===i);
- const moves=data.groups.map(([name,kind,credit,tags,takes],i)=>({i,name,kind,credit,takes,title:words(name),tags:[...words(tags),kind,...words(data.credits[credit][0]+' '+data.credits[credit][1])]}));
+ const moves=data.groups.map(([name,kind,credit,tags,takes,page],i)=>({i,name,kind,credit,takes,page,title:words(name),tags:[...words(tags),kind,...words(data.credits[credit][0]+' '+data.credits[credit][1])]}));
  // Mix the sources so that the first screen shows the range.
  const lanes=data.credits.map((_,c)=>{const l=moves.filter(m=>m.credit===c),step=Math.max(1,Math.floor(l.length/40));return l.map((m,k)=>[k%step,k,m]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2])});
  const order=[];
@@ -51,30 +51,33 @@
    const t=now.takes[k],[source,license,credit,method]=data.credits[now.credit],s=all.get('big');
    clip(stage,t,'big');s.frames=null;s.meta=null;s.who=0;s.loading=true;loadBin(s);
    box.querySelector('[data-tool=people]').hidden=t[5]<2;
-   const long=t[1]>6.5;
-   el('move-facts').textContent=`${t[1].toFixed(1)} seconds · ${t[5]===2?'two people':'one person'} · ${method}${long?` · preview shows 6 seconds from ${t[4].toFixed(1)}`:''}`;
-   const gets=el('gets');gets.replaceChildren();
-   for(const f of ['bvh','fbx','glb','vrma']){
-     const names=t[5]===2?[t[0],t[0].replace(/_a$/,'_b')]:[t[0]];
-     names.forEach((n,i)=>{const a=document.createElement('a');a.href=data.base+f+'/'+n+'.'+f+(data.base.startsWith('http')?'?download=true':'');a.download='';a.textContent=f.toUpperCase()+(names.length>1?' '+'AB'[i]:'')+' ↓';if(f==='bvh')a.className='primary';gets.append(a)});
-   }
-   el('move-credit').textContent=credit+(credit.includes(license)?'':' License: '+license+'.')+' · Project Motion';
+   const rows=[['Body','Included'],['People',t[5]],['Length',t[1].toFixed(1)+' s'],['Frames a second',t[6]],['Repeats smoothly',t[9]?'Yes':'No'],['Travels',t[8]>=.3?t[8].toFixed(1)+' m':t[10]<.3?'Stays in place':'Returns to the start']];
+   if(t[7]!==null)rows.push([t[5]===2?'Closest at':'Key moment',t[7].toFixed(2)+' s']);
+   el('move-facts').replaceChildren(...rows.map(([k,v])=>{const d=document.createElement('div'),a=document.createElement('dt'),b=document.createElement('dd');a.textContent=k;b.textContent=v;d.append(a,b);return d}));
+   el('move-note').textContent=method[0].toUpperCase()+method.slice(1)+'.'+(t[1]>6.5?` The preview shows 6 seconds from ${t[4].toFixed(1)} s.`:'');
+   const gets=el('gets'),end=data.base.startsWith('http')?'?download=true':'',pair=t[0].replace(/_a$/,'');gets.replaceChildren();
+   const add=(text,href)=>{const a=document.createElement('a');a.href=data.base+href+end;a.download='';a.textContent=text+' ↓';if(!gets.children.length)a.className='primary';gets.append(a)};
+   add(t[5]===2?'GLB with both bodies':'GLB with body','glb-body/'+(t[5]===2?pair:t[0])+'.glb');
+   for(const f of ['fbx','bvh','glb','vrma'])(t[5]===2?[pair+'_a',pair+'_b']:[t[0]]).forEach((n,i)=>add(f.toUpperCase()+(t[5]===2?' '+'AB'[i]:''),f+'/'+n+'.'+f));
+   el('move-credit').textContent=credit;
+   el('move-page').href=now.page+'.html#'+t[0].split('/').pop();
+   history.replaceState(null,'','#'+t[0].split('/').pop());
  }
- function open(m){
+ function open(m,k=0){
    now=m;el('move-name').textContent=m.name;
    const pick=el('takes');pick.replaceChildren(...m.takes.map((t,k)=>new Option(`${k+1} · ${t[1].toFixed(1)} s`,k)));
-   el('takes-label').hidden=m.takes.length<2;box.showModal();take(0);
-   history.replaceState(null,'','#'+m.takes[0][0].split('/').pop());
+   el('takes-label').hidden=m.takes.length<2;pick.value=k;box.showModal();take(k);
  }
  el('takes').onchange=e=>take(+e.target.value);
  box.onclose=()=>{const s=all.get('big');s.meta=null;history.replaceState(null,'',location.pathname+location.search)};
  box.onclick=e=>{if(e.target===box)box.close()};
+ el('copy-link').onclick=async e=>{try{await navigator.clipboard.writeText(location.href);e.target.textContent='Copied'}catch{e.target.textContent='Copy it from the address bar'}setTimeout(()=>e.target.textContent='Copy link to this take',1800)};
  el('copy-credit').onclick=async e=>{try{await navigator.clipboard.writeText(el('move-credit').textContent);e.target.textContent='Copied'}catch{e.target.textContent='Select the credit above'}setTimeout(()=>e.target.textContent='Copy credit',1800)};
  for(const id of ['find','kinds','people','sources'])el(id).oninput=search;
  for(const b of document.querySelectorAll('[data-try]'))b.onclick=()=>{el('find').value=b.dataset.try;search()};
  el('more').onclick=more;
  new IntersectionObserver(e=>{if(e[0].isIntersecting&&shown&&shown<found.length&&shown<144)more()},{rootMargin:'600px'}).observe(el('more'));
  search();
- const id=location.hash.slice(1),m=id&&moves.find(m=>m.takes.some(t=>t[0].split('/').pop()===id));
- if(m)open(m);
+ const id=location.hash.slice(1),is=t=>[t[0],t[0].replace(/_a$/,'_b')].some(x=>x.split('/').pop()===id),m=id&&moves.find(m=>m.takes.some(is));
+ if(m)open(m,m.takes.findIndex(is));
 })();

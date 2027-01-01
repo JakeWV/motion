@@ -79,15 +79,16 @@ function draw(s){
 }
 // Full library previews: plain signed millimeters, 12 frames a second.
 async function loadBin(s){
- const d=s.canvas.dataset,[n,hit,people]=d.meta.split(',').map(Number);
+ const d=s.canvas.dataset,[n,hit,people]=d.meta.split(',').map(Number),asked=s.asked=(s.asked||0)+1;
  try{
-   const r=await fetch(d.bin);if(!r.ok)return;
+   const r=await fetch(d.bin);if(!r.ok)throw 0;
    const v=new Int16Array(await r.arrayBuffer()),stride=84*people;
+   if(asked!==s.asked)return;
    s.frames=Array.from({length:n},(_,f)=>Array.from({length:stride/3},(_,j)=>[0,1,2].map(i=>v[f*stride+3*j+i]/1000)));
    s.meta={n,hit,people,rate:12,tip:8,pad:false,real:true};s.t=s.small?hit/Math.max(1,n-1):0;
    if(s.range)s.range.max=n-1;
-   draw(s);
- }catch{}
+   draw(s);s.canvas.removeAttribute('title');
+ }catch{if(asked===s.asked&&!s.small){s.frames=null;const g=s.canvas.getContext('2d');g.clearRect(0,0,s.canvas.width,s.canvas.height);s.canvas.title='The preview could not load. The downloads still work.'}}
 }
 const observer=new IntersectionObserver(entries=>{
  for(const e of entries){
@@ -134,7 +135,7 @@ function mount(canvas){
     else if(k==='next'||k==='back')jump(+s.range.value+(k==='next'?1:-1));
     else if(k==='people'){
       if(s.meta?.people!==2)return;
-      s.who=(s.who+1)%3;button.textContent=['Both','A only','B only'][s.who];
+      s.who=(s.who+1)%3;button.textContent=['Both','A only','B only'][s.who];button.setAttribute('aria-label','Show '+['both people','only person A','only person B'][s.who]);
     }else{s[k]=!s[k];button.setAttribute('aria-pressed',s[k])}
     draw(s);
  };

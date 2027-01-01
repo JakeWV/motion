@@ -4,13 +4,14 @@
 <style>
 body{max-width:72ch;margin:4vh auto;padding:0 5vw;background:#faf9f5;color:#20211f;font:17px/1.5 system-ui}
 h1,h2{letter-spacing:-.04em;line-height:1.1}h2,header{color:#ac3914}header{font-weight:bold}
+table{border-collapse:collapse;width:100%}th{text-align:left;font-weight:500}th,td{padding:6px 14px 6px 0;border-bottom:1px solid #d7d5cd;vertical-align:top}
 @media print{body{font-size:11pt;padding:0;margin:auto;background:white}h2{margin-bottom:0}}
 </style></head>
 <body><header>Project Motion · Jake Vallens</header>
 <h1>Import a motion</h1>
-<p>Every move is a skeleton without a body. You bring the character. Keep the credit shown with the move.</p>
+<p>Every move comes two ways: with a mannequin you can use at once, or as a bare skeleton for your own character. Keep the credit shown with the move.</p>
 <h2>Which file</h2>
-<p><b>BVH</b> for Blender and motion tools. <b>FBX</b> for Unity and Unreal. <b>GLB</b> for Godot, Defold and the web. <b>VRMA</b> for VRM avatars. All four hold the same motion.</p>
+WHICH<p>All of them hold the same motion, frame for frame.</p>
 <p>Units are meters. Up is Y. The character faces +Z. The rest pose is a T-pose with 21 joints: hips, spine, chest, neck, head, and for each side shoulder, upper arm, lower arm, hand, upper leg, lower leg, foot and toes. There are no fingers.</p>
 <h2>Blender 4.2 · tested</h2>
 <ol><li>File → Import → Motion Capture (.bvh). Scale 1, Forward Z, Up Y.</li>
