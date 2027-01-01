@@ -100,7 +100,7 @@ def meta(k):
 
 # Hugging Face shows a file in the browser unless it is asked for as a download.
 GET='?download=true' if os.environ.get('MOTION_PACKS','').startswith('http') else ''
-CATALOG='<a href="full-catalog.csv">Full catalog</a> · <a href="catalog.json">Studied clips</a>' if os.environ.get('MOTION_FULL') else '<a href="catalog.json">Catalog</a>'
+CATALOG='<a href="full-catalog.csv">Full catalog</a> · <a href="catalog.json">Studied clips</a> · <a href="credits.html">Credits and licenses</a>' if os.environ.get('MOTION_FULL') else '<a href="catalog.json">Catalog</a>'
 DOWNLOADS='downloads.html' if os.environ.get('MOTION_FULL') else 'packs/all.zip'
 
 
@@ -119,7 +119,7 @@ def page(key,title,html,schema,about='',heading=''):
         head+=f'<link rel="canonical" href="{address}"><meta property="og:url" content="{address}">'
     (out/(key+'.html')).write_text((f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(full)}</title>{HIDE}{head}
-<noscript><style>.stage,.cards canvas,.search,#copy{{display:none}}</style></noscript><link rel="stylesheet" href="library.css"><script type="application/ld+json">{json.dumps(schema)}</script>
+<noscript><style>.stage,.cards canvas,.search,#copy{{display:none}}</style></noscript><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -4 40 40'%3E%3Cpath d='M3 26L15 6M14 26L26 6M25 26L37 6' stroke='%23da5229' stroke-width='6'/%3E%3C/svg%3E"><link rel="stylesheet" href="library.css"><script type="application/ld+json">{json.dumps(schema)}</script>
 <script defer src="player.js"></script></head><body>{BANNER}
 <header><a class="logo" href="index.html"><svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true"><path d="M3 26L15 6M14 26L26 6M25 26L37 6" stroke="#da5229" stroke-width="6"/></svg>Project Motion</a>
 <nav><a href="index.html#library">Library</a><a href="convert.html">Convert C3D</a><a href="#about">About</a><a class="primary" href="DOWNLOADS">Download ↓</a></nav></header>
@@ -167,6 +167,7 @@ def build_full():
     total=sum(len(g[4]) for g in json.loads((out/'library.json').read_text())['groups'])
     (out/'library-body.html').unlink()
     build_downloads(Path(full))
+    build_credits(Path(full))
     shutil.copytree(Path(full)/'character',out/'character',dirs_exist_ok=True)
     shutil.copyfile(root/'web/cover.jpg',out/'cover.jpg')
     stage=player('big').replace('data-key="big"','data-key="big" data-bin="" data-meta="1,0,1"')
@@ -294,6 +295,27 @@ def build_moves(index,topics,by):
              about,f'{name} animation, free FBX, BVH, GLB · Project Motion')
 
 
+def build_credits(full):
+    """Every source with its license, address, full credit and what was changed."""
+    with (full/'catalog.csv').open() as f:
+        rows=list(csv.DictReader(f))
+    parts=''
+    for name in dict.fromkeys(r['source'] for r in rows):
+        mine=[r for r in rows if r['source']==name]
+        license,address,_,link,method,must=SOURCES[name]
+        changes=''.join(f'<li>{esc(c)}</li>' for c in dict.fromkeys(r['changes'] for r in mine))
+        where=f' · <a href="{link}">Source ↗</a>' if link else ''
+        parts+=f'''<section><h2>{esc(name)}</h2><p>{len(mine):,} clips. {method[0].upper()+method[1:]}. <a href="{address}">{esc(license)} ↗</a>{where}</p>
+<p>{"Credit required" if must else "Credit is a courtesy"}: {esc(mine[0]['credit'])}</p><p>What was changed:</p><ul class="plain">{changes}</ul></section>'''
+    (out/'LICENSE-Apache-2.0.txt').write_bytes((root/'licenses/Apache-2.0.txt').read_bytes())
+    page('credits','Credits and licenses',f'''<article class="one credits"><h1>Credits and licenses</h1>
+<p>Each recording keeps its own license. Copy the credit of every source you use. The clips from Apache 2.0 sources were all modified, and the <a href="LICENSE-Apache-2.0.txt">license text</a> is here.</p>{parts}
+<section><h2>Mannequin</h2><p>Body by Quaternius, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 ↗</a>, reshaped to fit the skeleton.</p></section>
+<section><h2>Mapping, names and tags</h2><p>Jake Vallens, Project Motion, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 ↗</a>. The tools are MIT.</p></section>
+<section><h2>Converter page</h2><p>Runs on Pyodide (MPL 2.0) with Python (PSF license) and NumPy (BSD 3-Clause). <a href="engine/LICENSES.txt">Details</a></p></section></article>''',
+         {'@context':'https://schema.org','@type':'WebPage','name':'Credits and licenses'},'Every source of Project Motion with its license, its full credit and what was changed.')
+
+
 def build_downloads(full):
     """One table of packs. MOTION_PACKS is the public address of the zip files."""
     from packs import plan,THEMES
@@ -391,7 +413,7 @@ CATALOG</article>""",
     (out/'catalog.json').write_text(json.dumps(list(moves.values()),ensure_ascii=False,indent=2))
     (out/'llms.txt').write_text('# Project Motion\n\n> Use it from Claude or Codex (ai.html). Turn C3D markers into BVH in the browser (convert.html). Each clip has a matching .json file. Free motion clips. full-catalog.csv lists the whole library, with licenses. Keep individual credits. Start paired clips together.\n\n'+full_index()+
         '\n'.join(f'- [{m["name"]}]({base}{k}.html) — {m["license"]}' for k,m in moves.items()))
-    (out/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{esc(base+k)}.html</loc></url>' for k in ['index','guide','ai','convert',*(['studied','downloads']+[t[0] for t in __import__('topics').PAGES]+[g[5] for g in json.loads((out/'library.json').read_text())['groups']] if os.environ.get('MOTION_FULL') else []),*moves])+'</urlset>')
+    (out/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{esc(base+k)}.html</loc></url>' for k in ['index','guide','ai','convert',*(['studied','downloads','credits']+[t[0] for t in __import__('topics').PAGES]+[g[5] for g in json.loads((out/'library.json').read_text())['groups']] if os.environ.get('MOTION_FULL') else []),*moves])+'</urlset>')
     cr=dict(data)
     cr['@context']={'@vocab':'https://schema.org/','cr':'http://mlcommons.org/croissant/','dct':'http://purl.org/dc/terms/'}
     cr['dct:conformsTo']='http://mlcommons.org/croissant/1.0'

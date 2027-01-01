@@ -21,7 +21,7 @@ assert (root/'player.js').read_bytes()==(source/'web/player.js').read_bytes()
 pages=list(root.glob('*.html'))
 full=json.loads((root/'library.json').read_text())['groups'] if (root/'library.json').exists() else []
 assert len({g[5] for g in full})==len(full)
-assert len(pages)==len(catalog)+4+(2+len(__import__('topics').PAGES)+len(full))*(root/'studied.html').exists()
+assert len(pages)==len(catalog)+4+(3+len(__import__('topics').PAGES)+len(full))*(root/'studied.html').exists()
 assert len(ElementTree.parse(root/'sitemap.xml').getroot())==len(pages)
 assert len(json.loads((root/'croissant.json').read_text())['distribution'])==len(catalog)+1
 
@@ -32,6 +32,7 @@ class Check(HTMLParser):
         for link in ('href','src'):
             if link in attr:
                 dest=attr[link].split('#')[0]
+                if tag=='a' and dest.startswith(('http://','https://')) or dest.startswith('data:'):continue
                 if dest.startswith(('packs-full/','full/','https://huggingface.co/')):continue
                 if dest.startswith('https://') and tag=='link':dest=dest.split('/motion/')[1] or 'index.html'
                 assert not dest.startswith('/') and (root/dest).exists(),dest
@@ -45,7 +46,7 @@ for path in pages:
     text=path.read_text()
     Check().feed(text)
     if path.stem=='guide':continue
-    assert json.loads(re.search(r'ld\+json">(.*?)</script>',text)[1])['@type']==({'ai':'TechArticle','convert':'WebApplication'}|{t[0]:'CollectionPage' for t in __import__('topics').PAGES}).get(path.stem,'Dataset')
+    assert json.loads(re.search(r'ld\+json">(.*?)</script>',text)[1])['@type']==({'ai':'TechArticle','credits':'WebPage','convert':'WebApplication'}|{t[0]:'CollectionPage' for t in __import__('topics').PAGES}).get(path.stem,'Dataset')
 for path in (root/'previews').glob('*.js'):
     key,data=json.loads('['+path.read_text()[9:-2]+']')
     assert key==path.stem and 0<=data['hit']<data['n']
