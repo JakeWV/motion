@@ -78,3 +78,11 @@ A paired candidate is rough for a rough person fit, a joint turn above 38 degree
 Every exported clip is checked at the joints and end sites. The limit is a 2.5 cm second difference at 250 Hz. At 200 Hz the same absolute limit applies. For the three slower examples the check converts the acceleration to its equivalent at 250 Hz. The floor solver relaxes isolated sharp changes after projecting the knee bend, ankle reach and toe pitch. It restores bone lengths and checks heel clearance.
 
 The hit field is an estimate. Pairs 36, 41, 57, 73 and 77 now use the closest approach of the adult endpoint in a window of 30 frames either side of the previous mark. Distances to the nearest segment were measured again at those frames. Four now exceed the gap tolerance. They remain in the review catalog and are excluded from the site.
+
+## Heads
+
+Four small markers on a band give the head its direction, and a band that sits tipped back tips the whole head with it. Measured in upright moments, heads in the karate, push and throwing recordings pointed 12 to 20 degrees above level, for nearly every performer. People look ahead on average, so this is the band and not the person.
+
+- The library's clips from those three sources turn the head down by a constant: karate 21 degrees, pushes 15, throws 18. In 100STYLE, recorded with an inertial suit, the head hung forward in 90 of 92 styles, and it is raised by 20. One constant for a whole source leaves an error for single performers. In three karate recordings we measured again, the tilt was between 11 and 26 degrees.
+- The converter measures the tilt of each recording itself. When it is over 8 degrees backward, it levels the head and says by how much.
+- Only the head joint turns. Everything else is untouched. Somebody who really looks up through a whole recording is levelled too.

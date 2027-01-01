@@ -4,7 +4,7 @@
 <style>
 body{max-width:72ch;margin:4vh auto;padding:0 5vw;background:#faf9f5;color:#20211f;font:17px/1.5 system-ui}
 h1,h2{letter-spacing:-.04em;line-height:1.1}h2,header{color:#ac3914}header{font-weight:bold}
-table{border-collapse:collapse;width:100%}th{text-align:left;font-weight:500}th,td{padding:6px 14px 6px 0;border-bottom:1px solid #d7d5cd;vertical-align:top}
+pre{background:#eeeae0;border-radius:10px;padding:14px 16px;overflow-x:auto;font:13px/1.5 ui-monospace,monospace;tab-size:4}h3{margin:18px 0 6px;font-size:16px}table{border-collapse:collapse;width:100%}th{text-align:left;font-weight:500}th,td{padding:6px 14px 6px 0;border-bottom:1px solid #d7d5cd;vertical-align:top}
 @media print{body{font-size:11pt;padding:0;margin:auto;background:white}h2{margin-bottom:0}}
 </style></head>
 <body><header>Project Motion · Jake Vallens</header>
@@ -26,6 +26,43 @@ WHICH<p>All of them hold the same motion, frame for frame.</p>
 <p>These steps come from the engines' usual workflow. Tell us what you had to change.</p>
 <p><b>Unity</b> · Drop the FBX into Assets. In Rig choose Humanoid, create the Avatar and check the bone mapping. Preview the clip and add it to an Animator Controller.</p>
 <p><b>Unreal</b> · Import the FBX with Skeletal Mesh and Import Animations on. Leave Skeleton empty for the first file. Use an IK Retargeter to move it to your character.</p>
+<h2>Code to copy · tested</h2>
+<p>Each one loads a GLB with body and plays it. Put your file's name in place of your-move.glb.</p>
+<h3>three.js 0.180</h3><pre>import * as THREE from &#x27;three&#x27;;
+import { GLTFLoader } from &#x27;three/addons/loaders/GLTFLoader.js&#x27;;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+document.body.append(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(&#x27;#eeece4&#x27;);
+scene.add(new THREE.HemisphereLight(&#x27;#ffffff&#x27;, &#x27;#998877&#x27;, 3));
+const camera = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(3, 1.5, 4);
+
+const file = await new GLTFLoader().loadAsync(&#x27;your-move.glb&#x27;);
+scene.add(file.scene);
+const mixer = new THREE.AnimationMixer(file.scene);
+mixer.clipAction(file.animations[0]).play();
+
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() =&gt; {
+  mixer.update(clock.getDelta());
+  camera.lookAt(0, 0.9, 0);
+  renderer.render(scene, camera);
+});</pre>
+<h3>Godot 4.8</h3><pre>extends Node3D
+
+func _ready():
+	var person = load(&quot;res://your-move.glb&quot;).instantiate()
+	add_child(person)
+	var player: AnimationPlayer = person.find_child(&quot;AnimationPlayer&quot;)
+	var clip = player.get_animation_list()[0]
+	player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
+	player.play(clip)</pre>
+<h3>Blender 4.2, in the Scripting tab</h3><pre>import bpy
+bpy.ops.import_scene.gltf(filepath=&quot;your-move.glb&quot;)
+bpy.context.scene.frame_end = round(bpy.data.actions[0].frame_range[1])</pre>
 <h2>Different body</h2>
 <p>Feet can slide and hands can miss when your character has other proportions. Keep the hips at a height that lets the feet reach the floor, then correct the feet and hands.</p>
 </body></html>
