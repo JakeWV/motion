@@ -87,7 +87,12 @@ function draw(s){
  const pts=moved[0].pts.concat(two?moved[1].pts:[]);
  if(s.range){meter(s.range,frame);s.output.value=(frame/m.rate).toFixed(2)+' s'}
  const center=pts[0].map((v,i)=>m.people===2?(v+pts[28][i])*.5:v);
- const low=s.ground??(s.small?.848:.86),scale=Math.min(h*(s.small?.405:.41),w/(m.people===2?3.32:2.62))*(s.zoom||1),sn=Math.sin(s.angle),cs=Math.cos(s.angle);
+ // The highest point of the whole move decides the size, so that nobody jumps out of the picture.
+ if(s.peakOf!==s.data){s.peakOf=s.data;s.peak=1.9;const step=Math.max(1,Math.ceil(m.n/40));for(let f=0;f<m.n;f+=step)for(let j=0;j<m.people;j++)for(const p of pose(s,j,f).pts)s.peak=Math.max(s.peak,p[1]+.06)}
+ let low=s.ground??(s.small?.848:.86);const scale=Math.min(h*(s.small?.405:.41),h*(low-.035)/s.peak,w/(m.people===2?3.32:2.62))*(s.zoom||1);
+ // In a tall picture the figure moves up to the middle.
+ if(!s.small&&s.ground===undefined)low=Math.min(low,.53+.95*scale/h);
+ const sn=Math.sin(s.angle),cs=Math.cos(s.angle);
  function project(p){
    const x=p[0]-center[0],z=p[2]-center[2],depth=x*cs-z*sn;
    return [w/2+(x*sn+z*cs)*scale,h*low-(p[1]-.91)*scale+depth*.15*scale-.91*scale,depth];
@@ -193,7 +198,7 @@ function mount(canvas){
  const play=box.querySelector('[data-tool=play]');
  function playing(v){s.play=v;play.innerHTML=sign(v);play.setAttribute('aria-label',v?'Pause':'Play')}
  function jump(f){if(!s.meta)return;playing(false);s.t=Math.max(0,Math.min(1,f/(s.meta.n-1)));draw(s)}
- function orbit(v){s.turn=v;box.querySelector('[data-tool=turn]').setAttribute('aria-pressed',v)}
+ function orbit(v){s.turn=v;box.querySelector('[data-tool=turn]')?.setAttribute('aria-pressed',v)}
  playing(s.play);orbit(s.turn);
  s.range.oninput=()=>jump(+s.range.value);
  for(const button of box.querySelectorAll('button'))button.onclick=()=>{
@@ -219,7 +224,7 @@ function mount(canvas){
  };
  return s;
 }
-for(const canvas of document.querySelectorAll('canvas'))mount(canvas);
+for(const canvas of document.querySelectorAll('canvas[data-key]'))mount(canvas);
 function unmount(canvas){observer.unobserve(canvas);all.delete(canvas.dataset.key)}
 let last=0;
 function tick(now){

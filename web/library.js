@@ -101,6 +101,7 @@ const ICONS={"search": "<circle cx=\"10\" cy=\"10\" r=\"7.4\"/><path d=\"m16 16 
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!el('panel').hidden){panel(false);el('filters').focus()}if(e.key==='/'&&!box.open&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();el('find').focus()}});
  for(const id of ['find','sort','people','sources'])el(id).oninput=search;
  for(const b of document.querySelectorAll('[data-try]'))b.onclick=()=>{el('find').value=b.dataset.try;search()};
+ for(const b of document.querySelectorAll('.saved')){b.setAttribute('role','button');b.onkeydown=e=>{if(e.key===' '){e.preventDefault();b.click()}}}
  for(const b of document.querySelectorAll('.saved'))b.onclick=e=>{e.preventDefault();onlySaved=!onlySaved;reset();el('library').scrollIntoView()};
  el('more').onclick=()=>{const n=grid.children.length;more();grid.children[n]?.querySelector('a').focus({preventScroll:true})};
  const asked=new URLSearchParams(location.search);if(asked.get('q'))el('find').value=asked.get('q');if(asked.has('saved'))onlySaved=true;

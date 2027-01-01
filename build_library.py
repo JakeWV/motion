@@ -60,8 +60,6 @@ def build(full,out,base='full/'):
             shutil.copyfile(full/'poses'/name,out/'poses'/name)
     for f in ('catalog.csv','catalog.json'):
         shutil.copyfile(full/f,out/('full-'+f))
-    for f in ('library.js','player.js','library.css'):
-        shutil.copyfile(root/'web'/f,out/f)
     kinds=OrderedDict()
     for g in data['groups']:
         kinds[g[1]]=kinds.get(g[1],0)+len(g[4])

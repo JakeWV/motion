@@ -13,7 +13,7 @@ NAMES=[(r'\bCharelston\b','Charleston'),(r'\bBannana\b','Banana'),(r'\bStop ang 
  (r'^Painfulleftknee','Painful left knee'),(r'^Elderlyman','Elderly man'),(r'^Consume$','Eat or drink'),(r'^Interact$','Press or use something'),(r'^Poking Around On The Ground','Poking around on the ground')]
 
 # What a move is, when the source did not say. The first fitting rule wins.
-KINDS=[(r'freez|^(sad|happy)$','idle'),(r'bolt','everyday'),(r'tornado|\bmawashi geri|\byoko geri|front kick\b|oi-zuki|lunge punch|knife-hand|low block|karate form|martial arts form|\bcross (left|right)|body cross|\badvance\b|^bounce|tai chi|capoeira','strike'),
+KINDS=[(r'cartoon dance','dance'),(r'\bfall\b|slip\b|rug pull|stumble','reaction'),(r'avoid|swatting|defensive guard|duck','defend'),(r'climb|ladder|playground|up stairs','climb'),(r'lean forward|reach for|stepstool|wash window|painting|bend over|scoop|vignettes|hand motions|laundry|tool ?box|drink','everyday'),(r'sitting, ','sit'),(r'balance|flip\b','acrobatics'),(r'sneak|creep|crawl|crouch|tiptoe|silent','sneak'),(r'superhero|robot|ghost|alien|thinker|genie|devil|dragon|animal|cartoon|panda|quail|flamingo','character'),(r'^(?!a pulls|b pulls).*(push|pull(?!ing a nail| over)|drag )','carry'),(r'^(punch|walk.*attack)','strike'),(r'freez|^(sad|happy)$','idle'),(r'bolt','everyday'),(r'tornado|\bmawashi geri|\byoko geri|front kick\b|oi-zuki|lunge punch|knife-hand|low block|karate form|martial arts form|\bcross (left|right)|body cross|\badvance\b|^bounce|tai chi|capoeira','strike'),
  (r'\bspell\b.*(enter|exit|shoot)|shooting a gun|bow and arrow','strike'),(r'^(victory|celebration)|curts|shak(e|ing) hands|hand shake|high.?five|low-five|comforts|arguing|teaching|^shrug|hand signals|^bow, greeting|shelters','gesture'),
  (r'degree jump|^jump|jumps?\b|hopscotch|^hop\b','jump'),(r'side ?step|large step|medium step|short step|stepping|step to|^forward$|^small forward|go forward|pacing|lean turn|stop and go|^start$|quick (large )?steps|figure eight|turn around|^turn (left|right)|turn 90|turn 180|turning$','walk'),
  (r'breaststroke|freestyle swim|backstroke|butterfly stroke|^swimming|rowing|frisbee|yoga|stretch|warm-up|flexing','sport'),
@@ -52,6 +52,7 @@ WORDS=[
  (r'macho|strong man|muscular|swagger|confident|cool\b|attitude','confident, tough, cocky, cool'),(r'graceful|lady','elegant, feminine'),(r'hand signals|direct traffic|signals','signal, traffic, referee'),(r'torch|lantern|flashlight','light, dark, explore, dungeon'),(r'lift air|aerial|ninja jump','air combo, airborne, launcher, juggle'),(r'transformation','transform, power up, werewolf'),(r'chest open','open chest, treasure, loot, rpg'),(r'bandage','heal, healing, first aid, medic'),(r'press or use','interact, press button, use item, open'),
  (r'skate|kick flip','skateboard, skating, trick'),(r'cart|trolley','shopping cart, trolley, warehouse'),(r'sled','sled, tow, strongman'),(r'tray','waiter, serve, restaurant'),(r'two people|, opponent|together|opponent answers|synchronized|hold hands','two characters, paired animation, interaction'),
  (r'opponent answers|opponent holds','sparring, versus, duel, fight scene, fight choreography'),(r'pad\b','training, practice, gym, punching bag')]
+OWN={'walk':r'walk|sidestep|strid|\bstep|march|navigat|\bturn|pac(e|ing)|slope|moonwalk|obstacle|wander','dance':r'danc|charleston|lindy|salsa|macarena|lambada|pirouette|arabesque|ballet|jete|twist$|moonwalk','sport':r'golf|ball|swing|sport|stroke|swim|yoga|stretch|warm-up|drive|dribbl|move|shot|pivot|defensive|feint|tee|frisbee|rowing|flex|turn|lift'}
 DROP=set('with and the into from over that this various subject motion t2 001 002 1 2 to of a an on in at for by his her s2 s3 take work trial one two other general capture assorted motions activities actor'.split())
 EXPECT=('walk cycle|run cycle|idle breathing|death animation|hit reaction|get up from ground|sneak walk|zombie attack|sword swing|block with shield|reload gun|aim pistol|throw grenade|throw ball|catch ball|pick up item|climb ladder|climb stairs|jump over obstacle|back flip|salsa|wave hello|handshake|high five|'
  'point finger|cry|laugh|angry|sad walk|drunk walk|old man walk|injured walk|fall down|slip|faint|sit down|stand up|lie down|eat|drink|phone call|typing|drive car|ride motorcycle|swim|golf swing|baseball|basketball dribble|soccer kick|boxing jab|uppercut|roundhouse kick|karate|carry box|lift heavy|sweep floor|wash window|hammer|dig|fishing|'
@@ -70,6 +71,10 @@ def kind(text,now):
     low=text.lower()
     if now=='walk' and re.search(NOT_WALK[0],low):
         return NOT_WALK[1]
+    own=OWN.get(now)
+    if own and not re.search(own,low):
+        # The source filed it by its session. The name knows better, if a rule fits it.
+        return next((k for rule,k in KINDS if re.search(rule,low)),now)
     if now!='other':
         return now
     return next((k for rule,k in KINDS if re.search(rule,low)),'other')
