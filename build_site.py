@@ -202,8 +202,9 @@ FORMATS=[('glb-body','GLB with body'),('fbx','FBX'),('bvh','BVH'),('glb','GLB'),
 
 
 def pack_links(full,pack):
+    from packs import formats
     address=os.environ.get('MOTION_PACKS','packs-full/')
-    return ''.join(f'<a{" class=primary" if f=="glb-body" else ""} href="{address}motion-{pack}-{f}.zip{GET}" download>{label} <small>{weight(full/f"packs/motion-{pack}-{f}.zip")}</small></a>' for f,label in FORMATS)
+    return ''.join(f'<a{" class=primary" if f=="glb-body" else ""} href="{address}motion-{pack}-{f}.zip{GET}" download>{label} <small>{weight(full/f"packs/motion-{pack}-{f}.zip")}</small></a>' for f,label in FORMATS if f in formats(pack))
 
 
 def topic_bar(done):
@@ -238,7 +239,7 @@ def build_topics():
         more=''.join(f'<li><a href="{group(r)[5]}.html">{esc(name)}</a>{f" · {n} takes" if n>1 else ""}</li>' for r,name,n,_ in moves[12:])
         credits=dict.fromkeys((r['source'],r['license'].split(':')[0]) for r,_,_,_ in moves)
         wide=pages[key]!=key.replace('-animations','')
-        note=f'This is the wider pack “{packs[pages[key]][0]}”, {len(packs[pages[key]][2]):,} clips.' if wide else f'Exactly the moves of this page, {len(packs[pages[key]][2]):,} clips.'
+        note=f'This is the wider pack “{packs[pages[key]][0]}”, {len(packs[pages[key]][2]):,} clips. It holds every move of this page.' if wide else f'Exactly the moves of this page, {len(packs[pages[key]][2]):,} clips.'
         head=title[0].lower()+title[1:]
         about=f'{count:,} free {head} with a body included, as FBX, BVH, GLB and VRMA for Unity, Unreal, Godot and Blender. {text}'
         page(key,title,f'''<article class="packs"><h1>Free {head}</h1>

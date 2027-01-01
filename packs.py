@@ -13,6 +13,13 @@ def has(words):
 
 
 WORK={'RoboMoCap'}
+# A bare GLB holds the same skeleton as the one with a body, so packs leave it out. Single moves have every format.
+# The small subject packs come in the two formats most people use: one upload to the archive may hold 100 files.
+ALWAYS=('glb-body','fbx')
+
+
+def formats(pack):
+    return ALWAYS+(('bvh','vrma') if pack in {t[0] for t in THEMES} else ())
 # name, title, one line, which clips
 THEMES=[
  ('fighting-pairs','Fighting, two people','Strikes with blocks and answers, in step',lambda r:r['source']=='Kyokushin' and bool(r['partner'])),
@@ -48,8 +55,12 @@ def plan(rows):
         ids=whole([i for m in select(rows,key,pattern) for i in m[3]],by)
         if not ids:
             raise SystemExit(key+' has no moves')
-        # A page may share the wider pack only when that pack holds every move and is not much bigger.
-        if set(ids)<=set(packs[theme][2]) and len(ids)>=.6*len(packs[theme][2]):
+        # A large page shares the wider pack when it is a big part of it. That pack then takes in every move of the page.
+        wide=packs[theme][2]
+        if len(ids)>=400 and len(set(ids)&set(wide))>=.45*len(wide):
+            wide.extend(i for i in ids if i not in set(wide))
+            pages[key]=theme
+        elif set(ids)<=set(wide) and len(ids)>=.6*len(wide):
             pages[key]=theme
         else:
             pages[key]=key.replace('-animations','')
