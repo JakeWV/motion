@@ -8,7 +8,7 @@
   python3 motion.py mcp                                the same for an AI agent, over stdio
 
 One file, Python 3.9 or later, nothing to install. Moves come one at a time from the library's public storage and
-stay in a small cache. Every fetch writes the credit you need into CREDITS.txt beside the files.
+stay in a small cache. Every fetch writes the credit you need into MOTION-CREDITS.txt beside the files.
 """
 import argparse
 import base64
@@ -26,7 +26,7 @@ from pathlib import Path
 
 VERSION='1.0.0'
 SITE=os.environ.get('MOTION_SITE','https://jakevallens.com/motion/').rstrip('/')+'/'
-CACHE=Path(os.environ.get('MOTION_CACHE') or Path.home()/'.cache'/'motion-library')
+CACHE=Path(os.environ.get('MOTION_CACHE') or Path.home()/'.cache')/'motion-library'   # always a folder of its own, because --clear deletes it
 FORMATS={'glb-body':'GLB with a body','fbx-body':'FBX with a body','fbx':'FBX, bones only','bvh':'BVH, bones only',
          'glb':'GLB, bones only','vrma':'VRMA for VRM avatars'}
 PROGRAMS={'blender':'glb-body','godot':'glb-body','three':'glb-body','three.js':'glb-body','web':'glb-body','unity':'fbx-body',
@@ -41,15 +41,24 @@ class Problem(Exception):
 
 # --- reading from the web, with a small cache
 
+class Redirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,req,fp,code,msg,headers,newurl):
+        request(newurl)   # the same rule for where we are sent
+        return super().redirect_request(req,fp,code,msg,headers,newurl)
+
+
 def request(url):
     parts=urllib.parse.urlsplit(url)
-    if parts.scheme!='https' and parts.hostname!='localhost':
+    if parts.scheme!='https' and not (parts.scheme=='http' and parts.hostname=='localhost'):
         raise Problem('Refusing an address that is not https: '+url)
     r=urllib.request.Request(url,headers={'User-Agent':'motion-library/'+VERSION})
     token=os.environ.get('HF_TOKEN')
     if token and parts.hostname=='huggingface.co':
         r.add_unredirected_header('Authorization','Bearer '+token)   # never handed on to another server
     return r
+
+
+WEB=urllib.request.build_opener(Redirect)
 
 
 def download(url,to,start=b''):
@@ -60,7 +69,7 @@ def download(url,to,start=b''):
         with os.fdopen(handle,'wb') as out:
             for attempt in range(4):
                 try:
-                    with urllib.request.urlopen(request(url),timeout=60) as r:
+                    with WEB.open(request(url),timeout=60) as r:
                         out.seek(0);out.truncate()
                         shutil.copyfileobj(r,out)
                         size=r.headers.get('Content-Length')
@@ -72,7 +81,8 @@ def download(url,to,start=b''):
                         raise Problem(f'Not there ({e.code}): {url}')
                     if attempt==3:
                         raise Problem(f'The server answers {e.code}. Try again in a few minutes.')
-                    time.sleep(min(30,int(e.headers.get('Retry-After') or 2**attempt*2)))
+                    wait=str(e.headers.get('Retry-After') or '')
+                    time.sleep(min(30,int(wait) if wait.isdigit() else 2**attempt*2))
                 except OSError as e:
                     if attempt==3:
                         raise Problem(f'No connection: {e}')
@@ -89,6 +99,13 @@ def download(url,to,start=b''):
     return to
 
 
+def plain(name):
+    """Names from the web become names on this computer, so only plain ones are taken."""
+    if not isinstance(name,str) or not re.fullmatch(r'[A-Za-z0-9][\w-]*(/[A-Za-z0-9][\w-]*)*',name,re.ASCII):
+        raise Problem('The library list holds a name this tool does not accept.')
+    return name
+
+
 class Library:
     def __init__(self):
         path=CACHE/(re.sub(r'\W+','-',SITE).strip('-')+'.json')
@@ -101,14 +118,14 @@ class Library:
                     raise
                 # No connection: yesterday's list still works, and so does every move already fetched.
         data=json.loads(path.read_text(encoding='utf-8'))
-        self.version,self.base,self.aliases,self.ignore=data['v'],data['base'],data['aliases'],set(data['ignore'])
+        self.version,self.base,self.aliases,self.ignore=plain(data['v']),data['base'],data['aliases'],set(data['ignore'])
         self.moves,self.groups={},[]
         for name,kind,credit,tags,takes,page,note,_ in data['groups']:
             source,license,text,method=data['credits'][credit]
             group=dict(name=name,kind=kind,source=source,license=license,credit=text,method=method,page=SITE+page+'.html',
                        note=note,title=self.words(name),tags=set(self.words(tags+' '+kind+' '+source+' '+license)),takes=[])
             for k,(path_,seconds,_,_,_,people,fps,moment,travel,loop,reach) in enumerate(takes):
-                one=re.sub('_a$','',path_)
+                one=re.sub('_a$','',plain(path_))
                 take=dict(id=one.split('/')[-1],path=one,take=k+1,seconds=seconds,people=people,fps=fps,moment=moment,
                           loops=bool(loop),travels_m=travel if travel>=.3 else 0.,group=group)
                 group['takes'].append(take)
@@ -179,6 +196,7 @@ def files_of(t,fmt):
 
 def fetch(library,t,fmt,folder):
     folder=Path(folder)
+    have=our_list(folder)   # before anything is written
     saved=[]
     for name in files_of(t,fmt):
         kept=CACHE/library.version/name
@@ -190,32 +208,45 @@ def fetch(library,t,fmt,folder):
             raise Problem(f'{to} exists and is something else. Move it, or choose another folder.')
         shutil.copyfile(str(kept),str(to))
         saved.append(to)
-    write_credits(folder,t,saved,fmt.endswith('-body'))
+    write_credits(folder,have,t,saved,fmt.endswith('-body'))
     return saved
 
 
-def write_credits(folder,t,saved,body_in):
-    """A list for programs and a text for people, both made new from what is in the folder."""
-    path=folder/'motions.json'
+CREDITS='MOTION-CREDITS.txt'
+LIST='motion-credits.json'
+OURS='Motions from Project Motion by Jake Vallens'
+
+
+def our_list(folder):
+    """What we wrote here before. A file of the same name that somebody else wrote is never touched."""
+    text,path=folder/CREDITS,folder/LIST
+    if text.exists() and not text.read_text(encoding='utf-8',errors='replace').startswith(OURS):
+        raise Problem(f'{text} was not written by this tool. Choose another folder, so that it stays as it is.')
+    if not path.exists():
+        return {}
     try:
         have=json.loads(path.read_text(encoding='utf-8'))
-        assert isinstance(have,dict)
-    except (OSError,ValueError,AssertionError):
-        have={}
+        if have['made_by']!=OURS or not isinstance(have['files'],dict):
+            raise ValueError
+        return have['files']
+    except (OSError,ValueError,KeyError,TypeError):
+        raise Problem(f'{path} was not written by this tool. Choose another folder, so that it stays as it is.')
+
+
+def write_credits(folder,have,t,saved,body_in):
+    """A list for programs and a text for people, both made new from what is in the folder."""
     g=t['group']
     for f in saved:
-        have[f.name]=dict(id=t['id'],name=g['name'],source=g['source'],license=g['license'],credit=g['credit'],page=g['page']+'#'+t['id'])
-    for f in saved:
-        have[f.name]['body']=body_in
+        have[f.name]=dict(id=t['id'],name=g['name'],source=g['source'],license=g['license'],credit=g['credit'],page=g['page']+'#'+t['id'],body=body_in)
     have={k:v for k,v in sorted(have.items()) if (folder/k).exists()}
     body=any(v.get('body') for v in have.values())
-    path.write_text(json.dumps(have,indent=1,ensure_ascii=False)+'\n',encoding='utf-8')
+    (folder/LIST).write_text(json.dumps(dict(made_by=OURS,files=have),indent=1,ensure_ascii=False)+'\n',encoding='utf-8')
     by={}
     for k,v in have.items():
         by.setdefault(v['credit'],[]).append(k)
-    (folder/'CREDITS.txt').write_text('Motions from Project Motion by Jake Vallens, https://jakevallens.com/motion\nCopy the credit of every source into your own credits.\n\n'
-                                      +'\n\n'.join(c+'\nFiles: '+', '.join(v) for c,v in by.items())
-                                      +('\n\nMannequin in the GLB and FBX files with a body: Quaternius, CC0, https://quaternius.com, reshaped to fit.' if body else '')+'\n',encoding='utf-8')
+    (folder/CREDITS).write_text(OURS+', https://jakevallens.com/motion\nCopy the credit of every source into your own credits.\n\n'
+                                +'\n\n'.join(c+'\nFiles: '+', '.join(v) for c,v in by.items())
+                                +('\n\nMannequin in the GLB and FBX files with a body: Quaternius, CC0, https://quaternius.com, reshaped to fit.' if body else '')+'\n',encoding='utf-8')
 
 
 # --- for an AI agent: the Model Context Protocol over stdio, one JSON message a line
@@ -230,11 +261,11 @@ TOOLS=[
          inputSchema=dict(type='object',properties=dict(ids=dict(type='array',items=TEXT,minItems=1,maxItems=6)),required=['ids'],additionalProperties=False)),
     dict(name='list_takes',description='All recordings of the same kind of move, with length, loop and travel, to pick the best fitting one.',
          inputSchema=dict(type='object',properties=dict(id=TEXT),required=['id'],additionalProperties=False)),
-    dict(name='fetch_motion',description='Download one motion into the project and write its credit to CREDITS.txt beside it. Name the program (blender, unity, unreal, godot, three, vrm) or a format ('+', '.join(FORMATS)+'). Two people share one file when the format has a body, otherwise there are two files to start on the same frame. Meters, Y up, facing +Z.',
+    dict(name='fetch_motion',description='Download one motion into the project and write its credit to MOTION-CREDITS.txt beside it. Name the program (blender, unity, unreal, godot, three, vrm) or a format ('+', '.join(FORMATS)+'). Two people share one file when the format has a body, otherwise there are two files to start on the same frame. Meters, Y up, facing +Z.',
          inputSchema=dict(type='object',properties=dict(id=TEXT,format=dict(TEXT,description='Program or format. Default glb-body.'),folder=dict(TEXT,description='Folder inside the project. Default "motions".')),required=['id'],additionalProperties=False)),
 ]
 ABOUT=('Free human motion for games, films and research. Search with find_motions, look with show_motions, then fetch_motion only what is needed. '
-       'Every fetch writes CREDITS.txt: tell the user that the credit belongs in their own credits. CMU recordings may be used in products but not resold by themselves.')
+       'Every fetch writes MOTION-CREDITS.txt: tell the user that the credit belongs in their own credits. CMU recordings may be used in products but not resold by themselves.')
 
 
 def inside(folder):
@@ -267,7 +298,7 @@ def call(library,name,a):
     if name=='fetch_motion':
         t,fmt=library.one(a['id']),format_named(a.get('format'))
         saved=fetch(library,t,fmt,inside(a.get('folder')))
-        return say(dict(files=[str(p) for p in saved],format=FORMATS[fmt],**describe(t),credit=t['group']['credit'],credits_file=str(saved[0].parent/'CREDITS.txt')))
+        return say(dict(files=[str(p) for p in saved],format=FORMATS[fmt],**describe(t),credit=t['group']['credit'],credits_file=str(saved[0].parent/CREDITS)))
     raise Problem('Unknown tool: '+str(name))
 
 
@@ -385,7 +416,7 @@ def main(argv=None):
                 for t in moves:
                     for f in fetch(library,t,fmt,a.to):
                         print(f"{f}   {t['group']['name']}")
-                print('Credit: '+str(Path(a.to)/'CREDITS.txt'))
+                print('Credit: '+str(Path(a.to)/CREDITS))
     except Problem as e:
         sys.exit(str(e))
     except KeyboardInterrupt:

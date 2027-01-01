@@ -3,6 +3,7 @@ import http.server
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -17,6 +18,7 @@ game=work/'game'
 (site/'pictures').mkdir()
 game.mkdir()
 seen=[]
+busy=[]
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -28,6 +30,12 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     def do_GET(self):
         seen.append((self.path,self.headers.get('Authorization')))
+        if busy and self.path.endswith('.bvh'):
+            busy.pop()
+            self.send_response(503)
+            self.send_header('Retry-After','Fri, 01 Jan 2027 20:00:00 GMT')
+            self.end_headers()
+            return
         if 'short' in self.path:      # says more than it sends
             self.send_response(200)
             self.send_header('Content-Length','9999')
@@ -72,7 +80,7 @@ assert 'Nothing fits' in run('find','submarine')
 run('get','p-1','--for','bvh')
 assert {p.name for p in (game/'motions').glob('*.bvh')}=={'p-1_a.bvh','p-1_b.bvh'}
 run('get','p-1_a','--for','blender')
-text=(game/'motions/CREDITS.txt').read_text(encoding='utf-8')
+text=(game/'motions/MOTION-CREDITS.txt').read_text(encoding='utf-8')
 assert 'Ana Żółć' in text and 'Mannequin' in text and (game/'motions/p-1.glb').exists()
 # A second fetch comes from the cache. A different file of the same name is never overwritten.
 before=len(seen)
@@ -81,6 +89,16 @@ assert len(seen)==before
 (game/'motions/z-1.bvh').write_text('my own work')
 assert 'something else' in run('get','z-1','--for','bvh',ok=False)
 assert (game/'motions/z-1.bvh').read_text()=='my own work'
+# A project's own credits file is left alone. So is a file with our name that somebody else wrote, and then nothing is added.
+mine=game/'credits';mine.mkdir()
+(mine/'CREDITS.txt').write_text('Music by Me')
+run('get','z-1','--for','bvh','--to','credits')
+assert (mine/'CREDITS.txt').read_text()=='Music by Me' and (mine/'MOTION-CREDITS.txt').exists()
+for name,text in (('MOTION-CREDITS.txt','Music by Me'),('motion-credits.json','{"mine": 1}'),('motion-credits.json','not json')):
+    other=game/('foreign-'+str(abs(hash(text))));other.mkdir()
+    (other/name).write_text(text)
+    assert 'not written by this tool' in run('get','z-1','--for','bvh','--to',str(other),ok=False)
+    assert [f.name for f in other.iterdir()]==[name] and (other/name).read_text()==text
 # Half a file and a sign-in page are not motions, and leave nothing behind.
 for bad in ('short','page'):
     run('get',bad,'--for','bvh','--to','bad',ok=False)
@@ -115,6 +133,29 @@ with subprocess.Popen([sys.executable,'-I',str(ROOT/'motion.py'),'mcp'],cwd=str(
     assert say('ping')['result']=={}
     client.stdin.close()
 assert not (work/'outside').exists()
+# Names from the web that would leave the cache, and lists with other tricks, are refused.
+good=(site/'library.json').read_text(encoding='utf-8')
+for old,new in (('"abc"','"../../up"'),('set/z-1"','../../../z-1"'),('set/z-1"','/etc/z-1"'),('"abc"','".."')):
+    assert old in good
+    (site/'library.json').write_text(good.replace(old,new,1),encoding='utf-8')
+    env['MOTION_CACHE']=str(work/'tricks');shutil.rmtree(str(work/'tricks'),ignore_errors=True)
+    assert 'does not accept' in run('find','zombie',ok=False)
+(site/'library.json').write_text(good.replace(address+'files/','file://localhost/etc/'),encoding='utf-8')
+shutil.rmtree(str(work/'tricks'),ignore_errors=True)
+assert 'not https' in run('get','z-1','--for','bvh','--to','tricks',ok=False)
+(site/'library.json').write_text(good,encoding='utf-8')
+# Clearing the cache takes our folder and nothing beside it.
+env['MOTION_CACHE']=str(work/'shared')
+(work/'shared').mkdir();(work/'shared/holiday.jpg').write_bytes(b'photo')
+run('get','z-1','--for','bvh','--to','again')
+run('cache','--clear')
+assert [f.name for f in (work/'shared').iterdir()]==['holiday.jpg']
+env['MOTION_CACHE']=str(work/'cache')
+# A server that is busy and answers with a date is waited for, not crashed on.
+busy.append(1)
+env['MOTION_CACHE']=str(work/'busy-cache')
+run('get','z-1','--for','bvh','--to','busy')
+env['MOTION_CACHE']=str(work/'cache')
 server.shutdown()
 # With the server gone, the kept list and the kept moves still work.
 run('get','z-2','--for','bvh','--to','offline')

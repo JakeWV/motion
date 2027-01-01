@@ -479,7 +479,7 @@ def build_missing():
          {'@context':'https://schema.org','@type':'WebPage','name':'Page not found'})
     path=out/'404.html'
     top=os.environ.get('MOTION_TOP','/')
-    path.write_text(re.sub(r'(href|src)="(?!https?:|data:|#|/)',lambda m:f'{m[1]}="{top}',path.read_text(encoding='utf-8')).replace('<title>','<title>' if DRAFT else '<meta name="robots" content="noindex"><title>',1),encoding='utf-8')
+    path.write_text(re.sub(r'(href|src)="(?!https?:|data:|#|/)',lambda m:f'{m[1]}="{top}',path.read_text(encoding='utf-8')),encoding='utf-8')
 
 
 def build_credits(full):
@@ -573,7 +573,7 @@ def build_pages():
 <p>One small program finds a move and puts just that file into your project, with the credit beside it. It is for AI agents and for people. It needs Python 3.9 or later, and nothing else.</p>
 <h2>For Claude, Codex and other agents</h2>
 <p>Download <a href="motion.py" download>motion.py ↓</a>, then add it once. Use the line for your program.</p>
-<pre>curl -o ~/motion.py https://jakevallens.com/motion/motion.py
+<pre>curl -fsSLo ~/motion.py https://jakevallens.com/motion/motion.py
 claude mcp add --scope user motion -- python3 ~/motion.py mcp
 codex mcp add motion -- python3 ~/motion.py mcp</pre>
 <p>Then ask for what you need:</p>
@@ -590,7 +590,7 @@ python3 motion.py get "roundhouse kick blocked" --for unity --to Assets/Moves</p
 <h2>Good to know</h2>
 <ul><li>Files come straight from Hugging Face, where the library is stored. A very large number of downloads in a short time can be slowed down there. Setting <code>HF_TOKEN</code> to your own free key raises that limit.</li>
 <li>Fetched moves stay in a cache on your computer, so they also work offline. <code>python3 motion.py cache</code> shows it, and <code>--clear</code> empties it.</li>
-<li><code>CREDITS.txt</code> is written beside your files and holds the credit each source asks for. Copy it into your own credits.</li></ul>
+<li><code>MOTION-CREDITS.txt</code> is written beside your files and holds the credit each source asks for. Copy it into your own credits. The tool never changes a file it did not write.</li></ul>
 CATALOG</article>""",
          {'@context':'https://schema.org','@type':'TechArticle','headline':'Get single moves from an AI agent, a terminal or your own code'})
     build_convert()
