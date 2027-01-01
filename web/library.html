@@ -1,18 +1,29 @@
-<section tabindex="-1" id="library" class="full"><h1>{MOVES} free moves on one skeleton</h1>
-<p class="facts">FBX, BVH, GLB and VRMA, with a body included. Free for commercial use, with credit where the source asks for it. <a href="guide.html">Import guide</a></p>
-<div class="search"><input id="find" type="search" placeholder="Search moves, e.g. zombie walk" aria-label="Search moves" autocomplete="off">
-<select id="kinds" aria-label="Kind"><option value="">All kinds</option>{KINDS}</select>
-<select id="people" aria-label="People"><option value="">Any number</option><option value="1">One person</option><option value="2">Two people</option></select>
-<select id="sources" aria-label="Source and license"><option value="">All sources</option>{SOURCES}</select></div>
-<details class="help"><summary>Which file do I need?</summary>WHICH</details>
-<div class="bar"><h2>Moves</h2><output id="total" aria-live="polite"></output></div>
-<p hidden id="none">Nothing fits those words. Try fewer, or a plainer one like <button data-try="kick">kick</button> <button data-try="dance">dance</button> <button data-try="fall">fall</button></p>
-<div class="cards" id="grid"></div><button id="more" hidden>Show more</button>
+<div class="hero" id="top"><div><div class="eyebrow">Free motion library</div><h1>{MOVES} moves.<br>One skeleton<span>.</span></h1>
+<p class="lead">Preview human motion in 3D. Download a move for your own rig, or use the included mannequin. Free for commercial use, with credit where the source asks for it.</p>
+<div class="formats"><span>FBX</span><span>BVH</span><span>GLB</span><span>VRMA</span><a href="guide.html">Which format?ICON:arrow</a></div></div>
+<section class="study" aria-label="Motion study: a sprint"><img src="HERO" width="1300" height="634" alt="Five moments of one sprint, the last one in orange" fetchpriority="high"><canvas id="strip" aria-hidden="true"></canvas>
+<div class="stamp"><i></i>Motion study &nbsp;/&nbsp; 01</div><a class="round expand" href="sprint-loop-animation.html" aria-label="Open the sprint">ICON:expand</a>
+<div class="herofoot" hidden><button class="play" id="hero-play" aria-label="Play sprint">ICON:play</button><b>Sprint</b><input type="range" id="scrub" aria-label="Sprint frame" min="0" max="20" value="6" step="1"><output class="time" id="frame">07 / 21</output></div></section></div>
+<section id="library" tabindex="-1" aria-label="Library">
+<div class="search" role="search">ICON:search<input id="find" type="search" aria-label="Search moves" placeholder="Search moves, e.g. high kick" autocomplete="off"><kbd aria-hidden="true">/</kbd>
+<div class="filters"><button id="filters" aria-controls="panel" aria-expanded="false">ICON:filters<span>Filters</span></button>
+<div id="panel" hidden><label>People<select id="people"><option value="">Solo and paired</option><option value="1">One person</option><option value="2">Two people</option></select></label>
+<label>Source and license<select id="sources"><option value="">All sources</option>{SOURCES}</select></label><div class="inline"><button id="clear">Clear</button><button id="done" class="dark">Done</button></div></div></div></div>
+<div class="tools"><div class="chips" id="chips" role="group" aria-label="Kinds of move"></div><select id="sort" aria-label="Sort moves"><option>Featured</option><option>Shortest first</option><option>Longest first</option><option>Name A–Z</option></select></div>
+<div class="count"><h2 id="heading">Explore moves</h2><output id="total" aria-live="polite">{MOVES} moves</output></div>
+<div class="cards" id="grid">CARDS</div>
+<div id="none" hidden><h3 id="why">No move fits those words.</h3><p>Try fewer, or a plainer one like <button data-try="kick">kick</button> <button data-try="dance">dance</button> <button data-try="fall">fall</button></p><button id="reset" class="outline">Show all moves</button></div>
+<button id="more" class="outline" hidden>Show more</button>
+<noscript><p class="note">These are 24 of {MOVES} moves. <a href="all-moves.html">See all of them by name ↗</a></p></noscript>
+TOPICS
 <section class="resources"><h2>More ways to use the library</h2><p>{HOURS} hours of motion in {FILES} files.</p>
 <p><a href="guide.html#draw">Draw over a move in 2D</a> · <a href="studied.html">144 moves with timings</a> · <a href="convert.html">Convert C3D to BVH</a> · <a href="ai.html">Search from Claude or Codex</a></p></section></section>
-<dialog id="move" aria-labelledby="move-name"><form method="dialog"><button aria-label="Close" id="close">✕</button></form>
-<h2 id="move-name"></h2>PLAYER<dl class="facts-row" id="move-facts"></dl><p id="move-note"></p>
-<label id="takes-label">Take <select id="takes"></select></label>
-<div class="downloads" id="gets"></div><p><a href="guide.html">Which file do I need? ↗</a> · <a id="move-page">Page for this move ↗</a></p>
-<h3>Credit to paste into your project</h3><p id="move-credit"></p><button id="copy-credit">Copy credit</button> <button id="copy-link">Copy link to this take</button></dialog>
+<dialog id="move" aria-labelledby="move-name"><form method="dialog"><button class="round" aria-label="Close" id="close">ICON:close</button></form><div id="detail">
+<div class="viewer"><span class="label">Drag to rotate</span><canvas data-key="big" data-bin="" data-meta="1,0,1" aria-label="3D preview. Drag or use the left and right arrow keys to rotate" tabindex="0"></canvas>
+<div class="controls"><button class="play" data-tool="play" aria-label="Pause"></button><input type="range" aria-label="Frame" min="0" max="1" value="0"><output class="time">0.00 s</output><button data-tool="slow" aria-pressed="false" aria-label="Half speed">0.5×</button><button data-tool="people" aria-label="Show both people">Both</button></div></div>
+<div class="sheet"><div class="eyebrow" id="move-type"></div><h2 id="move-name"></h2><p id="move-note" class="note"></p>
+<label id="takes-label">Take <select id="takes"></select></label><dl id="move-facts"></dl>
+<div class="inline"><a class="dark" id="get" download>ICON:download<span></span></a><button class="outline star" id="star" aria-pressed="false" aria-label="Save move">ICON:bookmark</button></div>
+<details class="others"><summary>All formats</summary><div class="downloads" id="gets"></div><p class="note"><a href="guide.html">Which file do I need?</a></p></details>
+<p id="move-credit"></p><div class="inline quiet"><button id="copy-credit">ICON:copy<span>Copy credit</span></button><button id="copy-link">Copy link</button><a id="move-page">Full page</a></div></div></div></dialog>
 <script defer src="library.js"></script>

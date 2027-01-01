@@ -6,6 +6,10 @@ root=Path(__file__).resolve().parent
 sys.path.insert(0,str(root))
 from find import ALIASES,IGNORE
 
+FIRST=['Right high roundhouse kick, opponent answers with arm guard','Run','Back flip','Dance, loop','Overarm throw','Zombie walk forward, loop','Jump kick','Salsa dance','Sprint, loop','Sword regular combo','Jog to flip','Carry a heavy box',
+       'Basketball - dribble, shoot','Roll','Old Man Walk','Climb ladder','High Five','Bow shoot','Strong push to the left, regaining balance','Lift a heavy box together','Moonwalk','Pick up kneeling','Right high spinning back kick in the air','Drunk Walk']
+
+
 def slug(text):
     return re.sub('[^a-z0-9]+','-',text.lower()).strip('-')[:70].strip('-')
 
@@ -40,15 +44,20 @@ def build(full,out,base='full/'):
             n+=1
         used.add(page)
         g['page']=page+'-animation'
-    data=dict(base=base,credits=credits,aliases=ALIASES,ignore=sorted(IGNORE),
+    named={}
+    for (name,c),g in groups.items():
+        named.setdefault(name.lower(),g['page'])
+    featured=[named[n.lower()] for n in FIRST if n.lower() in named]
+    print('first screen',len(featured),'of',len(FIRST),[n for n in FIRST if n.lower() not in named])
+    data=dict(featured=featured,base=base,credits=credits,aliases=ALIASES,ignore=sorted(IGNORE),
               groups=[[name,g['kind'],c,' '.join(sorted(g['words']-set(re.findall('[a-z0-9]+',name.lower())))),g['takes'],g['page'],g['note']]
                       for (name,c),g in groups.items()])
     (out/'library.json').write_text(json.dumps(data,separators=(',',':'),ensure_ascii=False))
-    (out/'previews-all').mkdir(exist_ok=True)
+    (out/'poses').mkdir(exist_ok=True)
     for r in rows:
         if not (r['partner'] and r['id'].endswith('_b')):
             name=r['id'].removesuffix('_a')+'.bin'
-            shutil.copyfile(full/'poses'/name,out/'previews-all'/name)
+            shutil.copyfile(full/'poses'/name,out/'poses'/name)
     for f in ('catalog.csv','catalog.json'):
         shutil.copyfile(full/f,out/('full-'+f))
     for f in ('library.js','player.js','library.css'):

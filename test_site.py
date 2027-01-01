@@ -17,7 +17,7 @@ with (root/'catalog.csv').open() as f:
     assert [row['id'] for row in csv.DictReader(f)]==[row['id'] for row in catalog]
 assert (root/'packs/starter.zip').is_file()
 assert (root/'packs/all.zip').is_file()
-assert (root/'player.js').read_bytes()==(source/'web/player.js').read_bytes()
+assert (root/'player.js').read_text().replace(re.search(r'body.json(\?v=\w+)',(root/'player.js').read_text())[1],'')==(source/'web/player.js').read_text()
 pages=list(root.glob('*.html'))
 full=json.loads((root/'library.json').read_text())['groups'] if (root/'library.json').exists() else []
 assert len({g[5] for g in full})==len(full)
@@ -37,10 +37,12 @@ class Check(HTMLParser):
                 if dest.startswith('https://') and tag=='link':dest=dest.split('/motion/')[1] or 'index.html'
                 if NOT_FOUND:dest=dest.removeprefix('/')
                 assert not dest.startswith('/') and (root/dest).exists(),dest
+        if tag=='canvas' and attr.get('id')=='strip':
+            return
         if tag=='canvas' and attr.get('data-bin'):
             assert (root/attr['data-bin']).exists(),attr['data-bin']
         elif tag=='canvas' and attr['data-key'] not in ('result','big'):
-            assert (root/'previews'/(attr['data-key']+'.js')).exists()
+            assert (root/'studied'/(attr['data-key']+'.js')).exists()
 
 
 for path in pages:
@@ -49,11 +51,11 @@ for path in pages:
     Check().feed(text)
     if path.stem=='guide' and not (root/'studied.html').exists():continue
     assert json.loads(re.search(r'ld\+json">(.*?)</script>',text)[1])['@type']==({'ai':'TechArticle','credits':'WebPage','404':'WebPage','all-moves':'CollectionPage','about':'AboutPage','guide':'TechArticle','convert':'WebApplication'}|{t[0]:'CollectionPage' for t in __import__('topics').PAGES}).get(path.stem,'Dataset')
-for path in (root/'previews').glob('*.js'):
+for path in (root/'studied').glob('*.js'):
     key,data=json.loads('['+path.read_text()[9:-2]+']')
     assert key==path.stem and 0<=data['hit']<data['n']
     if key.endswith('-small'):
-        full=json.loads('['+(root/'previews'/(key[:-6]+'.js')).read_text()[9:-2]+']')[1]
+        full=json.loads('['+(root/'studied'/(key[:-6]+'.js')).read_text()[9:-2]+']')[1]
         def poster(obj):
             stride=174*obj['people']
             start=obj['hit']*stride

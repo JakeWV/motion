@@ -29,7 +29,9 @@ function pose(s,who,frame){
  return {R,P,pts};
 }
 // The mannequin, drawn by the graphics chip on one shared sheet and copied to each player.
-const skin=[[[.82,.805,.765],[.83,.31,.12]],[[.86,.36,.14],[.20,.20,.215]]];
+const skin=[[[.33,.344,.365],[.125,.132,.145]],[[1,.36,.125],[.69,.20,.065]]];
+const meter=(input,at)=>{input.value=Math.round(at);input.style.setProperty('--p',100*at/Math.max(1,input.max)+'%')};
+const sign=on=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+(on?'M5 4h5v16H5zm9 0h5v16h-5z':'M6 3 21 12 6 21Z')+'"/></svg>';
 let gl,sheet,program,glAt={};
 function startGl(){
  sheet=document.createElement('canvas');gl=sheet.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:true});
@@ -83,12 +85,12 @@ function draw(s){
  const m=s.meta,frame=s.t*(m.n-1),idx=Math.floor(frame),two=m.people===2;
  const moved=[pose(s,0,frame)];if(two)moved.push(pose(s,1,frame));
  const pts=moved[0].pts.concat(two?moved[1].pts:[]);
- if(s.range){s.range.value=Math.round(frame);s.output.value=(frame/m.rate).toFixed(2)+' s'}
+ if(s.range){meter(s.range,frame);s.output.value=(frame/m.rate).toFixed(2)+' s'}
  const center=pts[0].map((v,i)=>m.people===2?(v+pts[28][i])*.5:v);
- const scale=Math.min(h*(s.small?.405:.397),w/(m.people===2?3.32:2.62)),sn=Math.sin(s.angle),cs=Math.cos(s.angle);
+ const low=s.ground??(s.small?.848:.86),scale=Math.min(h*(s.small?.405:.41),w/(m.people===2?3.32:2.62))*(s.zoom||1),sn=Math.sin(s.angle),cs=Math.cos(s.angle);
  function project(p){
    const x=p[0]-center[0],z=p[2]-center[2],depth=x*cs-z*sn;
-   return [w/2+(x*sn+z*cs)*scale,h*(s.small?.848:.825)-(p[1]-.91)*scale+depth*.15*scale-.91*scale,depth];
+   return [w/2+(x*sn+z*cs)*scale,h*low-(p[1]-.91)*scale+depth*.15*scale-.91*scale,depth];
  }
  function line(a,b,color,size){
    g.strokeStyle=color;g.lineWidth=size;g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke();
@@ -107,7 +109,7 @@ function draw(s){
  for(let j=0;j<m.people;j++){
    if(s.who&&j!==s.who-1)continue;
    const base=28*j, pos=i=>project(pts[base+i]);
-   for(let i of [11,19]){
+   if(!s.bare)for(let i of [11,19]){
      let [x,y]=project([pts[base+i][0],0,pts[base+i][2]]);
      g.save();g.translate(x,y);g.scale(1,.17);
      let grad=g.createRadialGradient(0,0,0,0,0,scale*.43);
@@ -131,7 +133,7 @@ function draw(s){
     for(let i=Math.max(1,idx-Math.round(m.rate*.42));i<=idx;i++)
       line(at(i-1),at(i),'rgba(226,80,24,'+Math.max(.05,1-(idx-i)/(m.rate*.42))+')',3);
  }
- if(bodies(g,moved.map((p,i)=>[i,p]).filter(([i])=>!s.who||i===s.who-1),center,sn,cs,scale,w,h,s.small?.848:.825,dpr))return;
+ if(bodies(g,moved.map((p,i)=>[two?i:+(s.paint??s.canvas.dataset.paint??0),p,i]).filter(x=>!s.who||x[2]===s.who-1),center,sn,cs,scale,w,h,low,dpr))return;
  list.sort(([a,b],[u,v])=>a[2]+b[2]-u[2]-v[2]);
  for(const [a,b,r,j] of list){
     const rad=r*scale,dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;
@@ -160,7 +162,7 @@ const observer=new IntersectionObserver(entries=>{
     const key=e.target.dataset.key,s=all.get(key);s.visible=e.isIntersecting;
     if(s.visible&&!s.loading&&e.target.dataset.bin){s.loading=true;loadBin(s)}
     if(s.visible&&!s.loading){
-      s.loading=true;const script=document.createElement('script');script.src='previews/'+key+'.js';document.head.append(script);
+      s.loading=true;const script=document.createElement('script');script.src='studied/'+key+'.js';document.head.append(script);
     }
  }
 });
@@ -189,7 +191,7 @@ function mount(canvas){
  }
  s.range=box.querySelector('input');s.output=box.querySelector('output');
  const play=box.querySelector('[data-tool=play]');
- function playing(v){s.play=v;play.textContent=v?'Ⅱ':'▶';play.setAttribute('aria-label',v?'Pause':'Play')}
+ function playing(v){s.play=v;play.innerHTML=sign(v);play.setAttribute('aria-label',v?'Pause':'Play')}
  function jump(f){if(!s.meta)return;playing(false);s.t=Math.max(0,Math.min(1,f/(s.meta.n-1)));draw(s)}
  function orbit(v){s.turn=v;box.querySelector('[data-tool=turn]').setAttribute('aria-pressed',v)}
  playing(s.play);orbit(s.turn);

@@ -14,7 +14,7 @@ from find import MOVES,NOTES,get_motion,ALIASES,IGNORE
 import os
 out=Path(os.environ.get('MOTION_OUTPUT',root/'site'))
 clips=root/'clips'
-for part in ['files','previews','packs']:
+for part in ['files','studied','packs']:
     (out/part).mkdir(exist_ok=True,parents=True)
 base=sys.argv[1].rstrip('/')+'/' if len(sys.argv)>1 else ''
 moves={}
@@ -55,7 +55,7 @@ def packed(group):
                  pad=base64.b64encode(np.rint(pad[ix]*1000).astype('<i2').tobytes()).decode() if pad is not None else False,
                  data=base64.b64encode(body_web.packed(tracks,ix)).decode())
         key=group+('-small' if small else '')
-        (out/'previews'/(key+'.js')).write_text('loadPose('+json.dumps(key)+','+json.dumps(obj,separators=(',',':'))+');')
+        (out/'studied'/(key+'.js')).write_text('loadPose('+json.dumps(key)+','+json.dumps(obj,separators=(',',':'))+');')
     files=[k+s for k in ids for s in ('.bvh','.credits.txt')]
     if 'pad' in note:files.append(Path(note['pad']['file']).name)
     for f in files:shutil.copyfile(clips/f,out/'files'/f)
@@ -95,6 +95,7 @@ def meta(k):
 # Hugging Face shows a file in the browser unless it is asked for as a download.
 GET='?download=true' if os.environ.get('MOTION_PACKS','').startswith('http') else ''
 CATALOG='<h2>Data files</h2><p>These are for programs and researchers, and open as raw text.</p><ul class="plain">'+('<li><a href="full-catalog.csv" download>Full catalog, CSV</a>: every clip with its name, facts, license and credit. Also as <a href="full-catalog.json" download>JSON</a>.</li>' if os.environ.get('MOTION_FULL') else '')+'<li><a href="catalog.json" download>Studied clips, JSON</a>: 218 clips with descriptions and timings.</li><li><a href="croissant.json" download>Croissant file</a>: describes the dataset to machine learning tools.</li><li><a href="llms.txt">Text index</a>: a plain list of pages for AI assistants.</li></ul>'
+FOOTLINKS=''.join(f'<a href="{h}">{t}</a>' for h,t in ([('about.html','About'),('guide.html','Import guide'),('all-moves.html','All moves'),('convert.html','Convert C3D'),('downloads.html','Downloads'),('credits.html','Credits and licenses'),('ai.html','For developers and AI')] if os.environ.get('MOTION_FULL') else [('guide.html','Import guide'),('convert.html','Convert C3D'),('ai.html','For developers and AI')]))
 DOWNLOADS='downloads.html' if os.environ.get('MOTION_FULL') else 'packs/all.zip'
 
 
@@ -128,13 +129,12 @@ def page(key,title,html,schema,about='',heading='',picture=''):
         head+=f'<link rel="canonical" href="{address}"><meta property="og:url" content="{address}">'
     (out/(key+'.html')).write_text((f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(full)}</title>{HIDE}{head}
-<noscript><style>.stage,.cards canvas,.search,#copy{{display:none}}</style></noscript><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -4 40 40'%3E%3Cpath d='M3 26L15 6M14 26L26 6M25 26L37 6' stroke='%23da5229' stroke-width='6'/%3E%3C/svg%3E"><link rel="stylesheet" href="library.css"><script type="application/ld+json">{json.dumps(schema)}</script>
-<link rel="preload" href="body.json" as="fetch" crossorigin><script defer src="player.js"></script></head><body><a class="skip" href="#content">Skip to content</a>{BANNER}
-<header><a class="logo" href="index.html"><svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true"><path d="M3 26L15 6M14 26L26 6M25 26L37 6" stroke="#da5229" stroke-width="6"/></svg>Project Motion</a>
-<nav><a href="index.html#library">SEARCH</a><a href="convert.html">Convert C3D</a><a href="ABOUT">About</a><a class="primary" href="DOWNLOADS">Download ↓</a></nav></header>
+<noscript><style>.stage,.cards canvas,.search,#copy{{display:none}}</style></noscript><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -4 40 40'%3E%3Cpath d='M3 26L15 6M14 26L26 6M25 26L37 6' stroke='%23da5229' stroke-width='6'/%3E%3C/svg%3E"><link rel="stylesheet" href="{LOOK}"><script type="application/ld+json">{json.dumps(schema)}</script>
+<link rel="preload" href="body.json?v={version('body.npz')}" as="fetch" crossorigin><script defer src="{PLAY}"></script></head><body><a class="skip" href="#content">Skip to content</a>{BANNER}
+{top(key)}
 <main id="content" tabindex="-1">{html}</main>
 <footer{FOOT}><h2>Project Motion</h2><p>A free library of human motion on one skeleton, for games, films and research. Made by Jake Vallens with AI agents, from recordings that labs and artists chose to share. Keep each move’s credit.</p>
-<a href="ABOUT">About</a> · <a href="guide.html">Import guide</a> · <a href="convert.html">Convert C3D</a> · ALLMOVES CREDITS<a href="ai.html">For developers and AI</a></footer></body></html>''').replace('DOWNLOADS',DOWNLOADS).replace('CATALOG',CATALOG).replace('ALLMOVES ','<a href="all-moves.html">All moves</a> · ' if os.environ.get('MOTION_FULL') else '').replace('SEARCH','Search' if key=='index' else 'Library').replace('CREDITS<a','<a href="downloads.html">Downloads</a> · <a href="credits.html">Credits and licenses</a> · <a' if os.environ.get('MOTION_FULL') else '<a').replace('ABOUT','about.html' if os.environ.get('MOTION_FULL') else '#about'))
+<nav aria-label="More">FOOTLINKS</nav></footer></body></html>''').replace('FOOTLINKS',FOOTLINKS).replace('CATALOG',CATALOG))
 
 
 def player(group,hero=False):
@@ -143,9 +143,9 @@ def player(group,hero=False):
     if len(n.get('files',[]))==2 or group in ('result','big'):tools.append(('people','Both'))
     buttons=''.join(f'<button data-tool="{k}" aria-label="{v}" aria-pressed="{str(k in ("turn","grid")).lower()}">{v}</button>' for k,v in tools)
     label='<a class="feature" href="pair-07_a.html"><small>FEATURED PAIR</small>High kick &amp; block ↗</a>' if hero else ''
-    return f'''<section class="stage">{label}<canvas data-key="{group}" aria-label="Rotating 3D motion preview. Drag or use the left and right arrow keys to turn." tabindex="0"></canvas>
-<div class="controls"><button data-tool="play" aria-label="Pause">Ⅱ</button><button data-tool="back" aria-label="Previous frame">‹</button><button data-tool="next" aria-label="Next frame">›</button>
-<input type="range" aria-label="Frame" min="0" max="1" value="0"><output>0.00 s</output>{buttons}</div></section>'''
+    return icons(f'''<section class="stage" aria-label="Preview">{label}<canvas data-key="{group}" aria-label="3D preview. Drag or use the left and right arrow keys to rotate" tabindex="0"></canvas>
+<div class="controls"><button class="play" data-tool="play" aria-label="Pause">ICON:pause</button><button data-tool="back" aria-label="Previous frame">‹</button><button data-tool="next" aria-label="Next frame">›</button>
+<input type="range" aria-label="Frame" min="0" max="1" value="0"><output class="time">0.00 s</output>{buttons}</div></section>''')
 
 
 def build_convert():
@@ -188,10 +188,16 @@ def build_full():
     shutil.copytree(Path(full)/'character',out/'character',dirs_exist_ok=True)
     (out/'character/CREDITS.txt').write_text('Mannequin: body by Quaternius (https://quaternius.com), CC0, reshaped to fit the Project Motion skeleton by Jake Vallens.\nWalk: Universal Animation Library by Quaternius, CC0.\nKick: Kyokushin karate motion capture by Agnieszka Szczęsna, Monika Błaszczyszyn and Magdalena Pawlyta, CC0, https://doi.org/10.6084/m9.figshare.c.4981073.\n')
     shutil.copyfile(root/'web/cover.jpg',out/'cover.jpg')
-    stage=player('big').replace('data-key="big"','data-key="big" data-bin="" data-meta="1,0,1"')
-    hero='<noscript><img width="100%" alt="Pair 07, from stance through a high kick and recovery" src="karate.png"><p>The library needs scripts. The <a href="full-catalog.csv">catalog</a> lists every move.</p></noscript>'+player('pair-07',True)
+    import body_web as bw
+    sprint=bw.track(bvh.read((Path(full)/'anim/anim-sprint.bvh').open()))
+    (out/'hero.bin').write_bytes(bw.packed([sprint],np.arange(len(sprint)),(sprint[0,0]/1000,0,sprint[0,2]/1000)))
+    shutil.copyfile(root/'web/hero.webp',out/'hero.webp')
+    stamp=hashlib.md5((out/'library.json').read_bytes()).hexdigest()[:8]
+    code=(root/'web/library.js').read_text().replace("'library.json'",f"'library.json?v={stamp}'")
+    (out/'library.js').write_text(code)
+    html=html.replace('src="library.js"',f'src="library.js?v={hashlib.md5(code.encode()).hexdigest()[:8]}"')
     links=build_topics()
-    page('index','Free motion library',hero+html.replace('PLAYER',stage).replace('WHICH',(root/'web/which.html').read_text()).replace('<div class="bar"><h2>Moves</h2>',links+'<div class="bar"><h2>Moves</h2>',1),
+    page('index','Free motion library',icons(html.replace('CARDS',static_cards()).replace('TOPICS',links).replace('HERO','hero.webp?v='+version('hero.webp'))),
          {'@context':'https://schema.org','@type':'Dataset','name':'Project Motion full library','alternateName':'Project Motion','url':base or 'index.html',
           'description':f'{total:,} human motion clips on a shared 21-joint skeleton: motion capture and hand animation from ten free sources, with a mannequin included, as GLB, FBX, BVH and VRMA. Every clip has a name, search words, license and credit.',
           'keywords':['motion capture','mocap','animation','human motion','BVH','FBX','GLB','VRMA','game development','text-to-motion'],'isAccessibleForFree':True,
@@ -212,6 +218,33 @@ def share(picture,title):
 FOOT='' if os.environ.get('MOTION_FULL') else ' id="about"'
 # A new picture gets a new address, so that nobody is shown an old stored one.
 COVER='cover.jpg?v='+hashlib.md5((root/'web/cover.jpg').read_bytes()).hexdigest()[:8]
+ICONS=json.loads((root/'web/icons.json').read_text())
+
+
+def icons(text):
+    return re.sub(r'ICON:([a-z]+)',lambda m:f'<svg aria-hidden="true" viewBox="0 0 24 24">{ICONS[m[1]]}</svg>',text)
+
+
+MENU=[('index.html#library','Library','index'),('guide.html','Import guide','guide'),('credits.html','Licenses','credits'),('convert.html','Convert C3D','convert'),('about.html','About','about')]
+
+
+def top(key):
+    """Name, menu, saved moves and downloads. On a phone the menu folds."""
+    full=os.environ.get('MOTION_FULL')
+    items=MENU if full else [('index.html#library','Library','index'),('guide.html','Import guide','guide'),('convert.html','Convert C3D','convert'),('#about','About','-')]
+    here=lambda k:' aria-current="page"' if k==key else ''
+    links=''.join(f'<a href="{h}"{here(k)}>{t}</a>' for h,t,k in items)
+    saved='<a class="saved" href="index.html?saved=1#library">ICON:bookmark<span>Saved</span></a>' if full else ''
+    return icons(f'''<header><div class="row"><a class="logo" href="index.html"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M3 26L15 6M14 26L26 6M25 26L37 6"/></svg>Project Motion</a>
+<nav aria-label="Main">{links}</nav><div class="right">{saved}<a class="dark" href="{DOWNLOADS}">ICON:download Downloads</a><details class="menu"><summary aria-label="Menu">ICON:menu</summary><div>{links}<a href="{DOWNLOADS}">Downloads</a></div></details></div></div></header>''')
+
+
+def version(*names):
+    return hashlib.md5(b''.join((root/'web'/n).read_bytes() for n in names)+str(os.environ.get('MOTION_STAMP','')).encode()).hexdigest()[:8]
+
+
+LOOK='library.css?v='+version('library.css')
+PLAY='player.js?v='+version('player.js','body.npz')
 ABSENT=set()
 
 
@@ -233,6 +266,30 @@ def pack_links(full,pack):
 
 
 FIRST=['walk-animations','punch-animations','run-animations','kick-animations','dance-animations','zombie-animations']
+
+
+def card(g,lazy=True):
+    """A move as a picture with its name. It needs no script."""
+    name,kind,c,_,takes,key=g[:6]
+    t=takes[0]
+    source=json.loads((out/'library.json').read_text())['credits'][c][0] if c not in NAMES_OF else NAMES_OF[c]
+    NAMES_OF[c]=source
+    picture='pictures/'+re.sub('_a$','',t[0].split('/')[-1])+'.webp'
+    first=Path(os.environ['MOTION_FULL'])/picture.replace('pictures/','thumbs/')
+    if first.exists() and not (out/picture).exists():
+        (out/'pictures').mkdir(exist_ok=True)
+        shutil.copyfile(first,out/picture)
+    pair=icons('<span class="pair">ICON:users 2</span>') if t[5]==2 else ''
+    return f'''<article class="card"><a class="main" href="{key}.html"><span class="thumb"><img src="{picture}" width="572" height="400" alt=""{' loading="lazy"' if lazy else ''}>{pair}<span class="tag">{f"{len(takes)} takes" if len(takes)>1 else f"{t[1]:.1f} s"}</span></span><strong>{esc(name)}</strong><span class="cardmeta"><span>{kind.capitalize()}</span><i></i><span>{esc(source)}</span><span>{t[6]:g} fps</span></span></a></article>'''
+
+
+NAMES_OF={}
+
+
+def static_cards():
+    index=json.loads((out/'library.json').read_text())
+    by={g[5]:g for g in index['groups']}
+    return ''.join(card(by[k],n>7) for n,k in enumerate(index['featured']))
 
 
 def topic_bar(done):
@@ -266,7 +323,7 @@ def build_topics():
         cards=''
         for r,name,n,_ in moves[:12]:
             g=group(r)
-            cards+=f'<a href="{g[5]}.html">{small(g)}<small>{"Two people" if r["partner"] else "One person"} &nbsp; / &nbsp; {f"{n} takes" if n>1 else r["seconds"]+" s"}</small><h3>{esc(name)}</h3></a>'
+            cards+=card(g,len(cards)>6000)
         more=''.join(f'<li><a href="{group(r)[5]}.html">{esc(name)}</a>{f" · {n} takes" if n>1 else ""}</li>' for r,name,n,_ in moves[12:])
         credits=dict.fromkeys((r['source'],r['license'].split(':')[0]) for r,_,_,_ in moves)
         wide=pages[key]!=key.replace('-animations','')
@@ -294,7 +351,7 @@ def build_topics():
 def small(g):
     """A card's canvas, drawn from the move's preview."""
     t=g[4][0]
-    return f'<canvas data-key="{g[5]}-small" data-bin="previews-all/{re.sub("_a$","",t[0].split("/")[-1])}.bin" data-meta="{t[2]},{t[3]},{t[5]}" aria-hidden="true"></canvas>'
+    return f'<canvas data-key="{g[5]}-small" data-bin="poses/{re.sub("_a$","",t[0].split("/")[-1])}.bin" data-meta="{t[2]},{t[3]},{t[5]}" aria-hidden="true"></canvas>'
 
 
 def build_moves(index,topics,by):
@@ -324,14 +381,14 @@ def build_moves(index,topics,by):
         see=' · '.join(f'<a href="{k}.html">{esc(t)}</a>' for k,t in topics.get(key,{}).items())
         people='two people, recorded together' if two else 'one person'
         about=f'{name}: free {"two-person " if two else ""}animation with a body included, {len(takes)} {"take" if len(takes)==1 else "takes"}, {span}. {method[0].upper()+method[1:]}. FBX, BVH, GLB and VRMA for Unity, Unreal, Godot and Blender.'
-        picture='thumbs/'+re.sub('_a$','',first[0].split('/')[-1])+'.webp'
-        source_picture=Path(os.environ['MOTION_FULL'])/picture
+        picture='pictures/'+re.sub('_a$','',first[0].split('/')[-1])+'.webp'
+        source_picture=Path(os.environ['MOTION_FULL'])/picture.replace('pictures/','thumbs/')
         if source_picture.exists():
-            (out/'thumbs').mkdir(exist_ok=True)
+            (out/'pictures').mkdir(exist_ok=True)
             shutil.copyfile(source_picture,out/picture)
         else:
             picture=''
-        stage=player('big').replace('data-key="big"',f'data-key="{key}" data-bin="previews-all/{re.sub("_a$","",first[0].split("/")[-1])}.bin" data-meta="{first[2]},{first[3]},{first[5]}"')
+        stage=player('big').replace('data-key="big"',f'data-key="{key}" data-bin="poses/{re.sub("_a$","",first[0].split("/")[-1])}.bin" data-meta="{first[2]},{first[3]},{first[5]}"')
         if not two:
             stage=re.sub(r'<button data-tool="people".*?</button>','',stage)
         trail=topics.get(key,{})
@@ -446,7 +503,8 @@ def full_index():
 def build_pages():
     shutil.copyfile(root/'karate.png',out/'karate.png')
     (out/'body.json').write_text(body_web.mesh(root/'web/body.npz'))
-    for f in ['player.js','library.css']:shutil.copyfile(root/'web'/f,out/f)
+    shutil.copyfile(root/'web/library.css',out/'library.css')
+    (out/'player.js').write_text((root/'web/player.js').read_text().replace("'body.json'",f"'body.json?v={version('body.npz')}'"))
     data={'@context':'https://schema.org','@type':'Dataset','name':'Project Motion','description':'BVH motion clips on a shared 21-joint skeleton. Meters, Y up, +Z forward.',
           'creator':{'@type':'Person','name':'Jake Vallens'},'hasPart':[{'@id':base+k+'.html#clip'} for k in moves]}
     cards=[]
