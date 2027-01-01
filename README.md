@@ -18,7 +18,7 @@ python3 motion.py find "zombie walk"
 python3 motion.py get "drunk walk" --for blender
 ```
 
-`--for` takes blender, unity, unreal, godot, three or vrm.
+`--for` takes blender, unity, unreal, godot, defold, three or vrm.
 
 ## Ask your AI agent
 
@@ -34,7 +34,7 @@ Then say what you need: *"A zombie that shambles in a loop, and a high kick that
 
 - **[Packs by subject](https://jakevallens.com/motion/downloads.html)**: fights, walks, dance, zombies, falls, work and more, as ZIP files.
 - **Everything**, every single file in every format: [on Hugging Face](https://huggingface.co/jakewv).
-- **[How to import](https://jakevallens.com/motion/guide.html)** into Blender, Unity, Unreal, Godot, three.js, VRM avatars and Toon Boom.
+- **[How to import](https://jakevallens.com/motion/guide.html)** into Blender, Unity, Unreal, Godot, Defold, three.js, VRM avatars and Toon Boom.
 - **[Turn your own C3D recordings into BVH](https://jakevallens.com/motion/convert.html)**, in the browser. Your file stays on your computer.
 
 ## Licenses

@@ -16,6 +16,7 @@ import json
 import os
 import re
 import shutil
+import struct
 import sys
 import tempfile
 import time
@@ -27,9 +28,9 @@ from pathlib import Path
 VERSION='1.0.0'
 SITE=os.environ.get('MOTION_SITE','https://jakevallens.com/motion/').rstrip('/')+'/'
 CACHE=Path(os.environ.get('MOTION_CACHE') or Path.home()/'.cache')/'motion-library'   # always a folder of its own, because --clear deletes it
-FORMATS={'glb-body':'GLB with a body','fbx-body':'FBX with a body','fbx':'FBX, bones only','bvh':'BVH, bones only',
+FORMATS={'glb-body':'GLB with a body','glb-single':'GLB with a body, one file for each person','fbx-body':'FBX with a body','fbx':'FBX, bones only','bvh':'BVH, bones only',
          'glb':'GLB, bones only','vrma':'VRMA for VRM avatars'}
-PROGRAMS={'blender':'glb-body','godot':'glb-body','three':'glb-body','three.js':'glb-body','web':'glb-body','unity':'fbx-body',
+PROGRAMS={'blender':'glb-body','godot':'glb-body','defold':'glb-single','three':'glb-body','three.js':'glb-body','web':'glb-body','unity':'fbx-body',
           'unreal':'fbx-body','maya':'fbx-body','motionbuilder':'fbx','toonboom':'fbx-body','vrm':'vrma','vrchat':'fbx','python':'bvh'}
 START={'bvh':b'HIERARCHY','fbx':b'Kaydara FBX Binary','glb':b'glTF','vrma':b'glTF'}
 DAY=24*3600
@@ -190,8 +191,51 @@ def format_named(text):
 def files_of(t,fmt):
     """Two people share one file when it has bodies. Otherwise each has a file, to be started on the same frame."""
     end=fmt.split('-')[0]
+    fmt={'glb-single':'glb-body'}.get(fmt,fmt)   # made here from the shared file
     names=[t['path']] if t['people']==1 or fmt.endswith('-body') else [t['path']+'_a',t['path']+'_b']
     return [f'{fmt}/{n}.{end}' for n in names]
+
+
+def one_person(data,which):
+    """One of the two people in a GLB, as a GLB of its own. Defold and others read only one skeleton from a file."""
+    n=struct.unpack_from('<I',data,12)[0]
+    old,body=json.loads(data[20:20+n].decode('utf-8')),data[28+n:]
+    nodes=[old['scenes'][0]['nodes'][which]]
+    for k in nodes:
+        nodes.extend(old['nodes'][k].get('children',[]))
+    new={k:v for k,v in old.items() if k not in ('nodes','meshes','skins','materials','accessors','bufferViews','buffers','animations','scenes','scene')}
+    place={k:[] for k in ('meshes','skins','materials','accessors','bufferViews')}
+
+    def at(kind,k):
+        if k not in place[kind]:
+            place[kind].append(k)
+        return place[kind].index(k)
+
+    def part(x,**changes):
+        return dict(x,**{k:v for k,v in changes.items() if k in x})
+
+    at_node=nodes.index
+    new['nodes']=[part(x,children=[at_node(c) for c in x.get('children',[])],mesh='mesh' in x and at('meshes',x['mesh']),skin='skin' in x and at('skins',x['skin'])) for x in (old['nodes'][k] for k in nodes)]
+    new['meshes']=[dict(old['meshes'][k],primitives=[part(q,attributes={a:at('accessors',v) for a,v in q['attributes'].items()},indices='indices' in q and at('accessors',q['indices']),
+                                                         material='material' in q and at('materials',q['material'])) for q in old['meshes'][k]['primitives']]) for k in place['meshes']]
+    new['skins']=[part(x,joints=[at_node(k) for k in x['joints']],skeleton=x.get('skeleton') in nodes and at_node(x['skeleton']),inverseBindMatrices=at('accessors',x['inverseBindMatrices'])) for x in (old['skins'][k] for k in place['skins'])]
+    new['materials']=[old['materials'][k] for k in place['materials']]
+    new['animations']=[]
+    for a in old['animations']:
+        channels=[c for c in a['channels'] if c['target']['node'] in nodes]
+        new['animations'].append(dict(a,channels=[dict(c,sampler=k,target=dict(c['target'],node=at_node(c['target']['node']))) for k,c in enumerate(channels)],
+                                      samplers=[dict(q,input=at('accessors',q['input']),output=at('accessors',q['output'])) for q in (a['samplers'][c['sampler']] for c in channels)]))
+    new['accessors']=[part(x,bufferView=at('bufferViews',x['bufferView'])) for x in (old['accessors'][k] for k in place['accessors'])]
+    parts,views=b'',[]
+    for v in (old['bufferViews'][k] for k in place['bufferViews']):
+        start=v.get('byteOffset',0)
+        views.append(dict(v,byteOffset=len(parts)))
+        parts+=body[start:start+v['byteLength']]
+        parts+=bytes(-len(parts)%4)
+    new.update(bufferViews=views,buffers=[dict(byteLength=len(parts))],scenes=[dict(old['scenes'][0],nodes=[0])],scene=0)
+    text=json.dumps(new,ensure_ascii=False,separators=(',',':')).encode('utf-8')
+    text+=b' '*(-len(text)%4)
+    return b'glTF'+struct.pack('<III',2,28+len(text)+len(parts),len(text))+b'JSON'+text+struct.pack('<I',len(parts))+b'BIN\0'+parts
 
 
 def fetch(library,t,fmt,folder):
@@ -202,13 +246,17 @@ def fetch(library,t,fmt,folder):
         kept=CACHE/library.version/name
         if not kept.exists():
             download(library.base+name,kept,START[name.rsplit('.',1)[-1]])
-        to=folder/kept.name
+        new={kept.name:kept.read_bytes()}
+        if fmt=='glb-single' and t['people']==2:
+            new={f'{kept.stem}_{"ab"[k]}.glb':one_person(new[kept.name],k) for k in (0,1)}
         folder.mkdir(parents=True,exist_ok=True)
-        if to.exists() and to.read_bytes()!=kept.read_bytes():
-            raise Problem(f'{to} exists and is something else. Move it, or choose another folder.')
-        shutil.copyfile(str(kept),str(to))
-        saved.append(to)
-    write_credits(folder,have,t,saved,fmt.endswith('-body'))
+        for to,data in new.items():
+            to=folder/to
+            if to.exists() and to.read_bytes()!=data:
+                raise Problem(f'{to} exists and is something else. Move it, or choose another folder.')
+            to.write_bytes(data)
+            saved.append(to)
+    write_credits(folder,have,t,saved,fmt in ('glb-body','glb-single','fbx-body'))
     return saved
 
 
@@ -261,7 +309,7 @@ TOOLS=[
          inputSchema=dict(type='object',properties=dict(ids=dict(type='array',items=TEXT,minItems=1,maxItems=6)),required=['ids'],additionalProperties=False)),
     dict(name='list_takes',description='All recordings of the same kind of move, with length, loop and travel, to pick the best fitting one.',
          inputSchema=dict(type='object',properties=dict(id=TEXT),required=['id'],additionalProperties=False)),
-    dict(name='fetch_motion',description='Download one motion into the project and write its credit to MOTION-CREDITS.txt beside it. Name the program (blender, unity, unreal, godot, three, vrm) or a format ('+', '.join(FORMATS)+'). Two people share one file when the format has a body, otherwise there are two files to start on the same frame. Meters, Y up, facing +Z.',
+    dict(name='fetch_motion',description='Download one motion into the project and write its credit to MOTION-CREDITS.txt beside it. Name the program (blender, unity, unreal, godot, defold, three, vrm) or a format ('+', '.join(FORMATS)+'). Two people share one file when the format has a body, except for defold. Otherwise there are two files: same place, same starting frame. Meters, Y up, facing +Z.',
          inputSchema=dict(type='object',properties=dict(id=TEXT,format=dict(TEXT,description='Program or format. Default glb-body.'),folder=dict(TEXT,description='Folder inside the project. Default "motions".')),required=['id'],additionalProperties=False)),
 ]
 ABOUT=('Free human motion for games, films and research. Search with find_motions, look with show_motions, then fetch_motion only what is needed. '
@@ -384,7 +432,7 @@ def main(argv=None):
             q.add_argument('--limit',type=int,default=10)
             q.add_argument('--json',action='store_true')
         else:
-            q.add_argument('--for',dest='format',default='glb-body',metavar='PROGRAM',help='blender, unity, unreal, godot, three, vrm, or a format: '+', '.join(FORMATS))
+            q.add_argument('--for',dest='format',default='glb-body',metavar='PROGRAM',help='blender, unity, unreal, godot, defold, three, vrm, or a format: '+', '.join(FORMATS))
             q.add_argument('--to',default='motions',metavar='FOLDER')
     s.add_parser('takes',help='all recordings of the same kind of move').add_argument('id')
     s.add_parser('cache',help='show what is kept on this computer').add_argument('--clear',action='store_true')

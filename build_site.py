@@ -467,7 +467,7 @@ def build_guide():
     body=re.search(r'(?s)</header>(.*)</body>',text)[1]
     page('guide','Import a motion','<article class="guide">'+body+'</article>',
          {'@context':'https://schema.org','@type':'TechArticle','headline':'Import a motion'},
-         'How to use the moves in Blender, Godot, three.js, Unity, Unreal, VRM avatars and Toon Boom, with code to copy.')
+         'How to use the moves in Blender, Godot, Defold, three.js, Unity, Unreal, VRM avatars and Toon Boom, with code to copy.')
 
 
 def build_missing():
@@ -584,7 +584,7 @@ codex mcp add motion -- python3 ~/motion.py mcp</pre>
 python3 motion.py find walk --loop --max-seconds 3
 python3 motion.py get cmu-13-13 --for blender
 python3 motion.py get "roundhouse kick blocked" --for unity --to Assets/Moves</pre>
-<p>Say which program you use: blender, unity, unreal, godot, three or vrm. Or name a format: glb-body, fbx-body, fbx, bvh, glb, vrma.</p>
+<p>Say which program you use: blender, unity, unreal, godot, defold, three or vrm. Or name a format: glb-body, glb-single (one file per person), fbx-body, fbx, bvh, glb, vrma.</p>
 <h2>In your own code</h2>
 <p>Every file has an address of its own, so a program can load a move when it needs it. <a href="library.json">library.json ↗</a> lists all moves and the address they start from. <a href="full-catalog.csv">The catalog as CSV ↓</a> has every fact about each one.</p>
 <h2>Good to know</h2>

@@ -22,6 +22,12 @@ WHICH<p>All of them hold the same motion, frame for frame.</p>
 <h2>Godot 4.8 · tested</h2>
 <p>We loaded 45 clips from every part of the library, each as GLB and as FBX. Every length matched. Joints typically stayed within a centimeter of the originals. In the fastest kicks one joint could be off by up to 7 cm for an instant, because Godot thins out frames on import.</p>
 <p>Put the GLB in the project. Open it, choose AnimationPlayer and play the clip. Set a bone map before sharing it between rigs. For exact fast moves, select AnimationPlayer in the Advanced Import Settings and turn the Optimizer off. That cut a 6 cm error to under 3 cm in our test.</p>
+<h2>Defold 1.14 · tested</h2>
+<p>We played one-person and two-person moves in a browser build. The joints we compared stayed within 3 mm of our files.</p>
+<ol><li>Put a GLB with body in the project. Add a Model component and choose that GLB for Mesh, Skeleton and Animations. The animation has the same name as the file, without .glb.</li>
+<li>Give both materials, body and joints, /builtins/materials/model_skinned.material and a small picture in one color as tex0. Without a picture, Defold shows flashing test colors. If the body looks dark, move the light, as in <a href="#defold">the code below</a>.</li>
+<li>For many moves on one character, list the GLBs in an Animation Set file and choose that file for Animations.</li></ol>
+<p><b>Two people.</b> Our GLB holds both, but Defold shows only one of them. <a href="ai.html">Our small tool</a> makes one file per person: <code>python3 motion.py get MOVE-ID --for defold</code>. Put both at the same place and start them together. Here the animation’s name is the move’s ID, without _a or _b.</p>
 <h2>Unity and Unreal · not tested yet</h2>
 <p>These steps come from the engines' usual workflow. Tell us what you had to change.</p>
 <p><b>Unity</b> · Drop the FBX into Assets. In Rig choose Humanoid, create the Avatar and check the bone mapping. Preview the clip and add it to an Animator Controller.</p>
@@ -35,7 +41,7 @@ WHICH<p>All of them hold the same motion, frame for frame.</p>
 <ol><li>File → Import → 3D Models, Browse. Leave Convert to 2D off.</li><li>The model stands still at first. Select the frames in the Timeline, then Animation → Cell → Set 3D Animation Timing, pick the animation and apply.</li><li>Turn on 3D for the layer to move and scale it. If the size is off, look at Use File Units in the layer's properties. If the speed is off, set 3D Interpreted Framerate there to the move's frames a second, shown beside each move.</li></ol>
 <p><b>Others.</b> Krita: File → Import Animation Frames. OpenToonz reads picture sequences. Clip Studio Paint opens FBX and GLB as 3D models, and a BVH as a row of poses to choose from. This too is from their documentation.</p>
 <h2>Code to copy · tested</h2>
-<p>Each one loads a GLB with body and plays it. Put your file's name in place of your-move.glb.</p>
+<p>Each one loads a GLB with body and plays it. Put your file's name in place of your-move.</p>
 <h3>three.js 0.180</h3><pre tabindex="0">import * as THREE from &#x27;three&#x27;;
 import { GLTFLoader } from &#x27;three/addons/loaders/GLTFLoader.js&#x27;;
 
@@ -68,6 +74,10 @@ func _ready():
 	var clip = player.get_animation_list()[0]
 	player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
 	player.play(clip)</pre>
+<h3 id="defold">Defold 1.14, in a script beside the Model component</h3><pre tabindex="0">function init(self)
+	go.set(&quot;#model&quot;, &quot;light&quot;, vmath.vector4(3, 5, 6, 1))
+	model.play_anim(&quot;#model&quot;, &quot;your-move&quot;, go.PLAYBACK_LOOP_FORWARD)
+end</pre>
 <h3>Blender 4.2, in the Scripting tab</h3><pre tabindex="0">import bpy
 bpy.ops.import_scene.gltf(filepath=&quot;your-move.glb&quot;)
 bpy.context.scene.frame_end = round(bpy.data.actions[0].frame_range[1])</pre>

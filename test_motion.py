@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -59,7 +60,40 @@ groups=[['Zombie walk','walk',0,'undead horror',[take('set/z-1',loop=1)],'zombie
 for n in ('z-1','z-2','p-1_a','p-1_b'):
     (site/f'files/bvh/set/{n}.bvh').write_text('HIERARCHY '+n)
 (site/'files/bvh/set/page.bvh').write_text('<html>sign in</html>')
-(site/'files/glb-body/set/p-1.glb').write_bytes(b'glTF two people')
+
+
+def glb(people):
+    """A GLB with one tiny body per person. Everything of person B has other numbers than that of person A."""
+    j=dict(asset=dict(version='2.0',copyright='Made up'),scene=0,scenes=[dict(nodes=[2+3*k for k in range(people)])],nodes=[],meshes=[],skins=[],materials=[],accessors=[],bufferViews=[],animations=[dict(name='p-1',channels=[],samplers=[])])
+    body=b''
+    for k in range(people):
+        first=len(j['accessors'])
+        for n in range(5):
+            part=bytes([10*k+n])*(3+4*n)
+            j['bufferViews'].append(dict(buffer=0,byteOffset=len(body),byteLength=len(part)))
+            j['accessors'].append(dict(bufferView=len(j['accessors']),componentType=5121,count=len(part),type='SCALAR'))
+            body+=part+bytes(-len(part)%4)
+        j['nodes']+=[dict(name='Hips',translation=[k,1,0]),dict(name='Body',mesh=k,skin=k),dict(name='Person_'+'AB'[k],children=[3*k,3*k+1])]
+        j['meshes'].append(dict(primitives=[dict(attributes=dict(POSITION=first),indices=first+1,material=k)]))
+        j['skins'].append(dict(joints=[3*k],inverseBindMatrices=first+2))
+        j['materials'].append(dict(name='Skin_'+'AB'[k]))
+        j['animations'][0]['channels'].append(dict(sampler=k,target=dict(node=3*k,path='rotation')))
+        j['animations'][0]['samplers'].append(dict(input=first+3,output=first+4))
+    j['buffers']=[dict(byteLength=len(body))]
+    text=json.dumps(j).encode()
+    text+=b' '*(-len(text)%4)
+    return b'glTF'+struct.pack('<III',2,28+len(text)+len(body),len(text))+b'JSON'+text+struct.pack('<I',len(body))+b'BIN\0'+body
+
+
+def unpack(path):
+    data=path.read_bytes()
+    n=struct.unpack_from('<I',data,12)[0]
+    assert struct.unpack_from('<I',data,8)[0]==len(data)
+    return json.loads(data[20:20+n].decode()),data[28+n:]
+
+
+(site/'files/glb-body/set/p-1.glb').write_bytes(glb(2))
+(site/'files/glb-body/set/z-1.glb').write_bytes(glb(1))
 (site/'pictures/z-1.webp').write_bytes(b'RIFF picture')
 env=dict(os.environ,MOTION_SITE=address,MOTION_CACHE=str(work/'cache'),HF_TOKEN='secret-token')
 env.pop('MOTION_FOLDER',None)
@@ -89,6 +123,24 @@ assert len(seen)==before
 (game/'motions/z-1.bvh').write_text('my own work')
 assert 'something else' in run('get','z-1','--for','bvh',ok=False)
 assert (game/'motions/z-1.bvh').read_text()=='my own work'
+# Defold reads one person from a file: two people become two files, each with everything of its own and nothing of the other.
+run('get','p-1','z-1','--for','defold','--to','defold')
+assert sorted(f.name for f in (game/'defold').glob('*.glb'))==['p-1_a.glb','p-1_b.glb','z-1.glb']
+assert (game/'defold/z-1.glb').read_bytes()==glb(1)
+for k,f in enumerate(('p-1_a.glb','p-1_b.glb')):
+    j,body=unpack(game/'defold'/f)
+    nodes=j['nodes']
+    top=nodes[j['scenes'][0]['nodes'][0]]
+    mesh=[nodes[c] for c in top['children'] if 'mesh' in nodes[c]][0]
+    hips=j['skins'][mesh['skin']]['joints'][0]
+    move=j['animations'][0]
+    first=j['meshes'][mesh['mesh']]['primitives'][0]
+    used=[first['attributes']['POSITION'],first['indices'],j['skins'][0]['inverseBindMatrices'],move['samplers'][0]['input'],move['samplers'][0]['output']]
+    views=[j['bufferViews'][j['accessors'][i]['bufferView']] for i in used]
+    assert [body[v['byteOffset']:v['byteOffset']+v['byteLength']] for v in views]==[bytes([10*k+n])*(3+4*n) for n in range(5)]
+    assert len(nodes)==3 and top['name']=='Person_'+'AB'[k] and nodes[hips]['translation']==[k,1,0] and move['name']=='p-1' and move['channels'][0]['target']['node']==hips
+    assert [m['name'] for m in j['materials']]==['Skin_'+'AB'[k]] and j['asset']['copyright']=='Made up'
+assert 'p-1_b.glb' in (game/'defold/MOTION-CREDITS.txt').read_text(encoding='utf-8')
 # A project's own credits file is left alone. So is a file with our name that somebody else wrote, and then nothing is added.
 mine=game/'credits';mine.mkdir()
 (mine/'CREDITS.txt').write_text('Music by Me')
