@@ -175,3 +175,5 @@ aside{margin-top:30px}
 #move{overflow-x:hidden}
 .draft{margin:14px 0 0;padding:8px 14px;border-radius:8px;background:#f4e6db;color:#8a3413;font-size:14px;max-width:none}
 .credits p{max-width:80ch;overflow-wrap:anywhere}.plain{color:#454642;max-width:80ch;padding-left:20px}
+.with-picture{display:flex;gap:28px;align-items:flex-start;margin:20px 0}.with-picture img{border-radius:12px;max-width:45%;height:auto}.with-picture p:first-child{margin-top:0}
+@media(max-width:700px){.with-picture{display:block}.with-picture img{max-width:100%;margin-bottom:14px}}

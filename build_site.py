@@ -110,10 +110,10 @@ HIDE='<meta name="robots" content="noindex,nofollow">' if DRAFT else ''
 BANNER='<p class="draft">Draft for review. The download buttons are not connected yet.</p>' if DRAFT else ''
 
 
-def page(key,title,html,schema,about='',heading=''):
+def page(key,title,html,schema,about='',heading='',picture=''):
     text=about or 'Free motion capture and animation on one skeleton, as BVH, FBX, GLB and VRMA. Free for commercial use with credit.'
     full=heading or title+' · Project Motion'
-    head=f'<meta name="description" content="{esc(text)}"><meta property="og:type" content="website"><meta property="og:site_name" content="Project Motion"><meta property="og:title" content="{esc(full)}"><meta property="og:description" content="{esc(text)}"><meta property="og:image" content="{base}cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="One mannequin kicks high, the other blocks with both arms"><meta name="twitter:card" content="summary_large_image">'
+    head=f'<meta name="description" content="{esc(text)}"><meta property="og:type" content="website"><meta property="og:site_name" content="Project Motion"><meta property="og:title" content="{esc(full)}"><meta property="og:description" content="{esc(text)}">{share(picture,title)}'
     if base:
         address=base+('' if key=='index' else key+'.html')
         head+=f'<link rel="canonical" href="{address}"><meta property="og:url" content="{address}">'
@@ -178,6 +178,13 @@ def build_full():
           'creator':{'@type':'Person','name':'Jake Vallens'},'distribution':{'@type':'DataDownload','contentUrl':base+'full-catalog.csv','encodingFormat':'text/csv'}},
          f'{total:,} free motion capture and game animations: fights for two people, zombies, dance, walks and more. FBX, BVH, GLB and VRMA, free for commercial use with credit.',
          f'{total:,} free motion capture and game animations · Project Motion')
+
+
+def share(picture,title):
+    """The picture a link shows when somebody posts it."""
+    if picture:
+        return f'<meta property="og:image" content="{base}{picture}"><meta property="og:image:width" content="384"><meta property="og:image:height" content="288"><meta property="og:image:alt" content="{esc(title)}"><meta name="twitter:card" content="summary">'
+    return f'<meta property="og:image" content="{base}cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="One mannequin kicks high, the other blocks with both arms"><meta name="twitter:card" content="summary_large_image">'
 
 
 ABSENT=set()
@@ -279,20 +286,27 @@ def build_moves(index,topics,by):
         see=' · '.join(f'<a href="{k}.html">{esc(t)}</a>' for k,t in topics.get(key,{}).items())
         people='two people, recorded together' if two else 'one person'
         about=f'{name}: free {"two-person " if two else ""}animation with a body included, {len(takes)} {"take" if len(takes)==1 else "takes"}, {span}. {method[0].upper()+method[1:]}. FBX, BVH, GLB and VRMA for Unity, Unreal, Godot and Blender.'
+        picture='thumbs/'+re.sub('_a$','',first[0].split('/')[-1])+'.webp'
+        source_picture=Path(os.environ['MOTION_FULL'])/picture
+        if source_picture.exists():
+            (out/'thumbs').mkdir(exist_ok=True)
+            shutil.copyfile(source_picture,out/picture)
+        else:
+            picture=''
         stage=player('big').replace('data-key="big"',f'data-key="{key}" data-bin="previews-all/{re.sub("_a$","",first[0].split("/")[-1])}.bin" data-meta="{first[2]},{first[3]},{first[5]}"')
         if not two:
             stage=re.sub(r'<button data-tool="people".*?</button>','',stage)
         page(key,name,f'''<article class="one"><a href="index.html#library">← Library</a><h1>{esc(name)}</h1>{stage}
 <dl class="facts-row"><div><dt>Body</dt><dd>Included</dd></div><div><dt>People</dt><dd>{2 if two else 1}</dd></div><div><dt>Takes</dt><dd>{len(takes)}</dd></div><div><dt>Length</dt><dd>{span}</dd></div><div><dt>Frames a second</dt><dd>{rates}</dd></div><div><dt>License</dt><dd>{esc(license)}</dd></div></dl>
-<p>{method[0].upper()+method[1:]}, {people}. {changes}</p>{said}
+<div class="with-picture">{f'<img src="{picture}" width="384" height="288" loading="lazy" alt="{esc(name)}, shown on the free mannequin">' if picture else ''}<div><p>{method[0].upper()+method[1:]}, {people}. {changes}</p>{said}</div></div>
 <h2>Downloads</h2><div class="scroll"><table class="takes"><thead><tr><th>Take</th><th>Length</th><th>Repeats smoothly</th><th>Travels</th><th>{"Closest at" if two else "Key moment"}</th><th>Files</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p><a href="guide.html">Which file do I need? ↗</a></p>
 <h2>Credit to paste into your project</h2><p id="credit">{esc(credit)}</p><button id="copy">Copy credit</button>
 {f"<h2>More like this</h2><p>{see}</p>" if see else ""}</article>''',
-             {'@context':'https://schema.org','@type':'Dataset','name':name+' animation','description':about,'license':SOURCES[source][1],'creditText':credit,
+             {'@context':'https://schema.org','@type':'Dataset','name':name+' animation','description':about,'license':SOURCES[source][1],'creditText':credit,**({'image':base+picture} if picture else {}),
               'isPartOf':{'@type':'Dataset','name':'Project Motion full library'},
               'distribution':[{'@type':'DataDownload','contentUrl':at+'glb-body/'+(re.sub('_a$','',first[0]) if two else first[0])+'.glb','encodingFormat':'model/gltf-binary'}]},
-             about,f'{name} animation, free FBX, BVH, GLB · Project Motion')
+             about,f'{name} animation, free FBX, BVH, GLB · Project Motion',picture)
 
 
 def build_credits(full):
