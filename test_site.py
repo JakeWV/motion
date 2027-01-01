@@ -21,8 +21,8 @@ assert (root/'player.js').read_bytes()==(source/'web/player.js').read_bytes()
 pages=list(root.glob('*.html'))
 full=json.loads((root/'library.json').read_text())['groups'] if (root/'library.json').exists() else []
 assert len({g[5] for g in full})==len(full)
-assert len(pages)==len(catalog)+4+(3+len(__import__('topics').PAGES)+len(full))*(root/'studied.html').exists()
-assert len(ElementTree.parse(root/'sitemap.xml').getroot())==len(pages)
+assert len(pages)==len(catalog)+4+(5+len(__import__('topics').PAGES)+len(full))*(root/'studied.html').exists()
+assert len(ElementTree.parse(root/'sitemap.xml').getroot())==len(pages)-(root/'404.html').exists()
 assert len(json.loads((root/'croissant.json').read_text())['distribution'])==len(catalog)+1
 
 
@@ -35,6 +35,7 @@ class Check(HTMLParser):
                 if tag=='a' and dest.startswith(('http://','https://')) or dest.startswith('data:'):continue
                 if dest.startswith(('packs-full/','full/','https://huggingface.co/')):continue
                 if dest.startswith('https://') and tag=='link':dest=dest.split('/motion/')[1] or 'index.html'
+                if NOT_FOUND:dest=dest.removeprefix('/')
                 assert not dest.startswith('/') and (root/dest).exists(),dest
         if tag=='canvas' and attr.get('data-bin'):
             assert (root/attr['data-bin']).exists(),attr['data-bin']
@@ -44,9 +45,10 @@ class Check(HTMLParser):
 
 for path in pages:
     text=path.read_text()
+    NOT_FOUND=path.stem=='404'
     Check().feed(text)
-    if path.stem=='guide':continue
-    assert json.loads(re.search(r'ld\+json">(.*?)</script>',text)[1])['@type']==({'ai':'TechArticle','credits':'WebPage','convert':'WebApplication'}|{t[0]:'CollectionPage' for t in __import__('topics').PAGES}).get(path.stem,'Dataset')
+    if path.stem=='guide' and not (root/'studied.html').exists():continue
+    assert json.loads(re.search(r'ld\+json">(.*?)</script>',text)[1])['@type']==({'ai':'TechArticle','credits':'WebPage','404':'WebPage','about':'AboutPage','guide':'TechArticle','convert':'WebApplication'}|{t[0]:'CollectionPage' for t in __import__('topics').PAGES}).get(path.stem,'Dataset')
 for path in (root/'previews').glob('*.js'):
     key,data=json.loads('['+path.read_text()[9:-2]+']')
     assert key==path.stem and 0<=data['hit']<data['n']
@@ -61,8 +63,10 @@ for path in (root/'previews').glob('*.js'):
 for path in (root/'packs').glob('*.zip'):
     with zipfile.ZipFile(path) as z:
         for name in z.namelist():
-            folder=root if name=='guide.html' else root/'files'
-            assert (folder/name).read_bytes()==z.read(name)
+            if name=='guide.html':
+                assert b'Import a motion' in z.read(name) and b'WHICH' not in z.read(name)
+                continue
+            assert (root/'files'/name).read_bytes()==z.read(name)
         if path.stem=='starter':
             starter=(source/'starter.txt').read_text().split()
             assert len(set(starter))==30

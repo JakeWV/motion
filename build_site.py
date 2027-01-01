@@ -100,7 +100,7 @@ def meta(k):
 
 # Hugging Face shows a file in the browser unless it is asked for as a download.
 GET='?download=true' if os.environ.get('MOTION_PACKS','').startswith('http') else ''
-CATALOG='<a href="full-catalog.csv">Full catalog</a> · <a href="catalog.json">Studied clips</a> · <a href="credits.html">Credits and licenses</a>' if os.environ.get('MOTION_FULL') else '<a href="catalog.json">Catalog</a>'
+CATALOG='<h2>Data files</h2><p>These are for programs and researchers, and open as raw text.</p><ul class="plain">'+('<li><a href="full-catalog.csv" download>Full catalog, CSV</a>: every clip with its name, facts, license and credit. Also as <a href="full-catalog.json" download>JSON</a>.</li>' if os.environ.get('MOTION_FULL') else '')+'<li><a href="catalog.json" download>Studied clips, JSON</a>: 218 clips with descriptions and timings.</li><li><a href="croissant.json" download>Croissant file</a>: describes the dataset to machine learning tools.</li><li><a href="llms.txt">Text index</a>: a plain list of pages for AI assistants.</li></ul>'
 DOWNLOADS='downloads.html' if os.environ.get('MOTION_FULL') else 'packs/all.zip'
 
 
@@ -122,10 +122,10 @@ def page(key,title,html,schema,about='',heading='',picture=''):
 <noscript><style>.stage,.cards canvas,.search,#copy{{display:none}}</style></noscript><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -4 40 40'%3E%3Cpath d='M3 26L15 6M14 26L26 6M25 26L37 6' stroke='%23da5229' stroke-width='6'/%3E%3C/svg%3E"><link rel="stylesheet" href="library.css"><script type="application/ld+json">{json.dumps(schema)}</script>
 <script defer src="player.js"></script></head><body>{BANNER}
 <header><a class="logo" href="index.html"><svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true"><path d="M3 26L15 6M14 26L26 6M25 26L37 6" stroke="#da5229" stroke-width="6"/></svg>Project Motion</a>
-<nav><a href="index.html#library">Library</a><a href="convert.html">Convert C3D</a><a href="#about">About</a><a class="primary" href="DOWNLOADS">Download ↓</a></nav></header>
+<nav><a href="index.html#library">Library</a><a href="convert.html">Convert C3D</a><a href="ABOUT">About</a><a class="primary" href="DOWNLOADS">Download ↓</a></nav></header>
 <main>{html}</main>
-<footer id="about"><h2>About Project Motion</h2><p>Jake Vallens · motion directed and library built with AI agents. These free moves share one skeleton. Keep each clip’s credit and check its license before use.</p>
-CATALOG · <a href="guide.html">Import guide</a> · <a href="croissant.json">Croissant</a> · <a href="ai.html">Use it from Claude or Codex</a> · <a href="llms.txt">Text index</a></footer></body></html>''').replace('DOWNLOADS',DOWNLOADS).replace('CATALOG',CATALOG))
+<footer{FOOT}><h2>Project Motion</h2><p>A free library of human motion on one skeleton, for games, films and research. Made by Jake Vallens with AI agents, from recordings that labs and artists chose to share. Keep each move’s credit.</p>
+<a href="ABOUT">About</a> · <a href="guide.html">Import guide</a> · CREDITS<a href="ai.html">For developers and AI</a></footer></body></html>''').replace('DOWNLOADS',DOWNLOADS).replace('CATALOG',CATALOG).replace('CREDITS<a','<a href="downloads.html">Downloads</a> · <a href="credits.html">Credits and licenses</a> · <a' if os.environ.get('MOTION_FULL') else '<a').replace('ABOUT','about.html' if os.environ.get('MOTION_FULL') else '#about'))
 
 
 def player(group,hero=False):
@@ -169,6 +169,9 @@ def build_full():
     (out/'library-body.html').unlink()
     build_downloads(Path(full))
     build_credits(Path(full))
+    build_about(Path(full))
+    build_guide()
+    build_missing()
     shutil.copytree(Path(full)/'character',out/'character',dirs_exist_ok=True)
     (out/'character/CREDITS.txt').write_text('Mannequin: body by Quaternius (https://quaternius.com), CC0, reshaped to fit the Project Motion skeleton by Jake Vallens.\nWalk: Universal Animation Library by Quaternius, CC0.\nKick: Kyokushin karate motion capture by Agnieszka Szczęsna, Monika Błaszczyszyn and Magdalena Pawlyta, CC0, https://doi.org/10.6084/m9.figshare.c.4981073.\n')
     shutil.copyfile(root/'web/cover.jpg',out/'cover.jpg')
@@ -189,6 +192,8 @@ def share(picture,title):
     return f'<meta property="og:image" content="{base}cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="One mannequin kicks high, the other blocks with both arms"><meta name="twitter:card" content="summary_large_image">'
 
 
+# The full site has an About page. Only the small one still jumps to its footer.
+FOOT='' if os.environ.get('MOTION_FULL') else ' id="about"'
 ABSENT=set()
 
 
@@ -312,6 +317,39 @@ def build_moves(index,topics,by):
              about,f'{name} animation, free FBX, BVH, GLB · Project Motion',picture)
 
 
+def build_about(full):
+    with (full/'catalog.csv').open() as f:
+        rows=list(csv.DictReader(f))
+    lead=[r for r in rows if not (r['partner'] and r['id'].endswith('_b'))]
+    words=dict(zip(range(13),'no one two three four five six seven eight nine ten eleven twelve'.split()))
+    n=len({r['source'] for r in rows})
+    text=(root/'web/about.html').read_text()
+    for k,v in dict(MOVES=f'{len(lead):,}',SOURCES=words.get(n,str(n)),PAIRS=f"{sum(bool(r['partner']) for r in lead):,}",HOURS=f"{sum(float(r['seconds']) for r in rows)/3600:.0f}").items():
+        text=text.replace('{'+k+'}',v)
+    page('about','About',text,{'@context':'https://schema.org','@type':'AboutPage','name':'About Project Motion','creator':{'@type':'Person','name':'Jake Vallens'}},
+         f'Why Project Motion exists, how it was made, and what to know before you use its {len(lead):,} free human moves.')
+
+
+def build_guide():
+    text=(root/'web/guide.html').read_text().replace('WHICH',(root/'web/which.html').read_text())
+    body=re.search(r'(?s)</header>(.*)</body>',text)[1]
+    page('guide','Import a motion','<article class="guide">'+body+'</article>',
+         {'@context':'https://schema.org','@type':'TechArticle','headline':'Import a motion'},
+         'How to use the moves in Blender, Godot, three.js, Unity, Unreal, VRM avatars and Toon Boom, with code to copy.')
+
+
+def build_missing():
+    """Shown when an address does not exist. The server sends it from any folder, so its links start at the site's top."""
+    page('404','Page not found','''<article class="setup"><h1>That page is not here</h1>
+<p>The address may have changed. Search the library, or pick a subject.</p>
+<p><a class="primary" href="index.html#library">Search all moves</a></p>
+<p><a href="fight-animations-two-people.html">Fights for two</a> · <a href="zombie-animations.html">Zombies</a> · <a href="walk-animations.html">Walks</a> · <a href="dance-animations.html">Dance</a> · <a href="pick-up-and-carry-animations.html">Carrying</a></p></article>''',
+         {'@context':'https://schema.org','@type':'WebPage','name':'Page not found'})
+    path=out/'404.html'
+    top=os.environ.get('MOTION_TOP','/')
+    path.write_text(re.sub(r'(href|src)="(?!https?:|data:|#|/)',lambda m:f'{m[1]}="{top}',path.read_text()).replace('<title>','<title>' if DRAFT else '<meta name="robots" content="noindex"><title>',1))
+
+
 def build_credits(full):
     """Every source with its license, address, full credit and what was changed."""
     with (full/'catalog.csv').open() as f:
@@ -392,8 +430,9 @@ def build_pages():
 <p hidden id="empty">We couldn't find a move matching those words and filters. Try <a href="pair-07_a.html">a kick and block</a>, <a href="walk.html">a walk</a> or <a href="cross.html">a punch</a>.</p>
 <noscript>Use your browser’s Find command to search these titles. Enable scripts for playback.</noscript>
 <div class="cards">{''.join(cards)}</div></section><script type="application/json" id="terms">{options}</script>''',data)
-    page('ai','Use it from Claude or Codex',"""<article class="setup">
-<h1>Use it from Claude or Codex</h1>
+    page('ai','For developers and AI',"""<article class="setup">
+<h1>For developers and AI</h1>
+<h2>Search from Claude or Codex</h2>
 <p>Open the Project Motion source folder in a terminal. You need Python 3.10 or later. Choose one of the last two lines for your client.</p>
 <pre>server="$PWD/mcp_server.py"
 claude mcp add --transport stdio motion -- python3 -I "$server"
@@ -430,7 +469,7 @@ CATALOG</article>""",
     (out/'catalog.json').write_text(json.dumps(list(moves.values()),ensure_ascii=False,indent=2))
     (out/'llms.txt').write_text('# Project Motion\n\n> Use it from Claude or Codex (ai.html). Turn C3D markers into BVH in the browser (convert.html). Each clip has a matching .json file. Free motion clips. full-catalog.csv lists the whole library, with licenses. Keep individual credits. Start paired clips together.\n\n'+full_index()+
         '\n'.join(f'- [{m["name"]}]({base}{k}.html) — {m["license"]}' for k,m in moves.items()))
-    (out/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{esc(base+k)}.html</loc></url>' for k in ['index','guide','ai','convert',*(['studied','downloads','credits']+[t[0] for t in __import__('topics').PAGES]+[g[5] for g in json.loads((out/'library.json').read_text())['groups']] if os.environ.get('MOTION_FULL') else []),*moves])+'</urlset>')
+    (out/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{esc(base+k)}.html</loc></url>' for k in ['index','guide','ai','convert',*(['studied','downloads','credits','about']+[t[0] for t in __import__('topics').PAGES]+[g[5] for g in json.loads((out/'library.json').read_text())['groups']] if os.environ.get('MOTION_FULL') else []),*moves])+'</urlset>')
     cr=dict(data)
     cr['@context']={'@vocab':'https://schema.org/','cr':'http://mlcommons.org/croissant/','dct':'http://purl.org/dc/terms/'}
     cr['dct:conformsTo']='http://mlcommons.org/croissant/1.0'
